@@ -1,0 +1,66 @@
+{
+  "skill_name": "droos",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "@droos اعمل الدرس اللي بعد الدرس ١٣ من صفحة ٨٣ إلى ٨٨، التفريغ في مجلد 14 والكتاب في DOC-20261025-WA0000.pdf، بالثيم الافتراضي",
+      "expected_output": "index.html + index.pdf + نص_الصفحات_٨٣_إلى_٨٨.txt inside folder 14, classic theme, RTL Arabic, small book/sharh units, footer only page numbers.",
+      "assertions": [
+        "index.html exists with no unfilled {{...}} placeholders and no https:// URLs",
+        "PDF footer matches 'صفحة X من N' with no browser default header",
+        "PDF embeds Amiri/Reem Kufi fonts",
+        "نص_الصفحات_٨٣_إلى_٨٨.txt has one header line per page ٨٣–٨٨"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "@droos عندي ملف نص الصفحات محضّر وملف تفريغ، حوّلهم لـ html وpdf بدون OCR وبالثيم teal",
+      "expected_output": "HTML and PDF built from supplied text + transcript with no OCR step, teal theme, offline fonts, page numbers in footer only.",
+      "assertions": [
+        "no page-*.png images or draft_ocr.txt created",
+        "HTML contains Tajawal/Cairo font-face declarations and no CDN links",
+        "index.pdf embeds Tajawal/Cairo/Reem Kufi fonts",
+        "verify.py reports all checks passed"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "@droos عندي تفريغ محاضرة «نشأة الدولة القطرية الحديثة» ومفيش كتاب، اعملها درس HTML وPDF منظّم بفهرس وجداول وخط زمني وأسئلة",
+      "expected_output": "Standalone lecture lesson in mode D: no book cards, no نص_الصفحات file, sections/concepts with TOC, tables, timeline, quiz + answer key, screen-only motion, footer page numbers only.",
+      "assertions": [
+        "ask once whether the transcript has a book; on 'no' proceed without further source questions",
+        "HTML has no card book / ص NN labels and no page-number placeholders",
+        "HTML has TOC anchors with matching ids and at least one table, timeline or concept",
+        "no animation outside @media screen; print overrides force animation:none and opacity:1",
+        "verify.py passes with the txt argument omitted"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "@droos في التفريغ كلام عن concept مش مذكور في الكتاب، حطه في جزء لوحده",
+      "expected_output": "Concept gets its own <article class='concept'> section, out-of-book notice, TOC entry, and is not merged into a book unit.",
+      "assertions": [
+        "if inclusion was uncertain, the skill asked once before adding it",
+        "HTML contains out-of-book notice and a standalone concept with definition/evidence/examples",
+        "concept has an id referenced by the TOC",
+        "the matching book unit remains short and is not padded with unrelated material"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "@droos حدّث index.pdf في مجلد 13 عشان الترويسة تتحذف وسيب بس رقم الصفحة في التذييل",
+      "expected_output": "PDF regenerated from existing HTML with empty header and footer containing only the page number; HTML unchanged.",
+      "assertions": [
+        "PDF text has no date pattern like 11/20/26",
+        "PDF footer matches 'صفحة X من N'",
+        "index.html byte-for-byte unchanged",
+        "no theme question asked for this regeneration request"
+      ],
+      "files": []
+    }
+  ]
+}

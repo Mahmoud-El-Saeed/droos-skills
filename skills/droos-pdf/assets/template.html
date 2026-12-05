@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} | {{BOOK_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+
+<style>
+{{THEME_CSS}}
+{{OPTIONS_CSS}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="band"></div>
+    <span class="kicker">{{KICKER}}</span>
+    <h1>{{TITLE}}</h1>
+    <p class="sub">{{SUBTITLE}}</p>
+    <div class="ornament-line">
+      <span class="rl"></span>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#a98a56" stroke-width="1.1"><rect x="7" y="7" width="16" height="16"/><rect x="7" y="7" width="16" height="16" transform="rotate(45 15 15)"/><circle cx="15" cy="15" r="2.6"/></g></svg>
+      <span class="rl"></span>
+    </div>
+    <div class="lesson-meta">
+{{META_ROWS}}
+    </div>
+    <div class="band bottom"></div>
+  </header>
+
+  <nav class="toc" aria-label="فهرس الدرس">
+    <h2>{{TOC_TITLE}}</h2>
+    <ol>
+{{TOC_ITEMS}}
+    </ol>
+  </nav>
+
+{{BODY}}
+
+  <p class="colophon">{{COLOPHON}}</p>
+
+</div>
+</body>
+</html>

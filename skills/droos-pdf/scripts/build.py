@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Assemble a lesson HTML from the neutral template + a theme + a body fragment.
+
+Usage:
+  build.py META.json BODY.html OUTPUT.html [--theme classic|teal|path.css]
+
+META.json (only `title` is required):
+{
+  "title":       "عنوان الدرس",
+  "book_title":  "فضل الغني الحميد",     // omit for transcript-only lessons
+  "kind":        "كتاب",                 // كتاب | محاضرة | مادة
+  "kicker":      "الدرس الثالث عشر",
+  "pages":       "٧٧ — ٨٢",              // or {"start": "٧٧", "end": "٨٢"}
+  "topic":       "التوحيد وأقسام الشرك",
+  "source":      "تفريغ مجلس ٧٥–٨٢",
+  "meta":        [{"label":"...","value":"..."}, ...],  // optional, 3 entries
+  "toc_title":   "فهرس الدرس",
+  "toc":         [{"id":"s1","title":"...","desc":"...","page":"ص ٧٧"}, ...],
+  "colophon":    "..."                    // optional auto-generated otherwise
+}
+
+The script copies assets/fonts/ next to OUTPUT.html so the result is offline and
+the PDF embeds the right fonts.
+"""
+import argparse
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parent.parent
+THEMES = SKILL / "assets" / "themes"
+TEMPLATE = SKILL / "assets" / "template.html"
+ARABIC = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def ar(num):
+    return str(num).translate(ARABIC)
+
+
+def page_string(pages):
+    if not pages:
+        return ""
+    if isinstance(pages, dict):
+        start = pages.get("start", "")
+        end = pages.get("end", "")
+        return f"{start} — {end}" if start and end else (start or end)
+    return str(pages)
+
+
+# --- غلاف/فهرس مستقل عن الثيم: يُختار بـ "cover" في meta.json -----------------
+COVER_CSS = {
+    "split": """
+@media print{
+  .masthead{display:grid;grid-template-columns:2fr 1fr;grid-template-areas:"kick side" "title side" "sub side" "orn side";gap:0 10mm;align-items:start;margin:6mm 0 0;padding:0;background:none;border:0;box-shadow:none}
+  .masthead .kicker{grid-area:kick}
+  .masthead h1{grid-area:title}
+  .masthead .sub{grid-area:sub}
+  .masthead .ornament-line{grid-area:orn}
+  .masthead .lesson-meta{grid-area:side;display:block;margin:0}
+  .masthead .lesson-meta .meta{display:block;margin-bottom:9pt;text-align:right}
+  .masthead .band{display:none}
+  .toc ol{display:grid;grid-template-columns:repeat(2,1fr);gap:5pt}
+  .toc ol li{border:1px solid var(--line-soft);border-radius:5px;padding:5pt 7pt;background:var(--paper);margin:0}
+}
+""",
+    "band": """
+@media print{
+  .masthead{margin:12mm auto 0;padding:14mm 16mm;width:fit-content;max-width:90%;min-height:0;overflow:visible;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--olive-dark);color:#fff;border:0!important;outline:0!important;border-radius:6px;box-shadow:none}
+  .masthead h1{color:#fff;font-size:26pt;line-height:1.45;margin:8pt 0}
+  .masthead .kicker,.masthead .sub{color:var(--gold-soft)}
+  .masthead .band{display:none}
+  .masthead .lesson-meta{max-width:140mm;margin:16pt auto 0}
+  .masthead .lesson-meta .meta{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+  .masthead .lesson-meta .ml,.masthead .lesson-meta .mv{color:#fff}
+  .masthead::before,.masthead::after{content:"";display:block;position:static!important;inset:auto!important;border:0!important;width:45mm;height:1px;background:var(--gold-soft)}
+  .masthead::before{margin:0 0 12pt!important}
+  .masthead::after{margin:12pt 0 0!important}
+  .toc{max-width:90%;margin:9mm auto 0}
+  .toc ol{display:grid;grid-template-columns:repeat(2,1fr);gap:6pt}
+  .toc ol li{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:6pt 8pt;margin:0}
+}
+""",
+    "minimal": """
+@media print{
+  .masthead{margin:0 0 8mm;padding:0;background:none;border:0;text-align:right;box-shadow:none}
+  .masthead h1{font-size:24pt;line-height:1.5;margin:6pt 0}
+  .masthead .band,.masthead .ornament-line{display:none}
+  .masthead::before,.masthead::after{display:none!important;border:0!important}
+  .masthead .lesson-meta{margin:12pt 0 0}
+  .masthead .lesson-meta .meta{display:block;text-align:center;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:6pt 0}
+  .masthead .lesson-meta .ml,.masthead .lesson-meta .mv{display:block;margin:0;line-height:1.6}
+  .toc{border:0;background:none;box-shadow:none;padding:0;margin:0}
+  .toc h2{border:0;text-align:right;padding:0 0 6pt}
+  .toc ol li{border-bottom:1px solid var(--line-soft);padding:7pt 2pt;margin:0}
+}
+""",
+    "frame": """
+@media print{
+  .masthead{margin:6mm 10mm 0;padding:18mm 12mm 14mm;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;background:var(--paper);text-align:center;box-shadow:none}
+  .masthead::before{content:"بسم الله الرحمن الرحيم";display:block;font-size:10pt;color:var(--gold);margin-bottom:12pt}
+  .masthead h1{font-size:25pt;line-height:1.5;margin:10pt 0}
+  .masthead .band{display:none}
+  .masthead .lesson-meta{max-width:135mm;margin:14pt auto 0}
+  .toc{margin:9mm 10mm 0;max-width:155mm}
+  .toc ol li{border-bottom:1px dotted var(--line);padding:5pt 2pt}
+}
+""",
+}
+
+
+def options_css(meta, meta_count):
+    """Inline CSS generated from meta.json options — no hand-editing of body.html."""
+    pg = meta.get("pagination") or {}
+    rules = []
+    if pg.get("topic_start_page", True):
+        rules.append(".section{break-before:page!important;page-break-before:always!important}")
+        rules.append(".section.first{break-before:auto!important;page-break-before:auto!important}")
+        rules.append("#c1{break-before:page!important;page-break-before:always!important}")
+    if pg.get("keep_units_together", True):
+        rules.append(".unit,.concept,.note,.callout,.diagram,.table-wrap,.term,.timeline,.dates,.compare,.keyterms,.benefit{break-inside:avoid!important;page-break-inside:avoid!important}")
+    rules.append(".section-head,.unit-label,.card-head,.concept-head{break-after:avoid!important;page-break-after:avoid!important}")
+    rules.append(".closing,.colophon{break-inside:avoid!important;page-break-inside:avoid!important}")
+    cols = max(1, min(meta_count, 3))
+    base = f".lesson-meta{{grid-template-columns:repeat({cols},minmax(0,1fr))}}\n"
+    cover = COVER_CSS.get((meta.get("cover") or "").strip(), "")
+    return base + "@media print{\n" + "\n".join(rules) + "\n}\n" + cover
+
+
+def strip_sections(body, sections):
+    """Remove blocks wrapped in <!-- @section:name --> ... <!-- /@section:name -->."""
+    for name, enabled in (sections or {}).items():
+        if enabled is False:
+            pattern = rf'<!--\s*@section:{re.escape(name)}\s*-->.*?<!--\s*/@section:{re.escape(name)}\s*-->'
+            body = re.sub(pattern, '', body, flags=re.S)
+    return body
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("meta", type=Path)
+    ap.add_argument("body", type=Path)
+    ap.add_argument("output", type=Path)
+    ap.add_argument("--theme", default="classic",
+                    help="classic (default), teal, or a path to a .css file")
+    args = ap.parse_args()
+
+    meta = json.loads(args.meta.read_text(encoding="utf-8"))
+    title = meta.get("title", "").strip()
+    if not title:
+        sys.exit("META.json must contain a non-empty 'title'")
+    if not args.body.is_file():
+        sys.exit(f"body file not found: {args.body}")
+
+    theme_css = Path(args.theme)
+    if not theme_css.is_file():
+        theme_css = THEMES / f"{args.theme}.css"
+    if not theme_css.is_file():
+        sys.exit(f"theme not found: {args.theme} (looked in {THEMES})")
+    css = theme_css.read_text(encoding="utf-8").strip() + "\n\n"
+    extras = (THEMES / "extras.css").read_text(encoding="utf-8").strip()
+    css += extras + "\n"
+
+    book = meta.get("book_title", "").strip()
+    kind = meta.get("kind", "كتاب").strip() or "كتاب"
+    pages = page_string(meta.get("pages"))
+    source = meta.get("source", "").strip()
+    topic = meta.get("topic", "").strip()
+
+    source_label = f"{kind} «{book}»" if book else kind
+    subtitle_parts = [source_label]
+    if pages:
+        subtitle_parts.append(f"من صفحة {pages}" if kind == "كتاب" else pages)
+    subtitle = " — ".join(subtitle_parts)
+
+    description = meta.get("description") or (
+        f"{title} — {source_label}" + (f"، صفحات {pages}" if pages else "") +
+        (f"، {topic}" if topic else "")
+    )
+
+    metas = meta.get("meta")
+    if not metas:
+        metas = [
+            {"label": "الموضوع", "value": topic or "—"},
+            {"label": "الصفحات" if kind == "كتاب" else "النطاق", "value": pages or "—"},
+            {"label": "المصدر", "value": source or "—"},
+        ]
+    skip_toc = set(meta.get("skip_toc") or [])
+    toc_items = meta.get("toc_items")
+    if toc_items is None:
+        lines = []
+        toc_source = [it for it in meta.get("toc", []) if it.get("id") not in skip_toc]
+        for i, item in enumerate(toc_source, 1):
+            anchor = item.get("id", f"s{i}")
+            title_txt = item.get("title", "")
+            desc = item.get("desc", "")
+            page = item.get("page", "")
+            desc_html = f' <span class="small">— {desc}</span>' if desc else ""
+            page_html = f'<span class="toc-page">{page}</span>' if page else ""
+            lines.append(
+                f'    <li><a href="#{anchor}"><span class="toc-num">{ar(i)}</span>'
+                f'<span class="toc-title">{title_txt}{desc_html}</span>{page_html}</a></li>'
+            )
+        toc_items = "\n".join(lines)
+
+    colophon = meta.get("colophon") or (
+        f"{title}" + (f" — صفحات {pages}" if pages else "") +
+        (f"<br>أُعدّ من {source}، مع تصحيح الأخطاء اللغوية والإملائية." if source else "")
+    )
+
+    values = {
+        "{{TITLE}}": title,
+        "{{BOOK_TITLE}}": book or kind,
+        "{{DESCRIPTION}}": description,
+        "{{THEME_CSS}}": css,
+        "{{KICKER}}": meta.get("kicker", "درس"),
+        "{{SUBTITLE}}": subtitle,
+        "{{META_ROWS}}": "\n".join(
+            f'      <div class="meta"><span class="ml">{m.get("label", "")}</span>'
+            f'<span class="mv">{m.get("value", "")}</span></div>'
+            for m in metas if (m.get("label") or m.get("value"))
+        ),
+        "{{OPTIONS_CSS}}": options_css(meta, sum(1 for m in metas if (m.get("label") or m.get("value")))),
+        "{{TOC_TITLE}}": meta.get("toc_title", "فهرس الدرس"),
+        "{{TOC_ITEMS}}": toc_items,
+        "{{BODY}}": strip_sections(args.body.read_text(encoding="utf-8").strip(), meta.get("sections")),
+        "{{COLOPHON}}": colophon,
+    }
+
+    html = TEMPLATE.read_text(encoding="utf-8")
+    for key, value in values.items():
+        html = html.replace(key, str(value))
+
+    leftover = [k for k in values if k in html]
+    if leftover:
+        sys.exit(f"template still contains placeholders: {leftover}")
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(html, encoding="utf-8")
+
+    font_dst = args.output.parent / "assets" / "fonts"
+    font_dst.mkdir(parents=True, exist_ok=True)
+    for f in (SKILL / "assets" / "fonts").glob("*.woff2"):
+        shutil.copy2(f, font_dst / f.name)
+
+    print(f"HTML written: {args.output.resolve()}")
+    print(f"Theme: {theme_css.name} (+ extras.css)")
+    print(f"Fonts copied: {len(list(font_dst.glob('*.woff2')))} woff2")
+
+
+if __name__ == "__main__":
+    main()

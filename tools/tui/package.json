@@ -1,0 +1,16 @@
+{
+  "name": "droos-skills-tui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive OpenTUI installer for the droos-pdf skill (project or global, any agent).",
+  "type": "module",
+  "bin": {
+    "droos-pdf-install": "./index.ts"
+  },
+  "scripts": {
+    "start": "bun run index.ts"
+  },
+  "dependencies": {
+    "@opentui/core": "^0.9.13"
+  }
+}

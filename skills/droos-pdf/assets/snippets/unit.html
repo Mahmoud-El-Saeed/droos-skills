@@ -1,0 +1,21 @@
+<!-- Copy this block for each small piece of the lesson.
+     Keep the class names: book = olive border, sharh = clay border.
+     Replace {{N}}, {{TITLE}}, {{PAGE}}, {{BOOK_PARAGRAPHS}}, {{SHARH_PARAGRAPHS}}. -->
+<div class="unit">
+  <div class="unit-label"><span class="unum">{{N}}</span><span>{{TITLE}}</span><span class="uline"></span></div>
+
+  <article class="card book">
+    <div class="card-head"><span class="tag">من الكتاب</span><span class="src">ص {{PAGE}}</span></div>
+{{BOOK_PARAGRAPHS}}
+    <!-- footnotes, when present:
+    <div class="footnotes">
+      <p><span class="fnum">(١)</span> ...</p>
+    </div>
+    -->
+  </article>
+
+  <article class="card sharh">
+    <div class="card-head"><span class="tag">الشرح والتفصيل</span><span class="src">من التفريغ</span></div>
+{{SHARH_PARAGRAPHS}}
+  </article>
+</div>
