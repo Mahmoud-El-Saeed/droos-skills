@@ -1,69 +1,166 @@
-# droos-skills — مهارة `droos-pdf`
+<div align="center">
 
-مهارة (Skill) لأدوات الذكاء الاصطناعي تحوّل المصادر العربية — كتابًا ممسوحًا مع تفريغ، أو نصًّا مستخرجًا، أو محاضرة مسجّلة وحدها — إلى درس عربي RTL أنيق: صفحة HTML مستقلة وPDF جاهز للطباعة A4، بفهرس حقيقي وترقيم صفحات وخطوط محلية (بدون CDN).
+# droos-pdf
 
-**المعاينات:** [Classic + غلاف Split](previews/classic-split.pdf) · [Teal](previews/teal.pdf) · [Band + Emerald](previews/band-emerald.pdf) · [مثال سريع](examples/quickstart/sample.pdf)
+**An agent skill that turns Arabic source material into polished, print-ready lessons.**
 
-## التثبيت
+[![Release](https://img.shields.io/github/v/tag/Mahmoud-El-Saeed/droos-skills?label=release&color=2E7D6B)](https://github.com/Mahmoud-El-Saeed/droos-skills/releases)
+[![License: MIT](https://img.shields.io/github/license/Mahmoud-El-Saeed/droos-skills?color=2E7D6B)](LICENSE)
+[![skills.sh](https://skills.sh/b/Mahmoud-El-Saeed/droos-skills)](https://skills.sh/Mahmoud-El-Saeed/droos-skills)
 
-المهارة تُثبَّت **نسخة حقيقية داخل المشروع** (ليست symlink)، ويمكن تثبيتها لمشروع واحد أو عالميًا لكل المشاريع، لأي وكيل: OpenCode، Claude Code، Cursor، Codex، GitHub Copilot، Gemini CLI.
+English · [العربية الفصحى](README.ar.md)
+
+</div>
+
+`droos-pdf` is an [Agent Skill](https://agentskills.io) for AI coding agents (OpenCode, Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, and others). Given a scanned book PDF with a transcript, extracted page text, or a lecture transcript alone, it produces a structured Arabic lesson: a self-contained HTML page and a print-ready A4 PDF with a real table of contents, page numbers, local fonts (no CDN), and a verification pass.
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Preview](#preview)
+- [How it works](#how-it-works)
+- [Installation](#installation)
+- [Updating](#updating)
+- [Options](#options)
+- [Repository structure](#repository-structure)
+- [Requirements](#requirements)
+- [License](#license)
+
+## Quick start
+
+Install into the current project (one command):
 
 ```bash
-# 1) CLI الرسمي (Vercel skills) — مشروع واحد
+npx skills add Mahmoud-El-Saeed/droos-skills --skill droos-pdf -a opencode -y
+```
+
+Then ask your agent, in Arabic, for example:
+
+- «اعمل الدرس من صفحة ١٢ لـ ١٤» — build the lesson from pages 12–14
+- «حوّل التفريغ والكتاب لـ HTML/PDF» — convert book + transcript to HTML/PDF
+- «لخّص المحاضرة دي» — summarize this lecture (transcript only, no book)
+
+The skill asks once — theme, cover, optional sections, colophon — then builds. Nothing is produced that will later be deleted.
+
+## Preview
+
+<table>
+  <tr>
+    <td align="center"><a href="previews/classic-split.pdf"><img src="previews/classic-split.png" width="220" alt="Classic theme, split cover"></a><br><sub>Classic · Split cover</sub></td>
+    <td align="center"><a href="previews/teal.pdf"><img src="previews/teal.png" width="220" alt="Teal theme"></a><br><sub>Teal</sub></td>
+    <td align="center"><a href="previews/band-emerald.pdf"><img src="previews/band-emerald.png" width="220" alt="Band cover with Emerald theme"></a><br><sub>Band cover · Emerald</sub></td>
+  </tr>
+</table>
+
+Full samples: [classic-split.pdf](previews/classic-split.pdf) · [teal.pdf](previews/teal.pdf) · [band-emerald.pdf](previews/band-emerald.pdf) · [quickstart sample](examples/quickstart/sample.pdf)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Source material<br/>book PDF · page text · transcript] --> B[Extract pages<br/>& correct the text]
+    B --> C["meta.json<br/>theme · cover · sections"]
+    C --> D[build.py]
+    D --> E[HTML<br/>embedded fonts]
+    E --> F[render_pdf.js]
+    F --> G[Print-ready A4 PDF]
+    G --> H[verify.py]
+```
+
+1. **Decide the mode.** Book + transcript, page text + transcript, or transcript alone — asked once, together with theme, cover, pagination, optional sections, and colophon.
+2. **Correct and structure.** Spelling is corrected; book excerpts are paired with short transcript explanations; transcript-only concepts become their own sections. Quran and hadith references are verified.
+3. **Build.** `build.py` assembles the lesson from a neutral template, one of five themes, and one of four independent cover+TOC designs.
+4. **Render and verify.** `render_pdf.js` produces the A4 PDF; `verify.py` checks TOC links, fonts, page count, duplicated quotes, and topic-per-page starts.
+
+## Installation
+
+The skill is installed as a **real copy** in your project (never a symlink) — or globally, for all projects. Five ways:
+
+```bash
+# 1) skills CLI (project scope is the default; add -g for global)
 npx skills add Mahmoud-El-Saeed/droos-skills --skill droos-pdf -a opencode -y
 
-# 2) GitHub CLI — مشروع واحد
+# 2) GitHub CLI
 gh skill install Mahmoud-El-Saeed/droos-skills droos-pdf --agent opencode --scope project
 
-# 3) سكربت التثبيت (project افتراضيًا) — أضف --scope global للعالمي
-curl -fsSL https://raw.githubusercontent.com/Mahmoud-El-Saeed/droos-skills/main/tools/install.sh | bash -s -- --agent opencode
+# 3) Installer script — project by default, --scope global for global
+curl -fsSL https://raw.githubusercontent.com/Mahmoud-El-Saeed/droos-skills/main/tools/install.sh | bash
 curl -fsSL https://raw.githubusercontent.com/Mahmoud-El-Saeed/droos-skills/main/tools/install.sh | bash -s -- --agent claude-code --scope global
 
-# 4) واجهة تفاعلية TUI (OpenTUI + Bun)
-git clone https://github.com/Mahmoud-El-Saeed/droos-skills.git && cd droos-skills/tools/tui
-bun install && bun run index.ts
-
-# 5) يدوي
+# 4) Interactive TUI (OpenTUI + Bun)
 git clone https://github.com/Mahmoud-El-Saeed/droos-skills.git
-cp -r droos-skills/skills/droos-pdf <مشروعك>/.opencode/skills/
+cd droos-skills/tools/tui && bun install && bun run index.ts
+
+# 5) Manual copy
+cp -r droos-skills/skills/droos-pdf <your-project>/.opencode/skills/
 ```
 
-الأوبشنز: `--agent` · `--scope project|global` · `--version v1.0.0` · `--force` (استبدال مع نسخة احتياطية `.bak`) · `--dry-run`.
+Installer options: `--agent` · `--scope project|global` · `--version v1.0.0` · `--force` (replace, keeping a `.bak` backup outside the skills directory) · `--dry-run`.
 
-## التحديث
+Supported agents and their directories:
+
+| Agent | Project | Global |
+|---|---|---|
+| OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
+| Codex / generic | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
+| Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` |
+
+## Updating
+
+Each installed copy carries `VERSION` and `install.json` (repository, tag, commit). Update in place:
 
 ```bash
-bash .opencode/skills/droos-pdf/scripts/update.sh --check   # هل توجد نسخة أحدث؟
-bash .opencode/skills/droos-pdf/scripts/update.sh           # التحديث لأحدث نسخة
-bash .opencode/skills/droos-pdf/scripts/update.sh --pin v1.1.0  # نسخة محددة
+bash .opencode/skills/droos-pdf/scripts/update.sh --check          # is a newer release available?
+bash .opencode/skills/droos-pdf/scripts/update.sh                  # update to the latest release
+bash .opencode/skills/droos-pdf/scripts/update.sh --pin v1.1.0     # update to a specific release
 ```
 
-كل نسخة مثبّتة تحمل `VERSION` و`install.json` (المستودع، الـ tag، الـ commit)؛ والتحديث يتم لنسخة المشروع الحالية فقط، مع احتفاظ بنسخة احتياطية خارج مجلد المهارات.
+The updater downloads the release tarball, verifies its structure, keeps a timestamped backup, and replaces the copy atomically.
 
-## مثال سريع
+## Options
 
-[`examples/quickstart/`](examples/quickstart/) يحتوي أصغر درس ممكن (`meta.json` + `body.html` + [`sample.pdf`](examples/quickstart/sample.pdf)):
+Configured once per lesson in `meta.json`:
 
-```bash
-python3 /path/to/droos-pdf/scripts/build.py meta.json body.html index.html --theme classic
-node    /path/to/droos-pdf/scripts/render_pdf.js index.html index.pdf
-python3 /path/to/droos-pdf/scripts/verify.py index.html index.pdf --phrases "فضل العلم"
-```
-
-## الخيارات
-
-|  |  |
+| Option | Values |
 |---|---|
-| الثيمات (٥) | `classic` · `teal` · `emerald` · `navy` · `slate` |
-| الغلاف + الفهرس (٤، مستقل عن الثيم) | `split` (موصى به) · `band` · `minimal` · `frame` |
-| الترقيم | بداية صفحة جديدة لكل موضوع + تماسك الوحدات المرتبطة في صفحة واحدة |
-| الأقسام | إلغاء أقسام كاملة (أسئلة/quiz/ملخّص…) قبل البناء عبر `sections`، أو إلغاء الفهرس بـ `skip_toc` |
-| البيانات والخاتمة | صفوف بيانات ديناميكية في الغلاف + خاتمة مختصرة أو كاملة (`colophon`) |
+| Theme (5) | `classic` · `teal` · `emerald` · `navy` · `slate` |
+| Cover + TOC (4, independent of theme) | `split` (recommended) · `band` · `minimal` · `frame` |
+| Pagination | new page per TOC topic; related units kept together |
+| Sections | drop whole sections (questions, quiz, summary…) before building; or omit the TOC with `skip_toc` |
+| Cover data & closing | dynamic data rows; short or full colophon |
 
-## المتطلبات
+## Quickstart example
 
-Python 3 · Node (لـ PDF عبر Playwright/Chromium) · Bun 1.3+ لتشغيل الـ TUI فقط. الخطوط محلية داخل المهارة.
+The smallest complete lesson lives in [`examples/quickstart/`](examples/quickstart/) (`meta.json` + `body.html` + [sample.pdf](examples/quickstart/sample.pdf)):
 
-## الترخيص
+```bash
+python3 <skill>/scripts/build.py meta.json body.html index.html --theme classic
+node    <skill>/scripts/render_pdf.js index.html index.pdf
+python3 <skill>/scripts/verify.py index.html index.pdf --phrases "فضل العلم"
+```
 
-MIT — انظر [LICENSE](LICENSE). الإصدارات موثّقة في [CHANGELOG.md](CHANGELOG.md) ووسوم `vX.Y.Z`.
+## Repository structure
+
+```
+droos-skills/
+├── skills/
+│   └── droos-pdf/            the skill: SKILL.md, assets/, scripts/, references/, examples/
+├── tools/
+│   ├── install.sh            CLI installer (project/global, any agent)
+│   ├── update.sh             version-aware updater
+│   └── tui/                  interactive OpenTUI installer
+├── previews/                 sample PDFs (and thumbnails above)
+├── examples/quickstart/      smallest complete lesson
+└── README.ar.md              Arabic (Modern Standard) documentation
+```
+
+## Requirements
+
+Python 3 · Node.js (PDF rendering via Playwright/Chromium) · Bun 1.3+ for the TUI only. All fonts are bundled locally; no CDN is used at build or render time.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Releases are documented in [CHANGELOG.md](CHANGELOG.md) under `vX.Y.Z` tags matching the root `VERSION` file.
