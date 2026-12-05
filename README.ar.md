@@ -8,13 +8,13 @@
 [![License: MIT](https://img.shields.io/github/license/Mahmoud-El-Saeed/droos-skills?color=2E7D6B)](LICENSE)
 [![skills.sh](https://skills.sh/b/Mahmoud-El-Saeed/droos-skills)](https://skills.sh/Mahmoud-El-Saeed/droos-skills)
 
-[English](README.md) · العربية الفصحى
+[English](README.md) · العربية 
 
 </div>
 
 <div dir="rtl">
 
-«droos-pdf» مهارةٌ وفقَ معيار [Agent Skills](https://agentskills.io) لأدوات البرمجة بالذكاء الاصطناعي (OpenCode وClaude Code وCodex وCursor وGitHub Copilot وGemini CLI وغيرها). وهي تستقبل كتابًا ممسوحًا ضوئيًا مع نصٍّ مفرّغ، أو نصًّا مستخرجًا من الصفحات، أو تفريغَ محاضرةٍ وحده، فتُنتج درسًا عربيًّا منظّمًا: صفحةَ HTML مستقلةً ونسخةَ PDF جاهزةً للطباعة بصيغة A4، بفهرسٍ حقيقيٍّ وترقيمِ صفحاتٍ وخطوطٍ محلية (من غير شبكة توصيل محتوى CDN)، مع مرحلة تحقّقٍ أخيرة.
+إن «droos-pdf» مهارةٌ وفقَ معيار [Agent Skills](https://agentskills.io) لأدوات البرمجة بالذكاء الاصطناعي (OpenCode وClaude Code وCodex وCursor وGitHub Copilot وGemini CLI وغيرها). وهي تستقبل كتابًا ممسوحًا ضوئيًا مع نصٍّ مفرّغ، أو نصًّا مستخرجًا من الصفحات، أو تفريغَ محاضرةٍ وحده، فتُنتج درسًا عربيًّا منظّمًا: صفحةَ HTML مستقلةً ونسخةَ PDF جاهزةً للطباعة بصيغة A4، بفهرسٍ حقيقيٍّ وترقيمِ صفحاتٍ وخطوطٍ محلية (من غير شبكة توصيل محتوى CDN)، مع مرحلة تحقّقٍ أخيرة.
 
 ## المحتويات
 

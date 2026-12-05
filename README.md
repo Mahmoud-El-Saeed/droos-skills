@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/github/license/Mahmoud-El-Saeed/droos-skills?color=2E7D6B)](LICENSE)
 [![skills.sh](https://skills.sh/b/Mahmoud-El-Saeed/droos-skills)](https://skills.sh/Mahmoud-El-Saeed/droos-skills)
 
-English · [العربية الفصحى](README.ar.md)
+English · [العربية](README.ar.md)
 
 </div>
 
