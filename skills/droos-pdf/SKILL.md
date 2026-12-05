@@ -69,17 +69,24 @@ only the CSS changes.
 | `navy` | Amiri + Cairo | ivory, navy/gold, double rules | biography, manners, academic |
 | `slate` | Tajawal + Cairo | pale grey, charcoal/amber, square cards | fast revision, summaries, ink-saving |
 
-When a new lesson is requested, **ask once, in a single batch** (do not ask
-again later, and never generate a block you may have to delete):
+**BLOCKING — ask before you start.** For every *new* lesson, stop before
+extracting, correcting, writing the body, writing `meta.json`, or building
+anything, and **ask the user once, in a single batch** (do not ask again
+later, and never generate a block you may have to delete). **Wait for the
+answers. Never pick a theme, cover, optional sections, or colophon yourself,
+and never silently fall back to a default** — silence or a missing answer is
+not consent. The only exceptions: (a) the user *explicitly* says they do not
+care / tells you to choose — then use `classic` + `split`; or (b) a simple
+"regenerate the PDF" request — then keep the choices already in `meta.json`
+and do not ask.
 
-1. Which theme? (`classic` if the user does not care)
+1. Which theme? `classic` / `teal` / `emerald` / `navy` / `slate`
 2. Which cover+TOC component? `split` / `band` / `minimal` / `frame` / none
 3. Which optional sections? summary / quiz / answers / closing dhikr
 4. Short colophon or full colophon?
 
-Never ask this for a simple "regenerate the PDF" request; keep the choices from
-`meta.json`. `split` is the recommended cover; `frame` is available but not
-the first choice.
+`split` is the recommended cover; `frame` is available but not the first
+choice.
 
 ### Cover + TOC is a separate component
 
@@ -194,5 +201,9 @@ skill — put visual previews in `theme_preview/` at the workspace root.
 - **Topic per page** — by default every TOC topic (and standalone concept)
   starts a new page and each unit stays on one page; do not override unless the
   user asks.
-- **Decided once** — theme, cover and optional sections are chosen in one short
-  batch at the start; never build a block you may later be told to remove.
+- **Asked first, never self-decided (blocking)** — for a new lesson, ask about
+  theme, cover, optional sections and colophon in one short batch and *wait*
+  for the reply before starting any work; never silently pick or default a
+  style yourself. Defaults (`classic` + `split`) apply only if the user
+  explicitly delegates the choice, or on PDF regeneration from an existing
+  `meta.json`. Never build a block you may later be told to remove.

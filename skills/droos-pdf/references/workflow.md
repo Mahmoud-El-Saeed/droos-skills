@@ -19,16 +19,21 @@ If the user only gave a transcript, ask **once**:
 > هل الكلام ده ليه كتاب ولا لا؟ ولو في كلام مش في الكتاب، أحطه في مبحث مستقل؟
 
 If they say "لا كتاب" → mode D, no further source questions.
-If this is a new lesson, ask **one short batch** and record the answers in
-`meta.json` (never build a block you may later be told to delete):
+If this is a new lesson, this step is **blocking**: before extracting,
+correcting, writing the body, writing `meta.json`, or building anything, ask
+**one short batch**, then **stop and wait for the user's answers** and record
+them in `meta.json` (never build a block you may later be told to delete).
+**Never choose a theme, cover, sections, or colophon yourself, and never
+silently fall back to a default** — no answer yet means wait, not consent.
 
 > أنهي ثيم: classic / teal / emerald / navy / slate؟
 > وأنهي غلاف وفهرس: split / band / minimal / frame / ولا حاجة؟
 > وعايز خلاصة؟ أسئلة؟ مفتاح إجابات؟ خاتمة (ذكر/دعاء)؟
 > والسطر الأخير مختصر ولا كامل؟
 
-If there is no answer or the user does not mind, use `classic` + `split`.
-Never ask for a PDF-only regeneration; keep the existing `meta.json` choices.
+Only if the user *explicitly* replies that they do not care / tells you to
+choose may you use `classic` + `split`. Never ask for a PDF-only
+regeneration; keep the existing `meta.json` choices.
 See SKILL.md → "Lesson options in meta.json" for `cover`, `pagination`,
 `sections` and `skip_toc`.
 

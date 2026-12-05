@@ -31,6 +31,7 @@
       "expected_output": "Standalone lecture lesson in mode D: no book cards, no نص_الصفحات file, sections/concepts with TOC, tables, timeline, quiz + answer key, screen-only motion, footer page numbers only.",
       "assertions": [
         "ask once whether the transcript has a book; on 'no' proceed without further source questions",
+        "before building, asks the theme/cover/sections/colophon batch in one go and waits for the reply; does not silently default to classic/split",
         "HTML has no card book / ص NN labels and no page-number placeholders",
         "HTML has TOC anchors with matching ids and at least one table, timeline or concept",
         "no animation outside @media screen; print overrides force animation:none and opacity:1",
