@@ -1,209 +1,123 @@
 ---
 name: droos-pdf
 description: >-
-  Turn Arabic source material into a polished, self-contained HTML lesson and a
-  print-ready A4 PDF. Accepts a scanned book PDF plus a transcript, an
-  already-extracted page text file, or a transcript alone (a lecture summary
-  or a recorded lesson with no book). Book excerpts are paired with short cleaned
-  transcript explanations; transcript-only concepts become their own structured
-  sections. Produces many small units, a real table of contents, tables,
-  timelines, callouts, review questions and a page-number footer. Five themes
-  are available (classic, teal, emerald, navy, slate); the cover+TOC is an
-  independent component (split, band, minimal, frame). Trigger on "الدرس اللي بعده", "اعمل الدرس من
-  صفحة X لـ Y", "حوّل التفريغ والكتاب لـ HTML/PDF", "لخّص المحاضرة دي",
-  "استخرج الصفحات من الـ PDF", or when the user only names a folder, a page
-  range or a transcript file. All lesson content is Arabic, right-to-left;
-  instructions are in English.
+  Converts supplied Arabic material — book pages, transcripts, articles, notes, images, or mixed files — and explicitly requested web research into a polished RTL HTML lesson and A4 PDF with small units, TOC, tables, timelines, visuals and review questions. Use for Arabic lessons, lecture summaries, articles formatted as PDFs, page-image lessons, or lesson regeneration. Not for English documents, forms, or Word/PowerPoint conversion.
 ---
 
-# Droos — Arabic lesson HTML/PDF builder
+# Droos — Arabic lesson HTML/PDF builder (router)
 
-Turns source material into one clean HTML file and one A4 PDF. The written
-output is always **Arabic, RTL**, even though these instructions are English.
+This file is a router, not the manual. Read only the reference your task
+needs (table below). Output is always **Arabic RTL** HTML + print-ready A4 PDF.
+`<skill>` below means the folder containing this `SKILL.md`; commands assume
+your working directory is the lesson folder (`_droos/…` paths are relative
+to it).
 
-Core idea: **small pieces**. One short source excerpt is immediately followed
-by its matching cleaned explanation — never a whole chapter of source next to a
-whole chapter of commentary. When there is no book, each transcript topic
-becomes its own structured section with the same care.
+## Every run — first three steps, in order
 
-## Input contract — five modes
-
-If the input is ambiguous, ask **one short batch of questions**, then proceed.
-
-| Mode | Input | Behaviour |
-|---|---|---|
-| **A** | book PDF + page range + transcript | render pages, OCR draft, manual correction, build units |
-| **B** | pre-extracted page text + transcript | skip OCR, build units |
-| **C** | transcript only, tied to a named book | book cards from the supplied text; no OCR unless PDF given |
-| **D** | transcript only, standalone lecture | no book cards at all; source label = «المحاضرة»; every topic is a section/concept |
-| **E** | "الدرس اللي بعده" | inspect sibling folders, detect next range, confirm before writing |
-
-In modes C/D ask once: **«هل الكلام ده ليه كتاب ولا لا؟»** If the user says no,
-use mode D and stop asking about sources.
-
-### Content that is not in the book
-
-Do **not** silently drop transcript material that has no book passage:
-
-- If it explains a passage that *is* in the book → put the explanation right
-  after that book card (normal unit).
-- If it is a distinct concept the book never mentions → make a standalone
-  `<article class="concept">` with its own TOC entry, using
-  `assets/snippets/concept.html`. Prepend `out_of_book.html` so the reader
-  knows it comes from the lecture, not the book.
-- If you are unsure whether the user wants it at all → ask once:
-  **«الجزء ده مش في الكتاب؛ أحطه في الدرس ولا لا؟»**
-
-Always prefer asking once over guessing. Batch unrelated questions together.
-
-## Themes
-
-Five themes live in `assets/themes/`. They share the same HTML class names;
-only the CSS changes.
-
-| Theme | Fonts | Colours | Best for |
-|---|---|---|---|
-| `classic` (default) | Amiri + Reem Kufi | warm paper, olive/clay/gold | books, fiqh, language, history |
-| `teal` | Tajawal + Cairo + Reem Kufi | ivory, teal/terracotta/gold | contemporary issues, maps, analysis |
-| `emerald` | Scheherazade New + Reem Kufi | ivory, emerald/brass | Quran, tafsir, creed |
-| `navy` | Amiri + Cairo | ivory, navy/gold, double rules | biography, manners, academic |
-| `slate` | Tajawal + Cairo | pale grey, charcoal/amber, square cards | fast revision, summaries, ink-saving |
-
-**BLOCKING — ask before you start.** For every *new* lesson, stop before
-extracting, correcting, writing the body, writing `meta.json`, or building
-anything, and **ask the user once, in a single batch** (do not ask again
-later, and never generate a block you may have to delete). **Wait for the
-answers. Never pick a theme, cover, optional sections, or colophon yourself,
-and never silently fall back to a default** — silence or a missing answer is
-not consent. The only exceptions: (a) the user *explicitly* says they do not
-care / tells you to choose — then use `classic` + `split`; or (b) a simple
-"regenerate the PDF" request — then keep the choices already in `meta.json`
-and do not ask.
-
-1. Which theme? `classic` / `teal` / `emerald` / `navy` / `slate`
-2. Which cover+TOC component? `split` / `band` / `minimal` / `frame` / none
-3. Which optional sections? summary / quiz / answers / closing dhikr
-4. Short colophon or full colophon?
-
-`split` is the recommended cover; `frame` is available but not the first
-choice.
-
-### Cover + TOC is a separate component
-
-`meta.json` → `"cover": "split" | "band" | "minimal" | "frame"`. The cover CSS
-is generated by `build.py` from `{{OPTIONS_CSS}}`; it is **not** tied to a
-theme, so any cover can be combined with any theme (e.g. `band` + `emerald`).
-The cover recipes are the `COVER_CSS` entries in `scripts/build.py`; the
-visual previews live outside the skill in `theme_preview/`.
-
-### Lesson options in `meta.json`
-
-```json
-{
-  "cover": "split",
-  "pagination": {"topic_start_page": true, "keep_units_together": true},
-  "sections": {"quiz": false, "answers": false, "review": false},
-  "skip_toc": ["s3"],
-  "meta": [{"label": "الموضوع", "value": "..."}]
-}
-```
-
-- `pagination.topic_start_page` — every TOC topic (including a standalone
-  `concept`) starts a fresh page; the first section follows the TOC.
-- `pagination.keep_units_together` — units, cards, tables, diagrams and
-  callouts never split across pages. Headings stay with their content.
-- `sections` — set a name to `false` to remove a block **at build time**. Wrap
-  optional blocks in `<!-- @section:name -->` … `<!-- /@section:name -->`;
-  `snippets/quiz.html` and `examples/body.html` already carry these markers.
-- `skip_toc` — remove the matching TOC entries when their sections are off.
-- `meta` — as many rows as needed (no blank padded rows).
-
-## Fixed assets — copy/adapt, never reinvent
-
-- `assets/template.html` — neutral skeleton, **no hardcoded book name**. Every
-  variable is a `{{PLACEHOLDER}}` filled by `scripts/build.py`.
-- `assets/themes/classic.css`, `teal.css`, `emerald.css`, `navy.css`,
-  `slate.css`, `extras.css` — five themes plus a shared component/motion layer.
-  Pick a theme; `extras.css` is always appended. Cover and pagination CSS come
-  from `meta.json` via `{{OPTIONS_CSS}}` (not from hand-edited body CSS).
-- `assets/fonts/` — 18 local woff2 files (Amiri, Reem Kufi, Tajawal, Cairo,
-  Amiri Quran, Scheherazade New). `build.py` copies them next to the output.
-- `assets/snippets/` — `unit`, `table`, `compare`, `callout`, `diagram`,
-  `summary`, `questions`, `concept`, `out_of_book`, `keyterms`, `timeline`,
-  `dates`, `bullets`, `quiz`. Keep the class names so the CSS applies.
-- `scripts/` — `extract_pages.py`, `build.py`, `render_pdf.js`, `verify.py`,
-  `update.sh` (updates an installed copy in place; not used in lesson runs).
-- `references/` — read `workflow.md` every run; the others on demand.
-- `examples/` — **reference only, not read in a normal run**: `body.html` shows
-  every component in one place, and `classic/` + `teal/` are the two original
-  sample outputs. Open one only if unsure how a component should look.
-  Visual previews of all five themes and four covers live **outside** the skill
-  in `theme_preview/` (workspace root) — they are for the user, not the agent.
-- `evals/evals.json` — 5 test cases.
-
-Read `references/workflow.md` at the start of every run.
-
-### What gets read in a normal run
-
-| Always | On demand | Never in a lesson run |
-|---|---|---|
-| `SKILL.md`, `references/workflow.md` | `assets/themes/<chosen>.css` (read by `build.py`), `assets/snippets/<component>` when used, `references/content-style.md`, `references/troubleshooting.md` | `examples/*`, `evals/*`, the other four theme files |
-
-So the agent normally touches **two docs + one theme file**, not the whole
-folder. Examples are for human review only; do not add more of them to the
-skill — put visual previews in `theme_preview/` at the workspace root.
-
-## Workflow (summary)
-
-1. **Map inputs.** Decide the mode. For A, run `extract_pages.py`; for B/C/D
-   read the supplied text directly. Book page numbers come from the printed
-   number in the image, not the PDF index.
-2. **Correct the source.** OCR is a draft only. Read every image and fix verses,
-   hadith wording, numbers and footnotes. Save
-   `نص_الصفحات_<start>_إلى_<end>.txt` (modes A/B/C).
-3. **Clean the transcript.** Map speech to pages/topics, turn a recap into a
-   short `مدخل`, rewrite colloquial Arabic into clean MSA, remove filler, keep
-   examples and distinctions. Apply the "content not in the book" rule above.
-4. **Write a body fragment** using the snippets: many small units; add tables,
-   timelines, key terms, callouts and a quiz where they genuinely help.
-5. **Write `meta.json`** with the four upfront choices (theme, cover, optional
-   sections, colophon) and run
-   `scripts/build.py meta.json body.html index.html --theme <theme>`. It injects
-   the CSS, generates dynamic meta rows, the TOC and the cover/pagination CSS,
-   strips disabled sections, and copies the fonts — self-contained and offline.
-6. **PDF:** `node scripts/render_pdf.js index.html index.pdf`.
-7. **Verify:** `python3 scripts/verify.py index.html index.pdf
-   [نص_الصفحات_....txt] --phrases ... --topic-start`. Fix FAILs; review NOTEs
-   (duplicated quotes, stray characters, topic pages), then regenerate if
-   needed and verify again. Use `--strict-quotes` only when repetition is
-   always a mistake for that lesson.
-8. **Report** the files, page count and page/topic range. Keep it short.
+1. **Config.** Search for `.droos.json` in this bounded order only: (a) a
+   folder the user named, (b) the current lesson folder, (c) its **parent**
+   folder (the series root, e.g. `الفقه الميسر/`). Never walk further.
+   Lesson-folder config overrides parent. If found only in the parent and
+   not yet confirmed for this lesson folder, ask once inside the first
+   batch: use the series config, or create a new one? If none exists, the
+   first batch proposes creating one in the parent (series) folder.
+   Schema and details: `references/build-verify.md` (§ Lesson config).
+2. **Preflight.** Run `python3 <skill>/scripts/preflight.py` (add `--need ocr`
+   before extraction). Only its short output enters context. A FAIL blocks
+   only the step that needs that tool; other missing tools are warnings.
+3. **Ask gate.** If no config/delegation applies, ask the one short batch of
+   material decisions **before writing body/meta** (reading supplied sources
+   first is fine). Never ask again for decisions a valid config covers.
 
 ## Non-negotiables
 
-- **No Paged.js.** It stretches or drops content here. Pagination is the
-  browser's print engine; the footer comes from Playwright's footer template.
-- **Footer only.** Empty header (an invisible `<span>` prevents Playwright's
-  default title/date), footer = `صفحة X من N` and nothing else.
-- **Offline fonts.** Relative `assets/fonts/...` URLs only; no CDN links.
-- **Motion is screen-only.** Fade-ins, hover and the reading-progress bar live
-  inside `@media screen`; `extras.css` and both themes force
-  `animation:none; opacity:1; transform:none` in `@media print`. The PDF must
-  be static and deterministic. Respect `prefers-reduced-motion`.
-- **Small units** — roughly 12–20 for a six-page section. Split any card over
-  ~500 words.
-- **Book page labels** (`ص ٧٧`) are different from PDF page numbers; both are
-  intentional. In mode D there are no book-page labels.
-- **Arabic quality.** Correct typos everywhere. Quran ﴿ ﴾ + `[سورة: آية]`,
-  hadith « » + reference in `.ref`; never guess unclear wording.
-- **TOC integrity.** Every `href="#id"` must have a matching `id` in the body;
-  `verify.py` checks this.
-- **Topic per page** — by default every TOC topic (and standalone concept)
-  starts a new page and each unit stays on one page; do not override unless the
-  user asks.
-- **Asked first, never self-decided (blocking)** — for a new lesson, ask about
-  theme, cover, optional sections and colophon in one short batch and *wait*
-  for the reply before starting any work; never silently pick or default a
-  style yourself. Defaults (`classic` + `split`) apply only if the user
-  explicitly delegates the choice, or on PDF regeneration from an existing
-  `meta.json`. Never build a block you may later be told to remove.
+- Small pieces: one short source excerpt immediately followed by its matching
+  cleaned explanation. No whole-chapter dumps.
+- Offline fonts only (relative `assets/fonts/`); no CDN. **No Paged.js** —
+  the browser print engine paginates; footer only: `صفحة X من N`, empty header.
+- Motion is screen-only (`@media screen`); print output is static/deterministic.
+- Quran `﴿ ﴾` + `[سورة: آية]`; hadith `« »` + `.ref` takhrij; **never guess**
+  sacred wording — re-read the image or fetched source.
+- Every TOC `href="#id"` needs a matching `id`; `verify.py` enforces it.
+- Image credits are **never in the PDF** — they go to `_droos/licenses.md`.
+  Research sources go to `_droos/sources.md`, never hotlinked.
+
+## Dispatch — read only your row
+
+| Your task | Read | Do not read |
+|---|---|---|
+| New input, unclear or mixed sources | `references/ingest.md` | compose, build-verify |
+| Topic only, no sources supplied | `references/research.md` (ask first) | ingest anatomy beyond the ask |
+| Writing/rewriting the body | `references/compose.md` + `references/content-style.md` | build-verify, troubleshooting |
+| Build / render / verify / regenerate / theme change | `references/build-verify.md` | ingest, compose |
+| Something failed | `references/troubleshooting.md` — grep its heading, read that section | the whole file |
+
+References are one level deep from here. Snippets in `assets/snippets/` are
+read one at a time, only the component you are about to use. Themes CSS is
+read by `build.py`, never by you. `examples/` is reference-only — open
+`examples/body.html` (every component) only when unsure how one should look.
+
+## Questions — priority ladder (ask last, once, in one batch)
+
+Resolve each material decision (theme, cover, sections, colophon, length,
+images) by the first rung that applies: **1** explicit in this request
+(including semantic delegation — «بسرعة», «اختر أنت», «الافتراضي» → `classic` +
+`split`, announced in the final report) → **2** lesson-folder `.droos.json` →
+**3** confirmed series config in the parent → **4** existing lesson
+`meta.json` (regeneration) → **5** ask once, before body/meta. Source
+ambiguity is per-run, not stored: when unclear, ask once («في مصادر تانية؟»
+/ book or standalone? / research-vs-supply-a-source for topic-only) — but
+never re-ask style decisions a config already covers, and never ask on
+regeneration. Silence is not consent on rung 5; a delegated choice is stated
+in the report, never silent.
+
+## Themes, covers, length
+
+Themes (CSS only, same classes): `classic` (Amiri/Reem Kufi — default;
+books, fiqh, language), `teal` (Tajawal/Cairo — contemporary issues, maps),
+`emerald` (Scheherazade — Quran/tafsir/creed), `navy` (Amiri/Cairo —
+biography, academic), `slate` (Tajawal/Cairo — fast revision, ink-saving).
+Covers are independent of theme, from `meta.json` `"cover"`: `split`
+(recommended), `band`, `minimal`, `frame`, none. Length presets:
+`short` (1–2 PDF pages, 3–5 units, no quiz by default), `standard` (current
+rhythm), `long` (split a long source into a serial). Theme/cover/sections/
+length/colophon live in `.droos.json` and are snapshotted into each lesson's
+`meta.json`; there is no other place to record them.
+
+## Folder layout
+
+Lesson root keeps only the deliverable: `<expressive-title>.pdf` (sanitised
+title slug, Arabic kept). Everything else lives in a sibling work folder the
+skill creates: `_droos/` holds `<title>.html` + `assets/fonts/`, `body.html`,
+`meta.json`, extracted/source text, `blocks.json`/`map.json` when used,
+`images/`, `licenses.md`, `sources.md`. Exception: config `keep_html_in_root:
+true` also copies the HTML (with its `assets/fonts/`) to the root.
+
+## Inputs at a glance (detail: `references/ingest.md`)
+
+Any combination works — adapters, not modes: book PDF (text-layer probed
+first, scanned → render+OCR), page-image folder, extracted text, authored
+article/notes (Markdown included; title suffices, no book/page range
+required), transcript, mixed files (each block keeps `provenance`; `page` is
+optional), series continuation («الدرس اللي بعده» — detect from siblings),
+explicit web research (`references/research.md`). Page range is an optional
+filter, never a prerequisite.
+
+## Scripts — run, do not read
+
+- `scripts/preflight.py` — tool check (step 2 above).
+- `scripts/extract_pages.py` — `--probe` / `--text-only` for text-layer PDFs;
+  default renders+OCR drafts scanned ranges.
+- `scripts/build.py meta.json _droos/body.html _droos/<title>.html` — theme
+  from CLI `--theme` or `meta.json` `"theme"`; builds TOC/meta rows/cover CSS;
+  copies fonts next to the HTML.
+- `scripts/render_pdf.js <html> <lesson-root>/<title>.pdf` — Playwright A4.
+- `scripts/verify.py <html> <pdf> [source.txt] --phrases … --min-pages …` —
+  gates; fix FAILs and re-verify. Preset-minimums: short=1, standard=8.
+- `scripts/update.sh` — updates an installed copy of the skill in place;
+  never used during a lesson run.
+
+## Done
+
+`verify.py` PASS, then a short report: PDF path, HTML path, page count,
+config/profile actually used, and any announced defaults or questions left.

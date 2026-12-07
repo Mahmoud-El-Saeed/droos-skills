@@ -11,7 +11,10 @@ or both.
 - Address the reader as a student: `اعلم`, `تنبّه`, `وقد بيّن الشيخ...`.
 - For a book lesson: `المصنف رحمه الله` / `الشيخ رحمه الله`. For a standalone
   lecture: `الشيخ` or `المحاضر` — do not invent a book attribution.
-- Be reverent but concise. Do not add rulings beyond the source.
+- Be reverent but concise. Do not add rulings beyond the source. Exception:
+  in explicit research mode (`references/research.md`), documented web
+  sources count as "the source" — nothing may be added from model memory,
+  and sacred text still comes only from fetched wording.
 
 ## Correcting the transcript
 
@@ -33,7 +36,7 @@ or both.
   TOC entry: `التعريف`، `لماذا يهمّ`، `الدليل`، `أمثلة`، `فروق وتنبيهات`،
   `ما يجب تجنّبه`، `الخلاصة`. Put `out_of_book.html` immediately before it.
   Ask the user first if it is unclear whether they want it at all.
-- **Standalone lecture (mode D)** → no book cards anywhere. Every topic is a
+- **Standalone lecture/article** → no book cards anywhere. Every topic is a
   section or concept. `المصدر` in the masthead says «المحاضرة» or the lecture
   title. Do not fake page numbers.
 
@@ -75,7 +78,7 @@ is screen-only; never write custom animation into the body HTML.
 - Section numbering: Arabic-Indic `١، ٢، ٣...` in `.section-num`.
 - Unit numbering restarts inside each section, in `.unit-label .unum`.
 - Book page labels use the **book page**, e.g. `ص ٧٧`. The PDF footer has its
-  own sequential number. In mode D there are no book-page labels.
+  own sequential number. In standalone lessons there are no book-page labels.
 - Every `id` used in `meta.json`'s `toc` must exist in the body.
 
 ## Closing material

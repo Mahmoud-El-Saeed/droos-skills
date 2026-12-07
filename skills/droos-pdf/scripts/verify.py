@@ -107,8 +107,10 @@ def main():
     else:
         notes.append("pdfinfo unavailable; skipped page count")
 
+    pdf_text = None
     if shutil.which("pdftotext"):
         text = run(["pdftotext", str(args.pdf), "-"]).stdout
+        pdf_text = text
         for ch in INVISIBLE:
             text = text.replace(ch, "")
         if not re.search(r"صفحة\s*\d+\s*من\s*\d+", text):
@@ -160,12 +162,9 @@ def main():
 
     # Topic headings should sit near the top of a page.
     if args.topic_start and shutil.which("pdftotext"):
-        info = run(["pdfinfo", str(args.pdf)]).stdout
-        pm = re.search(r"Pages:\s+(\d+)", info)
-        total = int(pm.group(1)) if pm else 0
-        page_texts = [norm_ar(run(["pdftotext", "-f", str(p), "-l", str(p),
-                                   str(args.pdf), "-"]).stdout)[:250]
-                      for p in range(1, total + 1)]
+        # Reuse the single full-document pass above; \f separates pages.
+        full_text = pdf_text or run(["pdftotext", str(args.pdf), "-"]).stdout
+        page_texts = [norm_ar(t)[:250] for t in full_text.split("\f")]
         for raw in re.findall(r'<span class="toc-title">(.*?)</span>', html, re.S):
             title = norm_ar(re.sub(r"<[^>]+>", "", raw))
             # pdftotext can drop a letter from a shaped Arabic heading, so use

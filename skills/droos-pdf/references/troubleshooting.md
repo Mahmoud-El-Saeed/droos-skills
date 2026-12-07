@@ -43,9 +43,12 @@ footer.
 
 ## OCR produced nonsense
 
-The PDF is scanned; `pdftotext` yields nothing. Run `pdftoppm` at 300 dpi, use
-`--crops` for footnotes/diacritics, and correct against the images by hand —
-especially Arabic-Indic digits in hadith and footnote numbers.
+First probe: `extract_pages.py BOOK.pdf START END . --probe` prints
+`TEXT_LAYER` when the PDF already has a text layer (use `--text-only` then —
+no rendering, no OCR) or `SCANNED` when it does not. Only for scanned PDFs:
+`pdftotext` yields nothing, so run `pdftoppm` at 300 dpi, use `--crops` for
+footnotes/diacritics, and correct against the images by hand — especially
+Arabic-Indic digits in hadith and footnote numbers.
 
 ## Fonts missing or wrong
 
@@ -82,7 +85,7 @@ npx playwright install chromium
 
 ## Transcript-only lesson has empty meta fields
 
-For mode D set `"kind": "محاضرة"` and omit `pages`. `build.py` then fills
+For standalone lessons set `"kind": "محاضرة"` and omit `pages`. `build.py` then fills
 `المصدر` with the lecture name and does not invent page labels. If `topic` is
 empty the first meta cell shows `—`; supply a short `topic` for a better cover.
 

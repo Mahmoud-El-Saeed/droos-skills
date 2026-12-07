@@ -3,12 +3,14 @@
 
 Usage:
   build.py META.json BODY.html OUTPUT.html [--theme classic|teal|path.css]
+  (--theme overrides meta.json "theme"; without either, classic is used)
 
 META.json (only `title` is required):
 {
   "title":       "عنوان الدرس",
+  "theme":       "classic",               // optional; CLI --theme wins
   "book_title":  "فضل الغني الحميد",     // omit for transcript-only lessons
-  "kind":        "كتاب",                 // كتاب | محاضرة | مادة
+  "kind":        "مادة",                 // كتاب | محاضرة | مادة (write explicitly)
   "kicker":      "الدرس الثالث عشر",
   "pages":       "٧٧ — ٨٢",              // or {"start": "٧٧", "end": "٨٢"}
   "topic":       "التوحيد وأقسام الشرك",
@@ -142,31 +144,43 @@ def main():
     ap.add_argument("meta", type=Path)
     ap.add_argument("body", type=Path)
     ap.add_argument("output", type=Path)
-    ap.add_argument("--theme", default="classic",
-                    help="classic (default), teal, or a path to a .css file")
+    ap.add_argument("--theme", default=None,
+                    help="classic, teal, or a path to a .css file "
+                         "(default: meta.json \"theme\", else classic)")
     args = ap.parse_args()
 
     meta = json.loads(args.meta.read_text(encoding="utf-8"))
-    title = meta.get("title", "").strip()
+    title = str(meta.get("title") or "").strip()
     if not title:
         sys.exit("META.json must contain a non-empty 'title'")
     if not args.body.is_file():
         sys.exit(f"body file not found: {args.body}")
 
-    theme_css = Path(args.theme)
+    theme_name = (args.theme or "").strip() or str(meta.get("theme") or "").strip() or "classic"
+    theme_css = Path(theme_name)
+    if not theme_css.is_file() and (args.meta.parent / theme_name).is_file():
+        theme_css = args.meta.parent / theme_name
     if not theme_css.is_file():
-        theme_css = THEMES / f"{args.theme}.css"
+        theme_css = THEMES / f"{theme_name}" if theme_name.endswith(".css") else THEMES / f"{theme_name}.css"
     if not theme_css.is_file():
-        sys.exit(f"theme not found: {args.theme} (looked in {THEMES})")
+        sys.exit(f"theme not found: {theme_name} (looked in {THEMES})")
     css = theme_css.read_text(encoding="utf-8").strip() + "\n\n"
     extras = (THEMES / "extras.css").read_text(encoding="utf-8").strip()
     css += extras + "\n"
 
-    book = meta.get("book_title", "").strip()
-    kind = meta.get("kind", "كتاب").strip() or "كتاب"
+    book = str(meta.get("book_title") or "").strip()
+    raw_kind = str(meta.get("kind") or "").strip()
+    if raw_kind:
+        kind = raw_kind
+    else:
+        # Legacy metas without kind: a book_title implies a book lesson.
+        # Warn rather than silently changing a rebuild's masthead.
+        kind = "كتاب" if book else "مادة"
+        print(f"warning: meta.json has no 'kind'; defaulting to {kind!r} "
+              f"(write \"kind\" explicitly to silence this)", file=sys.stderr)
     pages = page_string(meta.get("pages"))
-    source = meta.get("source", "").strip()
-    topic = meta.get("topic", "").strip()
+    source = str(meta.get("source") or "").strip()
+    topic = str(meta.get("topic") or "").strip()
 
     source_label = f"{kind} «{book}»" if book else kind
     subtitle_parts = [source_label]

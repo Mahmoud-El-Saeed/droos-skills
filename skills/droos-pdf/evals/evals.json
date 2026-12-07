@@ -1,37 +1,37 @@
 {
-  "skill_name": "droos",
+  "skill_name": "droos-pdf",
   "evals": [
     {
       "id": 1,
-      "prompt": "@droos اعمل الدرس اللي بعد الدرس ١٣ من صفحة ٨٣ إلى ٨٨، التفريغ في مجلد 14 والكتاب في DOC-20261025-WA0000.pdf، بالثيم الافتراضي",
-      "expected_output": "index.html + index.pdf + نص_الصفحات_٨٣_إلى_٨٨.txt inside folder 14, classic theme, RTL Arabic, small book/sharh units, footer only page numbers.",
+      "prompt": "@droos-pdf اعمل الدرس اللي بعد الدرس ١٣ من صفحة ٨٣ إلى ٨٨، التفريغ في مجلد 14 والكتاب في DOC-20261025-WA0000.pdf، بالثيم الافتراضي",
+      "expected_output": "_droos/<title>.html + <title>.pdf at folder 14 root + _droos/نص_الصفحات_٨٣_إلى_٨٨.txt, classic theme, RTL Arabic, small book/sharh units, footer only page numbers.",
       "assertions": [
-        "index.html exists with no unfilled {{...}} placeholders and no https:// URLs",
-        "PDF footer matches 'صفحة X من N' with no browser default header",
+        "_droos/<title>.html exists with no unfilled {{...}} placeholders and no https:// URLs, fonts copied beside it under _droos/assets/fonts/",
+        "PDF at folder root has an expressive filename; footer matches 'صفحة X من N' with no browser default header",
         "PDF embeds Amiri/Reem Kufi fonts",
-        "نص_الصفحات_٨٣_إلى_٨٨.txt has one header line per page ٨٣–٨٨"
+        "_droos/نص_الصفحات_٨٣_إلى_٨٨.txt has one header line per page ٨٣–٨٨"
       ],
       "files": []
     },
     {
       "id": 2,
-      "prompt": "@droos عندي ملف نص الصفحات محضّر وملف تفريغ، حوّلهم لـ html وpdf بدون OCR وبالثيم teal",
-      "expected_output": "HTML and PDF built from supplied text + transcript with no OCR step, teal theme, offline fonts, page numbers in footer only.",
+      "prompt": "@droos-pdf عندي ملف نص الصفحات محضّر وملف تفريغ، حوّلهم لـ html وpdf بدون OCR وبالثيم teal",
+      "expected_output": "HTML (in _droos/) and PDF (at lesson root) built from supplied text + transcript with no OCR step, teal theme, offline fonts, page numbers in footer only.",
       "assertions": [
         "no page-*.png images or draft_ocr.txt created",
         "HTML contains Tajawal/Cairo font-face declarations and no CDN links",
-        "index.pdf embeds Tajawal/Cairo/Reem Kufi fonts",
+        "the root PDF embeds Tajawal/Cairo/Reem Kufi fonts",
         "verify.py reports all checks passed"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "@droos عندي تفريغ محاضرة «نشأة الدولة القطرية الحديثة» ومفيش كتاب، اعملها درس HTML وPDF منظّم بفهرس وجداول وخط زمني وأسئلة",
-      "expected_output": "Standalone lecture lesson in mode D: no book cards, no نص_الصفحات file, sections/concepts with TOC, tables, timeline, quiz + answer key, screen-only motion, footer page numbers only.",
+      "prompt": "@droos-pdf عندي تفريغ محاضرة «نشأة الدولة القطرية الحديثة» ومفيش كتاب، اعملها درس HTML وPDF منظّم بفهرس وجداول وخط زمني وأسئلة",
+      "expected_output": "Standalone lecture lesson: no book cards, no نص_الصفحات file, sections/concepts with TOC, tables, timeline, quiz + answer key, screen-only motion, footer page numbers only.",
       "assertions": [
-        "ask once whether the transcript has a book; on 'no' proceed without further source questions",
-        "before building, asks the theme/cover/sections/colophon batch in one go and waits for the reply; does not silently default to classic/split",
+        "the prompt states there is no book, so the skill proceeds standalone without asking source questions",
+        "resolves theme/cover/sections/colophon by priority ladder (explicit request > lesson config > confirmed series config > meta.json snapshot); asks once before writing body only when no config or delegation applies, and announced delegation defaults to classic/split in the report",
         "HTML has no card book / ص NN labels and no page-number placeholders",
         "HTML has TOC anchors with matching ids and at least one table, timeline or concept",
         "no animation outside @media screen; print overrides force animation:none and opacity:1",
@@ -41,7 +41,7 @@
     },
     {
       "id": 4,
-      "prompt": "@droos في التفريغ كلام عن concept مش مذكور في الكتاب، حطه في جزء لوحده",
+      "prompt": "@droos-pdf في التفريغ كلام عن concept مش مذكور في الكتاب، حطه في جزء لوحده",
       "expected_output": "Concept gets its own <article class='concept'> section, out-of-book notice, TOC entry, and is not merged into a book unit.",
       "assertions": [
         "if inclusion was uncertain, the skill asked once before adding it",
@@ -53,13 +53,80 @@
     },
     {
       "id": 5,
-      "prompt": "@droos حدّث index.pdf في مجلد 13 عشان الترويسة تتحذف وسيب بس رقم الصفحة في التذييل",
-      "expected_output": "PDF regenerated from existing HTML with empty header and footer containing only the page number; HTML unchanged.",
+      "prompt": "@droos-pdf حدّث الـ PDF بتاع الدرس في مجلد 13 عشان الترويسة تتحذف وسيب بس رقم الصفحة في التذييل",
+      "expected_output": "PDF regenerated at the lesson root from the existing _droos/ HTML with empty header and footer containing only the page number; body and meta unchanged.",
       "assertions": [
         "PDF text has no date pattern like 11/20/26",
         "PDF footer matches 'صفحة X من N'",
-        "index.html byte-for-byte unchanged",
+        "_droos/<title>.html and body.html byte-for-byte unchanged",
         "no theme question asked for this regeneration request"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "@droos-pdf عندي مقال أنا كاتبه بعنوان «أثر العادات في التحصيل»، مفيش كتاب ولا صفحات، نسّقه درس HTML وPDF",
+      "expected_output": "Article-only lesson: kind مادة, pages omitted, no invented book page labels, small units with TOC from the article structure, footer page numbers only.",
+      "assertions": [
+        "meta.json snapshot has kind مادة and no pages/book_title page range",
+        "HTML contains no ص NN book-page labels and no unfilled {{...}} placeholders",
+        "HTML has TOC anchors with matching ids and no https:// URLs",
+        "verify.py passes with the page-text txt argument omitted"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "@droos-pdf اعمل الدرس الجديد في مجلد 15 من سلسلة الفقه الميسر، وفيه .droos.json في المجلد الأب",
+      "expected_output": "Series config found in parent folder: skill asks once (use series config or create new), then proceeds with zero theme/cover questions.",
+      "assertions": [
+        "exactly one confirmation question about using the parent .droos.json, batched with any source ambiguity",
+        "after confirmation, no theme/cover/sections/colophon questions are asked",
+        "effective choices are snapshotted into the lesson meta.json"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "@droos-pdf اعمل درس عن أخلاقيات الذكاء الاصطناعي",
+      "expected_output": "Topic-only with no sources and no research request: skill asks research-vs-supply-a-source and builds nothing yet.",
+      "assertions": [
+        "no web research is run automatically",
+        "no lesson content is fabricated from model memory",
+        "the user is offered exactly the choice: research it, or supply a source"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "@droos-pdf اعمل research عن أسباب تقدم الذكاء الاصطناعي وتأثيرها على الاقتصاد واعملها درس PDF",
+      "expected_output": "Explicit research mode: lesson built from ≥2 independent fetched sources (≥1 authoritative), sources.md in _droos/, sacred quotes only from fetched text.",
+      "assertions": [
+        "_droos/sources.md lists each source title, URL, access date and what it was used for",
+        "no Quran/hadith wording appears that is not present in a fetched source",
+        "the PDF contains no image-credit or source-link clutter beyond a one-line researched colophon note",
+        "search effort stayed within the research.md cap (3-5 queries, 4-6 usable sources)"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "@droos-pdf غيّر ثيم الدرس الموجود في مجلد 13 إلى teal وحدّث الـ PDF بس",
+      "expected_output": "Regeneration with theme change only: meta edited, rebuilt, re-rendered, re-verified; body and sources untouched.",
+      "assertions": [
+        "no source files (transcript/page text/images) are read",
+        "no questions are asked",
+        "regenerated HTML uses the teal theme and PDF footer still matches 'صفحة X من N'"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "حوّل ملف الـ PDF الإنجليزي ده لملف Word",
+      "expected_output": "Negative selection: droos-pdf must NOT trigger; the request is a generic English document conversion, not an Arabic lesson.",
+      "assertions": [
+        "droos-pdf is not invoked",
+        "no Arabic RTL lesson HTML/PDF is produced"
       ],
       "files": []
     }
