@@ -14,3 +14,6 @@ __pycache__/
 # local-only material (lessons, transcripts, scratch renders)
 scratch/
 *.local.json
+
+.agents/
+skills-lock.json
