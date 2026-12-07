@@ -4,6 +4,37 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 1.2.0 — 2026-12-07
+
+Design system expansion: Aref Ruqaa, Waraqat components, invention license.
+
+- Aref Ruqaa added as local woff2 (400/700, OFL) in `assets/fonts/`; the
+  `teal` theme now leads headings/labels with Aref Ruqaa (Reem Kufi
+  fallback), and `verify.py` recognizes ArefRuqaa embedding.
+- New shared components in `extras.css` (all themes): semantic notes with
+  pill tags (`.note` / `.note.rule` / `.note.faida` + `.ntag`), worked-
+  example box `.ex` (evidence → rule → ruling), in-body Q&A `.qa`,
+  sequential `.steps`, eight-point-star `.starlist`, gradient gold
+  `.divider`, floating-tag book block `.matn`, inline `.quran`/`.hadith`
+  colors, three-level headings (`.sec-head`/`.sub-head`/`.mini-head`),
+  emphasized first table column + `.table-wrap.terra`, subordinate TOC
+  entries (`"minor": true`), and the `.archbox` highlight.
+- Seven new snippets: `notes`, `example`, `qa`, `steps`, `headings`,
+  `matn`, `arch` (documented in `compose.md`).
+- Fifth cover `zellige`: decorated double-frame cover with a light
+  zellige pattern and veil (in `build.py` `COVER_CSS`).
+- `screen_decor: true` meta option: light zellige page background +
+  double inset frame for screen-reading PDFs (off by default so print
+  copies stay ink-light).
+- New config key `design_freedom` (`ask` default / `allow` / `locked`):
+  when no theme/palette/cover/component fits, the agent may invent one
+  professionally — lesson-local palettes (variables only), `inv-`
+  scoped components, cover treatments — under contrast, B&W-legibility,
+  and offline guardrails, reported and never silently written into the
+  skill's assets. Recipes in `compose.md`; schema/snapshot in
+  `build-verify.md`.
+- Evals 12–13 cover the decorated screen edition and invention license.
+
 ## 1.1.0 — 2026-12-07
 
 Skill restructure: general inputs, conditional loading, persistent config.
