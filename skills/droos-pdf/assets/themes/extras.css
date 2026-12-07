@@ -268,3 +268,97 @@
   .foot{margin-top:18pt;padding-top:8pt}
   .foot p{font-size:8.5pt}
 }
+
+/* ============================================================
+   مكونات «الورقات» (أُضيفت 2026-12): ملاحظات دلالية بتاج كبسولة،
+   صندوق مثال، س/ج، خطوات، قوائم نجمة، عناوين ثلاثية، متن بتاج عائم،
+   آية/حديث ملوّنان، زخرفة صفحات الشاشة. تستخدم variables الثيمات الخمسة.
+   ============================================================ */
+
+/* --- ملاحظات بتاج: note=تنبيه/تعقيب، rule=قاعدة/ضابط، faida=فائدة --- */
+.note{border:1px dashed var(--clay);background:var(--paper)}
+.note .ntag{display:inline-block;font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;font-size:12px;color:#fff;background:var(--clay);padding:1px 12px;border-radius:999px;margin-bottom:6px;line-height:1.9}
+.note.rule{border-color:var(--olive);background:var(--paper2,var(--paper))}
+.note.rule .ntag{background:var(--olive)}
+.note.faida{border-color:var(--gold);background:var(--paper2,var(--paper))}
+.note.faida .ntag{background:var(--gold)}
+
+/* --- صندوق المثال: الدليل ← القاعدة ← الحكم --- */
+.ex{margin:14px 0;padding:13px 17px;background:linear-gradient(180deg,var(--paper),var(--paper2,var(--paper)));border:1px solid var(--line);border-inline-end:4px solid var(--gold);border-radius:6px}
+.ex .etag{display:block;font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;color:var(--gold);font-weight:700;font-size:14px;margin-bottom:5px}
+.ex p{margin:0 0 6px;text-align:justify}
+.ex p:last-child{margin-bottom:0}
+
+/* --- س question / ج answer داخل الشرح --- */
+.qa{margin:14px 0}
+.qa .q{display:flex;gap:8px;align-items:flex-start;font-weight:700;color:var(--olive-dark);margin-bottom:5px}
+.qa .q::before{content:"س";flex:0 0 auto;width:22px;height:22px;line-height:22px;text-align:center;background:var(--olive);color:#fff;border-radius:50%;font-family:"Aref Ruqaa","Reem Kufi",sans-serif;font-size:12px;margin-top:2px}
+.qa .a{display:flex;gap:8px;align-items:flex-start;padding-inline-start:10px}
+.qa .a::before{content:"ج";flex:0 0 auto;width:22px;height:22px;line-height:22px;text-align:center;background:var(--clay);color:#fff;border-radius:50%;font-family:"Aref Ruqaa","Reem Kufi",sans-serif;font-size:12px;margin-top:2px}
+.qa p{text-align:justify}
+
+/* --- خطوات/مراحل متسلسلة (بديل نصي خفيف عن diagram) --- */
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.steps .step{flex:1 1 30%;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--clay);border-radius:4px;padding:10px 14px}
+.steps .step .sn{display:block;font-family:"Aref Ruqaa","Reem Kufi",sans-serif;color:var(--clay);font-weight:700;font-size:13px;margin-bottom:3px}
+.steps .step p{margin:0;text-align:justify}
+
+/* --- قوائم بنجمة ثمانية --- */
+.starlist{list-style:none;margin:8px 0 12px;padding:0}
+.starlist>li{position:relative;padding-inline-start:26px;margin-bottom:8px;line-height:1.9;text-align:justify}
+.starlist>li::before{content:"";position:absolute;inset-inline-start:2px;top:.35em;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23B08D47'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.starlist.turq>li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%231E847F'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* --- فاصل بخط ذهبي متدرج (النجمة عنصر .star موجود أصلًا) --- */
+.divider .line{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* --- المتن: كارت نص الكتاب بتاج عائم --- */
+.matn{position:relative;margin:18px 0;padding:16px 18px;background:linear-gradient(180deg,var(--paper),var(--paper2,var(--paper)));border:1px solid var(--gold-soft,var(--line));border-inline-start:5px solid var(--olive);border-radius:3px 18px 18px 3px}
+.matn .matn-tag{position:absolute;top:-11px;inset-inline-start:14px;background:var(--olive);color:#fff;font-family:"Aref Ruqaa","Reem Kufi",sans-serif;font-size:12px;padding:1px 14px;border-radius:999px;line-height:1.9}
+.matn p{margin:0 0 8px;text-align:justify}
+.matn p:last-child{margin-bottom:0}
+.matn .q{color:var(--olive-dark);font-weight:700}
+
+/* --- آية/حديث داخل الفقرة (البلوك المستقل .ayah كما هو) --- */
+.quran{font-family:"Amiri Quran","Amiri",serif;color:var(--olive-dark);font-weight:700}
+.hadith{font-family:"Amiri Quran","Amiri",serif;color:var(--clay-dark);font-weight:700}
+
+/* --- عناوين ثلاثية المستويات --- */
+.sec-head{display:flex;align-items:center;gap:12px;margin:22px 0 14px;padding:12px 16px;background:var(--paper2,var(--paper));background:linear-gradient(270deg,color-mix(in srgb,var(--olive) 12%,transparent),color-mix(in srgb,var(--olive) 3%,transparent));border-inline-start:4px solid var(--clay);border-radius:4px}
+.sec-head .num{flex:0 0 auto;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--olive);color:#fff;border-radius:50%;box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--gold);font-family:"Aref Ruqaa","Reem Kufi",sans-serif;font-size:16px;font-weight:700}
+.sec-head h2{font-family:"Aref Ruqaa","Reem Kufi",sans-serif;font-size:21px;margin:0;color:var(--olive-dark);line-height:1.6}
+.sec-head .en{display:block;font-family:"Cairo","Tajawal",sans-serif;font-size:11px;font-weight:400;color:var(--brown-soft,var(--gold));margin-top:2px}
+.sub-head{display:flex;align-items:center;gap:9px;margin:18px 0 9px;font-family:"Aref Ruqaa","Reem Kufi",sans-serif;font-size:17px;color:var(--clay);font-weight:700}
+.sub-head::before{content:"";width:13px;height:13px;flex:0 0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23B08D47'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.sub-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--clay) 55%,transparent),transparent)}
+.mini-head{margin:14px 0 7px;font-family:"Aref Ruqaa","Reem Kufi",sans-serif;font-size:15px;color:var(--olive-dark);font-weight:700;padding-inline-start:10px;border-inline-start:3px solid color-mix(in srgb,var(--olive) 55%,transparent)}
+
+/* --- جداول: عمود أول مبرز + نسخة ملونة --- */
+.table-wrap table td:first-child{font-weight:700;color:var(--olive-dark)}
+.table-wrap.terra thead th{background:var(--clay)}
+.table-wrap.terra table td:first-child{color:var(--clay-dark)}
+
+/* --- فهرس: بنود فرعية (minor:true في meta toc) --- */
+.toc li.minor .toc-num{background:transparent;color:var(--clay);border:1.5px solid var(--clay)}
+.toc li.minor .toc-title{color:var(--brown-soft,var(--gold));font-weight:400}
+
+/* --- قوس (بطاقة مؤلف/صورة مميزة، يُستخدم باعتدال) --- */
+.archbox{background:linear-gradient(180deg,color-mix(in srgb,var(--olive) 10%,transparent),transparent);border:1.5px solid color-mix(in srgb,var(--olive) 45%,transparent);border-radius:47% 47% 8px 8px/42% 42% 8px 8px;padding:26px 18px 14px;text-align:center;margin:14px 0}
+.archbox h4{font-family:"Aref Ruqaa","Reem Kufi",sans-serif;color:var(--olive-dark);font-size:16px;margin:0 0 6px}
+.archbox p{margin:0}
+
+/* --- زخرفة صفحات نسخة الشاشة (meta: "screen_decor": true) --- */
+body.screen-decor{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B08D47' stroke-opacity='0.4' stroke-width='1'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='48' y='48' width='32' height='32'/%3E%3Crect x='48' y='48' width='32' height='32' transform='rotate(45 64 64)'/%3E%3Crect x='48' y='-16' width='32' height='32'/%3E%3Crect x='48' y='-16' width='32' height='32' transform='rotate(45 64 0)'/%3E%3Crect x='-16' y='48' width='32' height='32'/%3E%3Crect x='-16' y='48' width='32' height='32' transform='rotate(45 0 64)'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px;background-blend-mode:multiply}
+body.screen-decor::before{content:"";position:fixed;inset:4.5mm;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);pointer-events:none;z-index:999}
+body.screen-decor::after{content:"";position:fixed;inset:6mm;border:1px solid color-mix(in srgb,var(--olive) 25%,transparent);pointer-events:none;z-index:999}
+
+@media print{
+  .sec-head h2{font-size:14pt}
+  .sec-head .num{width:30pt;height:30pt;font-size:12pt}
+  .sub-head{font-size:12.5pt}
+  .mini-head{font-size:11.5pt}
+  .note .ntag,.matn .matn-tag{font-size:9pt}
+  .ex .etag{font-size:10.5pt}
+  .steps .step .sn{font-size:10pt}
+  .archbox h4{font-size:12pt}
+}

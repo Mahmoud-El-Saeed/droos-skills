@@ -126,7 +126,7 @@ def main():
 
     if shutil.which("pdffonts"):
         fonts = run(["pdffonts", str(args.pdf)]).stdout
-        names = ("Amiri", "Reem", "Tajawal", "Cairo", "Scheherazade")
+        names = ("Amiri", "Reem", "Aref", "Tajawal", "Cairo", "Scheherazade")
         if not any(n in fonts for n in names):
             failures.append("PDF does not embed any expected Arabic font")
         else:

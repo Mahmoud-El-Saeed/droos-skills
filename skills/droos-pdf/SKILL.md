@@ -74,11 +74,14 @@ in the report, never silent.
 ## Themes, covers, length
 
 Themes (CSS only, same classes): `classic` (Amiri/Reem Kufi — default;
-books, fiqh, language), `teal` (Tajawal/Cairo — contemporary issues, maps),
-`emerald` (Scheherazade — Quran/tafsir/creed), `navy` (Amiri/Cairo —
-biography, academic), `slate` (Tajawal/Cairo — fast revision, ink-saving).
+books, fiqh, language), `teal` (Aref Ruqaa headings + Tajawal/Cairo —
+contemporary issues, maps, classical texts), `emerald` (Scheherazade —
+Quran/tafsir/creed), `navy` (Amiri/Cairo — biography, academic), `slate`
+(Tajawal/Cairo — fast revision, ink-saving).
 Covers are independent of theme, from `meta.json` `"cover"`: `split`
-(recommended), `band`, `minimal`, `frame`, none. Length presets:
+(recommended), `band`, `minimal`, `frame`, `zellige` (decorated
+double-frame), none. `screen_decor: true` adds a light zellige page
+background + double frame for screen-reading PDFs (off by default). Length presets:
 `short` (1–2 PDF pages, 3–5 units, no quiz by default), `standard` (current
 rhythm), `long` (split a long source into a serial). Theme/cover/sections/
 length/colophon live in `.droos.json` and are snapshotted into each lesson's

@@ -109,6 +109,17 @@ COVER_CSS = {
   .toc ol li{border-bottom:1px dotted var(--line);padding:5pt 2pt}
 }
 """,
+    "zellige": """
+@media print{
+  .masthead{margin:8mm 10mm 0;padding:16mm 12mm 12mm;border:2px solid var(--olive);outline:1px solid var(--gold);outline-offset:5px;text-align:center;box-shadow:none;background-color:var(--paper);background-image:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.94),rgba(255,255,255,.78) 65%,rgba(255,255,255,.55)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B08D47' stroke-opacity='0.4' stroke-width='1'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='48' y='48' width='32' height='32'/%3E%3Crect x='48' y='48' width='32' height='32' transform='rotate(45 64 64)'/%3E%3Crect x='48' y='-16' width='32' height='32'/%3E%3Crect x='48' y='-16' width='32' height='32' transform='rotate(45 64 0)'/%3E%3Crect x='-16' y='48' width='32' height='32'/%3E%3Crect x='-16' y='48' width='32' height='32' transform='rotate(45 0 64)'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,150px 150px;background-position:center,center}
+  .masthead .band{display:none}
+  .masthead::before{content:"بسم الله الرحمن الرحيم";display:block;font-size:12pt;color:var(--olive-dark);margin-bottom:10pt;font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif}
+  .masthead h1{font-size:28pt;line-height:1.5;margin:8pt 0}
+  .masthead .lesson-meta{max-width:135mm;margin:14pt auto 0}
+  .toc{margin:9mm 10mm 0;max-width:155mm}
+  .toc ol li{border-bottom:1px dotted var(--line);padding:5pt 2pt}
+}
+""",
 }
 
 
@@ -121,8 +132,8 @@ def options_css(meta, meta_count):
         rules.append(".section.first{break-before:auto!important;page-break-before:auto!important}")
         rules.append("#c1{break-before:page!important;page-break-before:always!important}")
     if pg.get("keep_units_together", True):
-        rules.append(".unit,.concept,.note,.callout,.diagram,.table-wrap,.term,.timeline,.dates,.compare,.keyterms,.benefit{break-inside:avoid!important;page-break-inside:avoid!important}")
-    rules.append(".section-head,.unit-label,.card-head,.concept-head{break-after:avoid!important;page-break-after:avoid!important}")
+        rules.append(".unit,.concept,.note,.callout,.diagram,.table-wrap,.term,.timeline,.dates,.compare,.keyterms,.benefit,.ex,.qa,.steps,.matn,.archbox{break-inside:avoid!important;page-break-inside:avoid!important}")
+    rules.append(".section-head,.unit-label,.card-head,.concept-head,.sec-head,.sub-head,.mini-head{break-after:avoid!important;page-break-after:avoid!important}")
     rules.append(".closing,.colophon{break-inside:avoid!important;page-break-inside:avoid!important}")
     cols = max(1, min(meta_count, 3))
     base = f".lesson-meta{{grid-template-columns:repeat({cols},minmax(0,1fr))}}\n"
@@ -212,8 +223,9 @@ def main():
             page = item.get("page", "")
             desc_html = f' <span class="small">— {desc}</span>' if desc else ""
             page_html = f'<span class="toc-page">{page}</span>' if page else ""
+            li_cls = ' class="minor"' if item.get("minor") else ""
             lines.append(
-                f'    <li><a href="#{anchor}"><span class="toc-num">{ar(i)}</span>'
+                f'    <li{li_cls}><a href="#{anchor}"><span class="toc-num">{ar(i)}</span>'
                 f'<span class="toc-title">{title_txt}{desc_html}</span>{page_html}</a></li>'
             )
         toc_items = "\n".join(lines)
@@ -225,6 +237,7 @@ def main():
 
     values = {
         "{{TITLE}}": title,
+        "{{BODY_CLASS}}": "screen-decor" if meta.get("screen_decor") else "",
         "{{BOOK_TITLE}}": book or kind,
         "{{DESCRIPTION}}": description,
         "{{THEME_CSS}}": css,

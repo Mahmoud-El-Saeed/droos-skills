@@ -53,11 +53,31 @@ Before writing each section ask: *would a relationship (cause, sequence,
 comparison, parts) be clearer visually than as text?*
 
 - Yes → use the nearest existing snippet (`table`, `compare`, `timeline`,
-  `dates`, `diagram`, `keyterms`, `callout`).
+  `dates`, `diagram`, `keyterms`, `callout`, `notes`, `example`, `qa`,
+  `steps`, `headings`, `matn`, `arch`).
 - No existing shape fits → propose a print-safe type (mind map, flowchart,
   extended timeline) as inline HTML/SVG with no external JS, and surface it
   in the material-decisions batch when it changes the shape or cost.
 - No → continue as text. Never decorate for its own sake.
+
+## Worked examples, in-body Q&A, semantic notes
+
+- Worked example → `example.html` (`.ex`); preferred inner pattern
+  **الدليل ← القاعدة ← الحكم**, one or two lines each.
+- A question arising inside the explanation → `qa.html` (`.qa`, س/ج circles);
+  end-of-lesson assessment stays `quiz.html`.
+- تنبيه / قاعدة / فائدة → `notes.html` (`.note` / `.note.rule` / `.note.faida`
+  with `.ntag` pills); definitions → `.term` (`keyterms.html`), findings →
+  `.benefit`.
+- Stages/ranks in a row → `steps.html`; heading hierarchy (sec/sub/mini) →
+  `headings.html`; a book passage outside a unit → `matn.html`; the arch
+  highlight → `arch.html` (rarely — once or twice per lesson at most).
+  Star bullets: `.starlist` (`.turq` variant); section divider: `.divider`
+  with a `.star` (see `extras.css`); coloured table variant:
+  `.table-wrap.terra`.
+- Inline sacred text: `<span class="quran">﴿…﴾</span>` /
+  `<span class="hadith">«…»</span>` — always keep the ornaments
+  (content-style rules unchanged); a standalone verse block remains `.ayah`.
 
 ## Images (optional, licensed, credited outside the PDF)
 

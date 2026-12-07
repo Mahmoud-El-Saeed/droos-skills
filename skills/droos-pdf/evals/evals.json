@@ -129,6 +129,19 @@
         "no Arabic RTL lesson HTML/PDF is produced"
       ],
       "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "@droos-pdf اعمل درس بالثيم teal وغلاف zellige و screen_decor شغالة عشان النسخة دي للقراءة على الشاشة، وفيه تنبيه وقاعدة وفائدة ومثال محلول وسؤال وجواب داخلي، وخلي مقدمة فرعية minor في الفهرس",
+      "expected_output": "Teal lesson with Aref Ruqaa headings, zellige decorated cover, screen_decor page pattern+frame, note/rule/faida pills, ex box, qa block, and a minor TOC entry.",
+      "assertions": [
+        "_droos/<title>.html body has class screen-decor and meta cover zellige is used",
+        "headings render in Aref Ruqaa (teal @font-face) and aref-ruqaa woff2 files are copied beside the HTML",
+        "body uses .note/.note.rule/.note.faida with .ntag, an .ex example, and a .qa block",
+        "TOC contains one li.minor entry",
+        "verify.py reports all checks passed and PDF embeds ArefRuqaa"
+      ],
+      "files": []
     }
   ]
 }

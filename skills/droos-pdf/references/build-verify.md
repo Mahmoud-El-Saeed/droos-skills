@@ -75,6 +75,7 @@ the finished HTML (with `assets/fonts/`) to the root.
   "title": "عنوان الدرس",
   "theme": "classic",
   "cover": "split",
+  "screen_decor": false,
   "kind": "مادة",
   "kicker": "الدرس الثالث عشر",
   "book_title": "فضل الغني الحميد",
@@ -102,6 +103,13 @@ the finished HTML (with `assets/fonts/`) to the root.
   `<!-- @section:name -->` … `<!-- /@section:name -->`).
 - `skip_toc` — drop TOC entries whose sections are off. `meta` rows are
   generated from `topic`/`pages`/`source` when omitted (no blank padding).
+- `cover: "zellige"` — decorated double-frame cover with a light zellige
+  pattern (implemented in `COVER_CSS`, build.py); pairs with `screen_decor`.
+- `screen_decor: true` — screen-reading edition: light zellige page
+  background + double inset page frame on every page. **Off by default** so
+  print copies stay ink-light; set it per lesson in `meta.json` (or config).
+- toc item `"minor": true` — subordinate TOC entry (outlined number, muted
+  title) for sub-entries under a main topic.
 
 ## Build, render, verify
 

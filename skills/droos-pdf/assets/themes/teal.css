@@ -11,6 +11,10 @@
 @font-face{font-family:"Reem Kufi";src:url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Reem Kufi";src:url("assets/fonts/reem-kufi-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
 @font-face{font-family:"Reem Kufi";src:url("assets/fonts/reem-kufi-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Aref Ruqaa";src:url("assets/fonts/aref-ruqaa-arabic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url("assets/fonts/aref-ruqaa-arabic-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url("assets/fonts/aref-ruqaa-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Aref Ruqaa";src:url("assets/fonts/aref-ruqaa-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
 @font-face{font-family:"Amiri";src:url("assets/fonts/amiri-arabic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri";src:url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Amiri Quran";src:url("assets/fonts/amiri-quran-arabic-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -99,7 +103,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
   display:block;
   text-align:center;
   margin:20px auto 4px;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:14px;
   letter-spacing:.4px;
   color:var(--paper);
@@ -111,7 +115,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
 .masthead h1{
   position:relative;
   z-index:1;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   font-size:30px;
   line-height:1.7;
@@ -123,7 +127,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
   position:relative;
   z-index:1;
   text-align:center;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:14px;
   color:var(--gold);
   margin:0 24px;
@@ -157,7 +161,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
 }
 .lesson-meta .ml{
   display:block;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:11px;
   color:var(--gold);
   letter-spacing:.2px;
@@ -165,7 +169,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
 }
 .lesson-meta .mv{
   display:block;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:13.5px;
   font-weight:700;
   color:var(--brown);
@@ -183,7 +187,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
   page-break-after:always;
 }
 .toc h2{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:18px;
   color:var(--brown);
   margin:0 0 12px;
@@ -220,7 +224,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
   border-radius:5px;
   background:var(--olive);
   color:var(--paper);
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:12px;
   line-height:1;
 }
@@ -228,7 +232,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
 .toc .toc-page{
   flex:0 0 auto;
   color:var(--gold);
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:11.5px;
 }
 
@@ -257,14 +261,14 @@ strong,.bk{font-weight:700;color:var(--brown)}
   border-radius:9px;
   background:var(--olive);
   color:var(--paper);
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:19px;
   line-height:1;
   box-shadow:0 1px 0 rgba(0,0,0,.08);
 }
 .section-titles{flex:1;min-width:0}
 .section-titles h2{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:21px;
   line-height:1.55;
   color:var(--brown);
@@ -278,7 +282,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
 }
 .section-pages{
   flex:0 0 auto;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:12px;
   color:var(--paper);
   background:var(--olive);
@@ -298,7 +302,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
   align-items:center;
   gap:8px;
   margin:0 4px 7px;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:11.5px;
   color:var(--gold);
   letter-spacing:.2px;
@@ -351,7 +355,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
   page-break-after:avoid;
 }
 .tag{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   font-size:13px;
   line-height:1;
@@ -363,7 +367,7 @@ strong,.bk{font-weight:700;color:var(--brown)}
 .book .tag{background:var(--olive)}
 .sharh .tag{background:var(--clay)}
 .src{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:11.5px;
   color:var(--gold);
   padding:8px 15px 0 0;
@@ -374,14 +378,14 @@ strong,.bk{font-weight:700;color:var(--brown)}
 .card.book p{line-height:2.1}
 .card.sharh p{line-height:2.02}
 .lead{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   color:var(--brown);
   font-size:17.5px;
   line-height:1.9;
 }
 .lbl{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   color:var(--brown);
   font-weight:700;
   font-size:15.5px;
@@ -414,7 +418,7 @@ q.h{
   white-space:nowrap;
 }
 .fnr{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   color:var(--clay);
   font-size:10.5px;
   padding:0 1px;
@@ -457,7 +461,7 @@ q.h{
 }
 .points li:last-child{margin-bottom:0}
 .points .pt{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   color:var(--brown);
   font-weight:700;
   font-size:14.5px;
@@ -474,7 +478,7 @@ q.h{
   page-break-inside:avoid;
 }
 .table-title{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   color:var(--brown);
   font-size:15.5px;
@@ -500,7 +504,7 @@ table{
 th{
   background:rgba(30,132,127,.11);
   color:var(--brown);
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   font-size:13px;
   padding:7px 9px;
@@ -518,7 +522,7 @@ td.center{text-align:center}
 td .small{font-size:12.5px;color:var(--gold)}
 .tag-mini{
   display:inline-block;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:10.5px;
   line-height:1;
   padding:4px 8px;
@@ -541,7 +545,7 @@ td .small{font-size:12.5px;color:var(--gold)}
   page-break-inside:avoid;
 }
 .diagram-title{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   color:var(--brown);
   font-size:15.5px;
@@ -564,7 +568,7 @@ td .small{font-size:12.5px;color:var(--gold)}
 }
 .flow .node .nt{
   display:block;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   color:var(--brown);
   font-size:13.5px;
@@ -594,7 +598,7 @@ td .small{font-size:12.5px;color:var(--gold)}
 .branch .b.ok{border-top:4px solid var(--olive)}
 .branch .b.no{border-top:4px solid var(--clay)}
 .branch .b h4{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:14px;
   color:var(--brown);
   margin:0 0 5px;
@@ -616,7 +620,7 @@ td .small{font-size:12.5px;color:var(--gold)}
   -webkit-box-decoration-break:clone;
 }
 .callout .ct{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-weight:700;
   font-size:13px;
   color:var(--clay);
@@ -640,7 +644,7 @@ td .small{font-size:12.5px;color:var(--gold)}
   page-break-inside:avoid;
 }
 .summary h2{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:19px;
   color:var(--brown);
   margin:0 0 10px;
@@ -649,7 +653,7 @@ td .small{font-size:12.5px;color:var(--gold)}
   padding-bottom:8px;
 }
 .summary h3{
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:15px;
   color:var(--gold);
   margin:15px 0 6px;
@@ -683,13 +687,13 @@ td .small{font-size:12.5px;color:var(--gold)}
   border-radius:50%;
   background:var(--olive);
   color:var(--paper);
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:11px;
   line-height:1;
 }
 .closing{
   text-align:center;
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:14px;
   color:var(--brown);
   margin:22px 0 0;
@@ -699,7 +703,7 @@ td .small{font-size:12.5px;color:var(--gold)}
   margin:18px 0 0;
   text-align:center;
   color:var(--gold);
-  font-family:"Reem Kufi","Tajawal",sans-serif;
+  font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
   font-size:11.5px;
   line-height:1.8;
 }
@@ -719,7 +723,7 @@ td .small{font-size:12.5px;color:var(--gold)}
     margin:0 !important;
   }
   .pagedjs_margin{
-    font-family:"Reem Kufi","Tajawal",sans-serif;
+    font-family:"Aref Ruqaa","Reem Kufi","Tajawal",sans-serif;
     color:var(--gold);
   }
 }
@@ -812,3 +816,8 @@ td .small{font-size:12.5px;color:var(--gold)}
   .summary{padding:14px 13px 16px}
   .pagedjs_pages{padding:10px 0 30px}
 }
+
+/* مكونات «الورقات» في teal: درجات الباليت الدقيقة (clay=#C1543D تراكوتا،
+   الذهب والتركوازي يطابقان variables الثيم أصلًا) */
+.hadith{color:#c1543d}
+.starlist>li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23C1543D'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E")}
