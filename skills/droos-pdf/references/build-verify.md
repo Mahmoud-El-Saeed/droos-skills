@@ -37,6 +37,7 @@ way. The skill never silently edits the parent file.
   "kind": "مادة",
   "images_policy": "ask",
   "research_policy": "explicit-only",
+  "design_freedom": "ask",
   "keep_html_in_root": false
 }
 ```
@@ -46,6 +47,28 @@ request or after asking) or `ask-first`. Prompt-explicit choices always win
 for that lesson; update the config only when the user says to make a choice
 the new default. Each lesson's `meta.json` snapshots the effective choices
 (fallback if the PDF travels alone).
+
+`design_freedom`: `ask` (default), `allow`, or `locked` — governs invention
+when no existing theme/palette/cover/component fits the lesson (full rules
+and recipes in compose.md, "When nothing fits: invent it professionally").
+`ask` = invent only small internal styling; anything changing the palette,
+cover, or component inventory is asked in the material batch first.
+`allow` = invent proactively (new palette/component/cover treatment,
+professional quality) and report what was invented. `locked` = existing
+themes/components only, never invent. Invented artifacts live in the lesson
+or series folder — **never silently in the skill's own assets**:
+
+- palette → a new CSS file in the lesson/series folder (derive from the
+  nearest theme, override variables only); point meta `"theme"` at its
+  filename (`build.py` resolves it next to `meta.json`, then in
+  `assets/themes/`);
+- component → scoped `<style>` at the top of `body.html` with `inv-`
+  prefixed classes, so regeneration keeps it;
+- cover treatment → lesson-local theme file or `inv-` style block.
+
+Promote any of these into the skill's themes/snippets only on explicit
+approval. The effective value is snapshotted into each lesson's
+`meta.json` as `"design_freedom"`.
 
 ## Folder layout
 
@@ -76,6 +99,7 @@ the finished HTML (with `assets/fonts/`) to the root.
   "theme": "classic",
   "cover": "split",
   "screen_decor": false,
+  "design_freedom": "ask",
   "kind": "مادة",
   "kicker": "الدرس الثالث عشر",
   "book_title": "فضل الغني الحميد",

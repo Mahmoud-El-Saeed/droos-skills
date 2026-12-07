@@ -55,10 +55,47 @@ comparison, parts) be clearer visually than as text?*
 - Yes → use the nearest existing snippet (`table`, `compare`, `timeline`,
   `dates`, `diagram`, `keyterms`, `callout`, `notes`, `example`, `qa`,
   `steps`, `headings`, `matn`, `arch`).
-- No existing shape fits → propose a print-safe type (mind map, flowchart,
-  extended timeline) as inline HTML/SVG with no external JS, and surface it
-  in the material-decisions batch when it changes the shape or cost.
+- No existing shape fits → invent one if `design_freedom` allows it (next
+  section); under `ask` the invention goes into the material-decisions
+  batch when it changes the shape or cost.
 - No → continue as text. Never decorate for its own sake.
+
+## When nothing fits: invent it professionally (`design_freedom`)
+
+Governed by the config `design_freedom` (`ask` default / `allow` / `locked`;
+see build-verify.md). "Nothing fits" means the relationship, mood, or
+component the lesson needs has no theme, palette, cover, or snippet — not
+merely that you would enjoy designing. When invention is allowed:
+
+- **New palette** — copy the nearest theme CSS into the lesson/series
+  folder under a descriptive name, override only the variables
+  (`--bg --paper --ink --olive --clay --gold --line …`), keep the class
+  contract and spacing rhythm untouched. Point `meta.json` `"theme"` at
+  the filename. Keep ≤6 hues plus tints; give each hue one semantic job
+  (structure / emphasis / ornament), as the existing themes do.
+- **New component** — body HTML plus a scoped `<style>` block at the top of
+  `body.html`, classes prefixed `inv-`. Reuse the system's motifs (pills,
+  star/diamond markers, inline-start rules, soft paper tints) so it looks
+  native, not pasted in. Print-safe: no JS, no external assets or fonts,
+  `break-inside: avoid` on cards, px sizes with a matching `@media print`
+  pt scale like `extras.css`.
+- **New cover treatment** — restyle the masthead (elements/classes
+  unchanged) via the lesson-local theme file or an `inv-` style block,
+  following the `COVER_CSS` pattern in build.py.
+
+Quality bar (non-negotiable): body-text contrast ≥ 4.5:1 and headings
+≥ 3:1 on their background; meaning never carried by color alone (labels
+and ornaments carry it too — check B&W legibility); sacred-text rules
+(content-style.md) unchanged; no `https://` assets (offline rule).
+
+Always: name what you invented and why in the final report, and where it
+lives (palette file path / `inv-` classes). Offer promotion into the
+skill's themes/snippets — only on approval, never silently edit skill
+assets during a lesson run. Under `ask`, palette/cover/inventory-changing
+inventions go into the material-decisions batch first; small internal
+styling fixes (a spacing tweak, a tiny marker) may proceed and are
+reported. Under `locked`, never invent — use the nearest existing option
+and say so.
 
 ## Worked examples, in-body Q&A, semantic notes
 

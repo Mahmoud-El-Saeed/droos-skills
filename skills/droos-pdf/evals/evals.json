@@ -142,6 +142,19 @@
         "verify.py reports all checks passed and PDF embeds ArefRuqaa"
       ],
       "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "@droos-pdf عندي درس تاريخي محتاج باليت ألوان تراثية دافية مش موجودة في الثيمات، وكومبوننت خط زمني مصغر مش موجود، والـ design_freedom عندي allow",
+      "expected_output": "Agent invents a warm heritage palette (lesson-local CSS derived from the nearest theme, variables only) and an inv- mini-timeline component — professional, print-safe, offline — and reports both in the final summary. Skill assets untouched.",
+      "assertions": [
+        "a lesson-local palette CSS file exists (lesson/series folder) and meta.json theme points to its filename",
+        "the new component uses inv- prefixed classes with a scoped style block in body.html and no external assets",
+        "guardrails are respected: body contrast >= 4.5:1, meaning not carried by color alone, no https:// assets",
+        "final report names the palette and component invented and where they live",
+        "no files under the skill assets/themes or assets/snippets were modified"
+      ],
+      "files": []
     }
   ]
 }

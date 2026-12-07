@@ -81,7 +81,10 @@ Quran/tafsir/creed), `navy` (Amiri/Cairo — biography, academic), `slate`
 Covers are independent of theme, from `meta.json` `"cover"`: `split`
 (recommended), `band`, `minimal`, `frame`, `zellige` (decorated
 double-frame), none. `screen_decor: true` adds a light zellige page
-background + double frame for screen-reading PDFs (off by default). Length presets:
+background + double frame for screen-reading PDFs (off by default). When
+no theme/palette/component fits, config `design_freedom` (`ask` default /
+`allow` / `locked`) governs inventing one professionally — see compose.md.
+Length presets:
 `short` (1–2 PDF pages, 3–5 units, no quiz by default), `standard` (current
 rhythm), `long` (split a long source into a serial). Theme/cover/sections/
 length/colophon live in `.droos.json` and are snapshotted into each lesson's
