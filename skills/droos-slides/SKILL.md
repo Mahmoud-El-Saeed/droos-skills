@@ -42,9 +42,10 @@ commands assume your working directory is the deck folder.
 
 ## Non-negotiables
 
-- **Two approval gates, no exceptions:** design lock (palette previewed
-  in a flip-through gallery at a localhost link; the gallery click is
-  recorded automatically) and per-slide outline approval. Silence is never approval. Show the
+- **Two approval gates, no exceptions:** design lock (gallery link sent
+  first for preview, then the selection question decides — the gallery
+  click is an optional shortcut, never required) and per-slide outline
+  approval. Silence is never approval. Show the
   per-slide content table (title, message, blocks, visual, sources)
   before building; build only after explicit approval.
 - **No silent research.** Research only on explicit request or after the

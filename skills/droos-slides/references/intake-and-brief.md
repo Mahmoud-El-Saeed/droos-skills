@@ -114,16 +114,21 @@ change) and stores decisions only here, for verifying/regenerating
    lock fonts embedded, tokens applied — no "preview/Option A" text on
    the slides themselves) plus a `gallery.html` that references all
    three like a photo gallery (arrows/dots/thumbnails/swatches).
-   Serve it and hand the user the link — one line:
+   Serve it and send the user the link FIRST, as a preview aid — one
+   line:
    `python3 scripts/serve_previews.py _droos-slides/previews/palettes --detach`
    → prints `http://127.0.0.1:PORT/gallery.html`. For Arabic, previews
    show the actual Arabic fonts.
-2. The user flips through the gallery and clicks **choose** (recorded
-   automatically into `choice.json` by the server) or just replies in
-   chat. Confirm with one selection question (name + short colour
-   description + why recommended; recommended first with
-   `(Recommended)` suffix, gallery choice pre-selected when present).
-   Delegated choice ("اختر أنت") is announced like any other default.
+2. **Then ask the selection question** — the question is the decision
+   mechanism, always: name + short colour description + why recommended
+   (recommended first with `(Recommended)` suffix). The user answers
+   right there in the question (having previewed via the link if they
+   wished). Picking inside the gallery site is an optional shortcut
+   only — never required, never blocking: if `choice.json` exists,
+   pre-select that option in the question, but the question answer is
+   final. If the user ignores/skips the link entirely, the question
+   alone is sufficient. Delegated choice ("اختر أنت") is announced like
+   any other default.
 3. Save `design-lock.json` (+ `.md` human copy): canvas 1920×1080 /
    13.333×7.5in, tokens, fonts per language, registered layout pool,
    one motif, density, motion policy, notes default.

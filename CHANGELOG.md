@@ -4,6 +4,18 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 2.1.1 — 2026-12-08
+
+Clarified palette-gallery flow (droos-slides G3): link first, question decides.
+
+- The gallery link is a preview aid sent **before** the selection question;
+  the question remains the decision mechanism. Choosing inside the gallery
+  site is an optional shortcut (pre-selection only), never required and
+  never blocking — skipping the link and answering the question alone is
+  fully supported.
+- Gallery hint copy updated to say so (AR + EN); workflow docs (intake G3,
+  design-system, SKILL.md) aligned.
+
 ## 2.1.0 — 2026-12-08
 
 Palette gallery for the G3 design-lock gate (droos-slides).

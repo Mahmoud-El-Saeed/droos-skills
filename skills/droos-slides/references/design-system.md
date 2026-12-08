@@ -32,10 +32,12 @@ topic-linked reason) in a **flip-through gallery**: one real HTML file
 per palette (cover + content slide in the palette's actual fonts and
 colours, built by `scripts/palette_preview.py`) and a shared
 `gallery.html` that references all three like a photo gallery.
-`scripts/serve_previews.py --detach` serves it at one localhost link;
-the gallery's choose button records the user's pick into `choice.json`
-automatically. Coolors / Realtime Colors links are human-review aids
-only, never inputs.
+`scripts/serve_previews.py --detach` serves it at one localhost link,
+sent to the user **before** the selection question as a preview aid.
+The question itself remains the decision (the gallery's optional choose
+button only pre-records a preference into `choice.json`); skipping the
+link entirely is fine. Coolors / Realtime Colors links are human-review
+aids only, never inputs.
 
 ## Themes (HTML variables-only)
 

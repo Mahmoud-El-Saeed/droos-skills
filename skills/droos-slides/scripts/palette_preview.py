@@ -98,7 +98,7 @@ def gallery_html(palettes, args, files):
         "choose": "اختر هذه البالت" if rtl else "Choose this palette",
         "chosen": "تم اختيار" if rtl else "Chosen",
         "say_in_chat": "قول الاسم في المحادثة، أو شغّل المعاينة بسيرفر serve_previews.py عشان الاختيار يوصل تلقائياً." if rtl else "Say the name in chat, or serve previews with serve_previews.py so the choice arrives automatically.",
-        "hint": "قلّب بالأسهم أو النقاط أو الصور المصغرة، وبعدين اختر البالت المناسبة. المعاينتان شريحة غلاف + شريحة محتوى بفونتات وألوان البالتة نفسها." if rtl else "Flip with arrows, dots or thumbnails, then choose. Each preview is a cover + content slide in that palette's real fonts and colours.",
+        "hint": "قلّب بالأسهم أو النقاط أو الصور المصغرة عشان تشوف كل باليتة. اختيارك الفعلي بيتم في سؤال المحادثة اللي هييجي بعد اللينك — زرار الاختيار هنا اختياري وبيجهّز لك الاختيار بس. كل معاينة شريحة غلاف + محتوى بفونتات وألوان البالتة نفسها." if rtl else "Flip with arrows, dots or thumbnails to compare. Your actual pick happens in the chat question right after this link — the choose button here is optional. Each preview is a cover + content slide in that palette's real fonts and colours.",
         "palette": "البالتة" if rtl else "Palette",
         "recommended": "موصى بها" if rtl else "Recommended",
     }
