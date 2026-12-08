@@ -4,6 +4,22 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 2.1.0 — 2026-12-08
+
+Palette gallery for the G3 design-lock gate (droos-slides).
+
+- New `scripts/palette_preview.py`: renders one real preview HTML file per
+  candidate palette (cover + content slide, actual fonts/tokens via the
+  HTML route template) plus a `gallery.html` that flips between them like
+  a photo gallery (arrows, dots, thumbnails, token swatches, keyboard).
+- New `scripts/serve_previews.py`: tiny localhost server (`--detach`
+  prints one `http://127.0.0.1:PORT/gallery.html` link); the gallery's
+  choose button POSTs the pick and the server records it in `choice.json`
+  for the design-lock step. Works over `file://` too (choice falls back
+  to chat).
+- Workflow docs (intake G3, design-system, build-verify, SKILL.md) wired
+  to the gallery flow.
+
 ## 2.0.1 — 2026-12-08
 
 Repository presentation refresh (docs only).

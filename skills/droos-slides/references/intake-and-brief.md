@@ -108,12 +108,22 @@ change) and stores decisions only here, for verifying/regenerating
 
 ## G3 — design lock (blocking)
 
-1. Derive **3 palettes** from the topic (`references/design-system.md`)
-   and render **3 real first-slide previews** (Safe / Bold-from-locked-
-   layouts / Wildcard). No "preview/Option A" text on the slide itself.
-   For Arabic, the recommended preview shows the actual Arabic fonts.
-2. One selection question: name + short colour description + why it is
-   recommended (recommended first, `(Recommended)` suffix).
+1. Derive **3 palettes** from the topic (`references/design-system.md`),
+   then generate flip-through previews: `scripts/palette_preview.py`
+   writes one real HTML file per palette (cover + content slide, actual
+   lock fonts embedded, tokens applied — no "preview/Option A" text on
+   the slides themselves) plus a `gallery.html` that references all
+   three like a photo gallery (arrows/dots/thumbnails/swatches).
+   Serve it and hand the user the link — one line:
+   `python3 scripts/serve_previews.py _droos-slides/previews/palettes --detach`
+   → prints `http://127.0.0.1:PORT/gallery.html`. For Arabic, previews
+   show the actual Arabic fonts.
+2. The user flips through the gallery and clicks **choose** (recorded
+   automatically into `choice.json` by the server) or just replies in
+   chat. Confirm with one selection question (name + short colour
+   description + why recommended; recommended first with
+   `(Recommended)` suffix, gallery choice pre-selected when present).
+   Delegated choice ("اختر أنت") is announced like any other default.
 3. Save `design-lock.json` (+ `.md` human copy): canvas 1920×1080 /
    13.333×7.5in, tokens, fonts per language, registered layout pool,
    one motif, density, motion policy, notes default.

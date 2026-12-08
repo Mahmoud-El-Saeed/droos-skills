@@ -42,8 +42,9 @@ commands assume your working directory is the deck folder.
 
 ## Non-negotiables
 
-- **Two approval gates, no exceptions:** design lock (palette/layouts)
-  and per-slide outline approval. Silence is never approval. Show the
+- **Two approval gates, no exceptions:** design lock (palette previewed
+  in a flip-through gallery at a localhost link; the gallery click is
+  recorded automatically) and per-slide outline approval. Silence is never approval. Show the
   per-slide content table (title, message, blocks, visual, sources)
   before building; build only after explicit approval.
 - **No silent research.** Research only on explicit request or after the
@@ -119,7 +120,8 @@ sibling work folder the skill creates: `_droos-slides/` with
 - `scripts/build_html.py`, `scripts/build_native.mjs`,
   `scripts/render_pdf.js`, `scripts/screenshot_pptx.js`,
   `scripts/prepare_images.py`, `scripts/check_contrast.py`,
-  `scripts/animate_inject.py`, `scripts/verify.py` — exact invocations
+  `scripts/animate_inject.py`, `scripts/verify.py`,
+  `scripts/palette_preview.py` + `scripts/serve_previews.py` (G3 gallery) — exact invocations
   in `references/build-verify.md`. Run scripts; do not read them into
   context unless one fails and its error says why.
 

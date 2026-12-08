@@ -28,8 +28,14 @@ Domain seeds (hypotheses to offer, never impose):
   dark text on it — never amber text on white.
 
 At G3 the agent shows 3 candidates (one recommended, with the
-topic-linked reason) as real rendered first slides. Coolors /
-Realtime Colors links are human-review aids only, never inputs.
+topic-linked reason) in a **flip-through gallery**: one real HTML file
+per palette (cover + content slide in the palette's actual fonts and
+colours, built by `scripts/palette_preview.py`) and a shared
+`gallery.html` that references all three like a photo gallery.
+`scripts/serve_previews.py --detach` serves it at one localhost link;
+the gallery's choose button records the user's pick into `choice.json`
+automatically. Coolors / Realtime Colors links are human-review aids
+only, never inputs.
 
 ## Themes (HTML variables-only)
 

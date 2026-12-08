@@ -11,6 +11,9 @@ error points at).
 python3 <skill>/scripts/preflight.py --need html|native|all
 python3 <skill>/scripts/prepare_images.py ...        # if images used
 python3 <skill>/scripts/check_contrast.py _droos-slides/design-lock.json
+python3 <skill>/scripts/palette_preview.py --deck . --palettes palettes.json --title "..."   # G3 previews
+python3 <skill>/scripts/serve_previews.py _droos-slides/previews/palettes --detach          # gallery link
+python3 <skill>/scripts/fetch_font.py "Family Name"                                          # only if a font is missing
 python3 <skill>/scripts/build_html.py .              # HTML route
 node    <skill>/scripts/build_native.mjs .           # native route
 node    <skill>/scripts/render_pdf.js <deck>.html <deck>.pdf        # optional
