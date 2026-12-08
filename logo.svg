@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="droos-skills logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15a37c"/>
+      <stop offset="1" stop-color="#0b5e4b"/>
+    </linearGradient>
+  </defs>
+  <!-- badge -->
+  <rect x="10" y="10" width="220" height="220" rx="48" fill="url(#g)"/>
+  <!-- lesson page (droos-pdf) -->
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 52 h56 l26 26 v110 a10 10 0 0 1 -10 10 H70 a10 10 0 0 1 -10 -10 V62 a10 10 0 0 1 10 -10 Z"/>
+  </g>
+  <path d="M126 52 l26 26 h-26 Z" fill="#ffffff" opacity="0.85"/>
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="76" y="96" width="52" height="8" rx="4"/>
+    <rect x="76" y="118" width="62" height="8" rx="4"/>
+    <rect x="76" y="140" width="44" height="8" rx="4"/>
+    <rect x="76" y="168" width="30" height="8" rx="4" fill="#f2b234"/>
+  </g>
+  <!-- slide card (droos-slides) -->
+  <rect x="126" y="116" width="88" height="66" rx="9" fill="#000000" opacity="0.18"/>
+  <rect x="118" y="108" width="88" height="66" rx="9" fill="#f2b234"/>
+  <g fill="#0b3b2e">
+    <rect x="132" y="146" width="12" height="16" rx="3"/>
+    <rect x="152" y="134" width="12" height="28" rx="3"/>
+    <rect x="172" y="140" width="12" height="22" rx="3"/>
+  </g>
+  <rect x="132" y="152" width="60" height="5" rx="2.5" fill="#0b3b2e" opacity="0.45"/>
+</svg>

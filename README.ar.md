@@ -1,23 +1,37 @@
 <div dir="rtl" align="center">
 
-# droos-pdf
+<img src="logo.svg" width="120" alt="شعار droos-skills">
 
-**مهارة لوكلاء الذكاء الاصطناعي تحوّل المصادر العربية إلى دروس أنيقة جاهزة للطباعة.**
+# droos-skills
+
+**مهاراتٌ لوكلاء الذكاء الاصطناعي للدروس العربية والعروض ثنائية اللغة — ملفات PDF جاهزة للطباعة وPowerPoint أصلي قابل للتعديل، كله دون اتصال بالشبكة.**
 
 [![Release](https://img.shields.io/github/v/tag/Mahmoud-El-Saeed/droos-skills?label=release&color=2E7D6B)](https://github.com/Mahmoud-El-Saeed/droos-skills/releases)
 [![License: MIT](https://img.shields.io/github/license/Mahmoud-El-Saeed/droos-skills?color=2E7D6B)](LICENSE)
 [![skills.sh](https://skills.sh/b/Mahmoud-El-Saeed/droos-skills)](https://skills.sh/Mahmoud-El-Saeed/droos-skills)
 
-[English](README.md) · العربية 
+[English](README.md) · العربية
 
 </div>
 
 <div dir="rtl">
 
-إن «droos-pdf» مهارةٌ وفقَ معيار [Agent Skills](https://agentskills.io) لأدوات البرمجة بالذكاء الاصطناعي (OpenCode وClaude Code وCodex وCursor وGitHub Copilot وGemini CLI وغيرها). وهي تستقبل كتابًا ممسوحًا ضوئيًا مع نصٍّ مفرّغ، أو نصًّا مستخرجًا من الصفحات، أو تفريغَ محاضرةٍ وحده، فتُنتج درسًا عربيًّا منظّمًا: صفحةَ HTML مستقلةً ونسخةَ PDF جاهزةً للطباعة بصيغة A4، بفهرسٍ حقيقيٍّ وترقيمِ صفحاتٍ وخطوطٍ محلية (من غير شبكة توصيل محتوى CDN)، مع مرحلة تحقّقٍ أخيرة.
+## المهارتان
+
+يضمّ هذا المستودع **مهارتين** وفقَ معيار [Agent Skills](https://agentskills.io) لأدوات البرمجة بالذكاء الاصطناعي (OpenCode وClaude Code وCodex وCursor وGitHub Copilot وGemini CLI وغيرها):
+
+| المهارة | تُنتج | المخرجات |
+|---|---|---|
+| [`droos-pdf`](skills/droos-pdf/) | **دروسًا** عربية منظّمة من كتبٍ أو نصوص صفحات أو تفريغات محاضرات | صفحة HTML مستقلة + نسخة PDF جاهزة للطباعة A4 |
+| [`droos-slides`](skills/droos-slides/) | **عروض شرائح** ثنائية اللغة (عربي RTL / إنجليزي) من ملفاتٍ أو بحثٍ أو كليهما | عرض HTML تفاعلي **أو** PowerPoint أصلي (`.pptx`) قابل للتعديل مع انتقالات وحركات |
+
+وتشترك المهارتان في الانضباط نفسه: خطوطٌ محلية (من غير CDN)، وتصميمٌ مشتقٌّ من الموضوع، وبوابات اعتمادٍ صريحة، ومرحلة تحقّقٍ آليّة قبل التسليم. **بقيّة هذه الصفحة توثّق «droos-pdf»؛ وانظر [`skills/droos-slides/README.md`](skills/droos-slides/README.md) لمهارة الشرائح.**
+
+إن «droos-pdf» تستقبل كتابًا ممسوحًا ضوئيًا مع نصٍّ مفرّغ، أو نصًّا مستخرجًا من الصفحات، أو تفريغَ محاضرةٍ وحده، فتُنتج درسًا عربيًّا منظّمًا: صفحةَ HTML مستقلةً ونسخةَ PDF جاهزةً للطباعة بصيغة A4، بفهرسٍ حقيقيٍّ وترقيمِ صفحاتٍ وخطوطٍ محلية، مع مرحلة تحقّقٍ أخيرة.
 
 ## المحتويات
 
+- [المهارتان](#المهارتان)
 - [البدء السريع](#البدء-السريع)
 - [المعاينة](#المعاينة)
 - [كيفية العمل](#كيفية-العمل)
@@ -42,6 +56,16 @@ npx skills add Mahmoud-El-Saeed/droos-skills --skill droos-pdf -a opencode -y
 - «حوّل التفريغ والكتاب لـ HTML/PDF»
 - «لخّص المحاضرة دي» (تفريغٌ وحده، من غير كتاب)
 
+ثبّت «droos-slides» بدلًا منها (أو إلى جانبها)، ثم اطلب شرائح / بوربوينت / عرضًا تقديميًّا:
+
+```bash
+npx skills add Mahmoud-El-Saeed/droos-skills --skill droos-slides -a opencode -y
+cd .opencode/skills/droos-slides/assets/native && npm install   # محرك PowerPoint الأصلي، مرة واحدة
+```
+
+- «اعمل شرائح عربي RTL عن الدرس ده في PowerPoint قابل للتعديل»
+- «جهّز عرض HTML عن الأهرامات وابحث انت»
+
 تسأل المهارةُ مرةً واحدة — عن الثيم والغلاف والأقسام الاختيارية والخاتمة — ثم تبني. ولا يُنتَج شيءٌ سيُحذف لاحقًا.
 
 ## المعاينة
@@ -55,6 +79,17 @@ npx skills add Mahmoud-El-Saeed/droos-skills --skill droos-pdf -a opencode -y
 </table>
 
 نماذج كاملة: [classic-split.pdf](previews/classic-split.pdf) · [teal.pdf](previews/teal.pdf) · [band-emerald.pdf](previews/band-emerald.pdf) · [نموذج دروس PDF](examples/droos-pdf/sample.pdf)
+
+### droos-slides — العروض التقديمية
+
+<table>
+  <tr>
+    <td align="center"><a href="examples/droos-slides/renewable-energy-ar-native.pptx"><img src="examples/droos-slides/preview-ar.png" width="300" alt="عرض PowerPoint أصلي بالعربية RTL"></a><br><sub>عربي RTL · PowerPoint أصلي</sub></td>
+    <td align="center"><a href="examples/droos-slides/contract-law-en.pptx"><img src="examples/droos-slides/preview-en.png" width="300" alt="عرض PowerPoint إنجليزي قابل للتعديل"></a><br><sub>English · PowerPoint قابل للتعديل</sub></td>
+  </tr>
+</table>
+
+عروض جاهزة للفتح: [`examples/droos-slides/`](examples/droos-slides/)
 
 ## كيفية العمل
 

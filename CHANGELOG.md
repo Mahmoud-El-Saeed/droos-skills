@@ -4,6 +4,36 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 2.0.1 — 2026-12-08
+
+Repository presentation refresh (docs only).
+
+- New repo logo (`logo.svg`): lesson page + slide card mark.
+- README (EN + AR) headers now present the two-skill repo (`droos-skills`)
+  with a skill comparison table, droos-slides install/quick-start lines,
+  and presentation previews (Arabic + English) in the Preview section.
+
+## 2.0.0 — 2026-12-08
+
+New skill: **droos-slides** — bilingual (Arabic RTL / English) lesson decks.
+
+- Two routes: interactive offline HTML (presenter mode, PDF + screenshot
+  exports) and native editable PowerPoint (pinned `pptx-ts@5.0.0` behind
+  `engine-adapter.mjs`, transitions + presenter-paced animations, embedded
+  fonts; official PptxGenJS + `animate_inject.py` fallback).
+- Topic-derived palettes with WCAG contrast repair (`check_contrast.py`),
+  two approval gates (design lock + per-slide outline), whole-deck speaker
+  notes, keyless free imagery with licence manifests (`prepare_images.py`),
+  topic-judged 3D models, and a `verify.py` PASS gate.
+- Full droos-pdf Arabic font set plus famous English fonts (Inter, Roboto,
+  Open Sans, Montserrat, Poppins, Lato, Playfair Display); `fetch_font.py`
+  downloads any missing Google Font on demand.
+- Installer generalized: `--name droos-pdf|droos-slides` (droos-pdf default).
+- `examples/` split per skill: `examples/droos-pdf/` (renamed from
+  quickstart) and `examples/droos-slides/` (ready PPTX files + previews).
+- Three pilot decks (AR HTML, AR native PPTX, EN native law) in
+  `skills/droos-slides/assets/examples/`, all verify PASS.
+
 ## 1.2.0 — 2026-12-07
 
 Design system expansion: Aref Ruqaa, Waraqat components, invention license.

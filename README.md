@@ -1,8 +1,10 @@
 <div align="center">
 
-# droos-pdf
+<img src="logo.svg" width="120" alt="droos-skills logo">
 
-**An agent skill that turns Arabic source material into polished, print-ready lessons.**
+# droos-skills
+
+**Agent skills for Arabic lessons & bilingual decks — print-ready PDFs and editable PowerPoint, fully offline.**
 
 [![Release](https://img.shields.io/github/v/tag/Mahmoud-El-Saeed/droos-skills?label=release&color=2E7D6B)](https://github.com/Mahmoud-El-Saeed/droos-skills/releases)
 [![License: MIT](https://img.shields.io/github/license/Mahmoud-El-Saeed/droos-skills?color=2E7D6B)](LICENSE)
@@ -12,10 +14,20 @@ English · [العربية](README.ar.md)
 
 </div>
 
-`droos-pdf` is an [Agent Skill](https://agentskills.io) for AI coding agents (OpenCode, Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, and others). Given a scanned book PDF with a transcript, extracted page text, or a lecture transcript alone, it produces a structured Arabic lesson: a self-contained HTML page and a print-ready A4 PDF with a real table of contents, page numbers, local fonts (no CDN), and a verification pass.
+## The two skills
+
+This repository ships **two** [Agent Skills](https://agentskills.io) for AI coding agents (OpenCode, Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, and others):
+
+| Skill | Builds | Output |
+|---|---|---|
+| [`droos-pdf`](skills/droos-pdf/) | Structured Arabic **lessons** from books, page extracts, or transcripts | Self-contained HTML + print-ready A4 PDF |
+| [`droos-slides`](skills/droos-slides/) | Bilingual **slide decks** (Arabic RTL / English) from files, research, or both | Interactive HTML deck **or** native editable PowerPoint (`.pptx`) with transitions + animations |
+
+Both share the same discipline: local fonts (no CDN), topic-derived design, explicit approval gates, and an automated verification pass before delivery. **The rest of this page documents `droos-pdf`; see [`skills/droos-slides/README.md`](skills/droos-slides/README.md) for the slides skill.**
 
 ## Contents
 
+- [The two skills](#the-two-skills)
 - [Quick start](#quick-start)
 - [Preview](#preview)
 - [How it works](#how-it-works)
@@ -40,6 +52,16 @@ Then ask your agent, in Arabic, for example:
 - «حوّل التفريغ والكتاب لـ HTML/PDF» — convert book + transcript to HTML/PDF
 - «لخّص المحاضرة دي» — summarize this lecture (transcript only, no book)
 
+Install `droos-slides` instead (or alongside), then ask for شرائح / بوربوينت / a deck:
+
+```bash
+npx skills add Mahmoud-El-Saeed/droos-skills --skill droos-slides -a opencode -y
+cd .opencode/skills/droos-slides/assets/native && npm install   # native PowerPoint engine, once
+```
+
+- «اعمل شرائح عربي RTL عن الدرس ده في PowerPoint قابل للتعديل» — editable Arabic native deck
+- «جهّز عرض HTML عن الأهرامات وابحث انت» — HTML deck, researched for you
+
 The skill asks once — theme, cover, optional sections, colophon — then builds. Nothing is produced that will later be deleted.
 
 ## Preview
@@ -53,6 +75,17 @@ The skill asks once — theme, cover, optional sections, colophon — then build
 </table>
 
 Full samples: [classic-split.pdf](previews/classic-split.pdf) · [teal.pdf](previews/teal.pdf) · [band-emerald.pdf](previews/band-emerald.pdf) · [droos-pdf sample](examples/droos-pdf/sample.pdf)
+
+### droos-slides — presentations
+
+<table>
+  <tr>
+    <td align="center"><a href="examples/droos-slides/renewable-energy-ar-native.pptx"><img src="examples/droos-slides/preview-ar.png" width="300" alt="Arabic RTL native PowerPoint deck"></a><br><sub>Arabic RTL · native PowerPoint</sub></td>
+    <td align="center"><a href="examples/droos-slides/contract-law-en.pptx"><img src="examples/droos-slides/preview-en.png" width="300" alt="English editable PowerPoint deck"></a><br><sub>English · editable PowerPoint</sub></td>
+  </tr>
+</table>
+
+Ready-to-open decks: [`examples/droos-slides/`](examples/droos-slides/)
 
 ## How it works
 
