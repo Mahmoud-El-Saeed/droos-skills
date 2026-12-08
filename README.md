@@ -52,7 +52,7 @@ The skill asks once — theme, cover, optional sections, colophon — then build
   </tr>
 </table>
 
-Full samples: [classic-split.pdf](previews/classic-split.pdf) · [teal.pdf](previews/teal.pdf) · [band-emerald.pdf](previews/band-emerald.pdf) · [quickstart sample](examples/quickstart/sample.pdf)
+Full samples: [classic-split.pdf](previews/classic-split.pdf) · [teal.pdf](previews/teal.pdf) · [band-emerald.pdf](previews/band-emerald.pdf) · [droos-pdf sample](examples/droos-pdf/sample.pdf)
 
 ## How it works
 
@@ -134,7 +134,7 @@ Configured once per lesson in `meta.json`:
 
 ## Quickstart example
 
-The smallest complete lesson lives in [`examples/quickstart/`](examples/quickstart/) (`meta.json` + `body.html` + [sample.pdf](examples/quickstart/sample.pdf)):
+The smallest complete lesson lives in [`examples/droos-pdf/`](examples/droos-pdf/) (`meta.json` + `body.html` + [sample.pdf](examples/droos-pdf/sample.pdf)):
 
 ```bash
 python3 <skill>/scripts/build.py meta.json body.html index.html --theme classic
@@ -142,18 +142,26 @@ node    <skill>/scripts/render_pdf.js index.html index.pdf
 python3 <skill>/scripts/verify.py index.html index.pdf --phrases "فضل العلم"
 ```
 
+## Companion skill: droos-slides
+
+This repo also ships **[`droos-slides`](skills/droos-slides/)** — the same discipline applied to presentations: bilingual (Arabic RTL / English) lesson decks as interactive HTML or a native editable PowerPoint file, with topic-derived palettes, two approval gates (design lock + per-slide outline), keyless free imagery with licence manifests, optional topic-judged 3D models, and a `verify.py` PASS gate before delivery.
+
+Install it alongside (or instead of) droos-pdf: `bash tools/install.sh --name droos-slides --local . --scope project` — see [`skills/droos-slides/README.md`](skills/droos-slides/README.md).
+
 ## Repository structure
 
 ```
 droos-skills/
 ├── skills/
-│   └── droos-pdf/            the skill: SKILL.md, assets/, scripts/, references/, examples/
+│   ├── droos-pdf/            the skill: SKILL.md, assets/, scripts/, references/, examples/
+│   └── droos-slides/         bilingual decks: HTML + native editable PowerPoint
 ├── tools/
 │   ├── install.sh            CLI installer (project/global, any agent)
 │   ├── update.sh             version-aware updater
 │   └── tui/                  interactive OpenTUI installer
 ├── previews/                 sample PDFs (and thumbnails above)
-├── examples/quickstart/      smallest complete lesson
+├── examples/droos-pdf/      smallest complete lesson (PDF)
+├── examples/droos-slides/   presentation decks: Arabic + English previews
 └── README.ar.md              Arabic (Modern Standard) documentation
 ```
 

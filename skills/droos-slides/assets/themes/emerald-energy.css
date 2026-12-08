@@ -1,0 +1,6 @@
+/* emerald-energy — environment/energy: deep emerald + warm paper (variables only) */
+:root{
+  --paper:#F7F4EA; --surface:#FFFFFF; --ink:#20362C; --ink2:#5F7269;
+  --accent:#147A5E; --accent-ink:#0E5C46; --accent-on:#FFFFFF; --line:#D8CFB4;
+  --font-display:"Cairo",sans-serif; --font-body:"Tajawal","Cairo",sans-serif;
+}

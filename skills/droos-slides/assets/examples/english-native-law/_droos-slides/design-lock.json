@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "canvas": {
+  "w": 1920,
+  "h": 1080
+ },
+ "tokens": {
+  "paper": "#FAF6EE",
+  "surface": "#FFFFFF",
+  "ink": "#2B1B20",
+  "ink2": "#6F5E64",
+  "accent": "#6E1F2E",
+  "accentInk": "#6E1F2E",
+  "accentOn": "#FFFFFF",
+  "line": "#E0D2B8"
+ },
+ "fonts": {
+  "display": "Cairo",
+  "body": "Tajawal"
+ },
+ "layoutPool": [
+  "cover-bleed",
+  "cover-split",
+  "agenda",
+  "section",
+  "points",
+  "stats-3",
+  "image-cards",
+  "chart",
+  "timeline",
+  "compare",
+  "quote",
+  "flow",
+  "summary-close",
+  "thanks"
+ ],
+ "motif": "burgundy panels, gold hairlines",
+ "density": "medium",
+ "motionPolicy": "calm fades; footer static",
+ "embedFonts": true
+}

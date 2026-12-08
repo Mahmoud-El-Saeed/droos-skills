@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "topic": "الطاقة المتجددة",
+ "title": "الطاقة المتجددة — مستقبلنا النظيف",
+ "slug": "renewable-energy-ar-native",
+ "languageMode": "ar",
+ "dir": "rtl",
+ "lang": "ar",
+ "route": "native",
+ "mode": "gated",
+ "sources": [
+  {
+   "kind": "web",
+   "pathOrUrl": "بحث ويب (مثال تجريبي)",
+   "title": "Renewable energy overview"
+  }
+ ],
+ "depth": "detailed",
+ "slideCount": 6,
+ "durationMin": 15,
+ "density": "medium",
+ "notes": true,
+ "animationLevel": "medium",
+ "imagesMode": "search",
+ "designFreedom": "locked",
+ "digits": "arabic-eastern",
+ "footerBrand": "الطاقة المتجددة",
+ "palette": {
+  "name": "emerald-energy",
+  "derived": "seed #147A5E + amber accent (topic: environment)"
+ },
+ "fonts": {
+  "display": "Cairo",
+  "body": "Tajawal"
+ },
+ "createdFor": "عرض تجريبي داخل droos-slides"
+}

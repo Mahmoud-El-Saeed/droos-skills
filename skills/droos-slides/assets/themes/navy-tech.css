@@ -1,0 +1,6 @@
+/* navy-tech — finance/tech/education: navy + one sharp blue accent (variables only) */
+:root{
+  --paper:#F4F7FB; --surface:#FFFFFF; --ink:#12233B; --ink2:#5A6B82;
+  --accent:#1D4ED8; --accent-ink:#1E40AF; --accent-on:#FFFFFF; --line:#D7E0EC;
+  --font-display:"Montserrat",sans-serif; --font-body:"Inter","Cairo",sans-serif;
+}

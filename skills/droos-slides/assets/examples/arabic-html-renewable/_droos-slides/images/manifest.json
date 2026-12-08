@@ -1,0 +1,128 @@
+[
+ {
+  "file": "01-bleed-solar.jpg",
+  "slot": "bleed-16x9",
+  "source": "/tmp/droos-pilot-images/solar.jpg",
+  "orig_dims": [
+   1600,
+   1065
+  ],
+  "dims": [
+   1920,
+   1080
+  ],
+  "bytes": 284263,
+  "provider": "unsplash-download",
+  "source_url": "",
+  "author": "Unsplash photographer",
+  "license": "Unsplash License",
+  "tier": "no-attribution",
+  "attribution_text": "",
+  "alt": "ألواح شمسية وقت الغروب"
+ },
+ {
+  "file": "02-card-solar.jpg",
+  "slot": "card-3x2",
+  "source": "/tmp/droos-pilot-images/solar.jpg",
+  "orig_dims": [
+   1600,
+   1065
+  ],
+  "dims": [
+   1200,
+   800
+  ],
+  "bytes": 155639,
+  "provider": "unsplash-download",
+  "source_url": "",
+  "author": "",
+  "license": "Unsplash License",
+  "tier": "no-attribution",
+  "attribution_text": "",
+  "alt": "الطاقة الشمسية"
+ },
+ {
+  "file": "03-card-wind.jpg",
+  "slot": "card-3x2",
+  "source": "/tmp/droos-pilot-images/wind.jpg",
+  "orig_dims": [
+   1600,
+   1067
+  ],
+  "dims": [
+   1200,
+   800
+  ],
+  "bytes": 160104,
+  "provider": "unsplash-download",
+  "source_url": "",
+  "author": "",
+  "license": "Unsplash License",
+  "tier": "no-attribution",
+  "attribution_text": "",
+  "alt": "طاقة الرياح"
+ },
+ {
+  "file": "04-card-ocean.jpg",
+  "slot": "card-3x2",
+  "source": "/tmp/droos-pilot-images/ocean.jpg",
+  "orig_dims": [
+   1600,
+   1067
+  ],
+  "dims": [
+   1200,
+   800
+  ],
+  "bytes": 73536,
+  "provider": "unsplash-download",
+  "source_url": "",
+  "author": "",
+  "license": "Unsplash License",
+  "tier": "no-attribution",
+  "attribution_text": "",
+  "alt": "طاقة المياه"
+ },
+ {
+  "file": "05-card-forest.jpg",
+  "slot": "card-3x2",
+  "source": "/tmp/droos-pilot-images/forest.jpg",
+  "orig_dims": [
+   1600,
+   1066
+  ],
+  "dims": [
+   1200,
+   800
+  ],
+  "bytes": 254211,
+  "provider": "unsplash-download",
+  "source_url": "",
+  "author": "",
+  "license": "Unsplash License",
+  "tier": "no-attribution",
+  "attribution_text": "",
+  "alt": "الكتلة الحيوية"
+ },
+ {
+  "file": "06-split-close.jpg",
+  "slot": "split-16x10",
+  "source": "/tmp/droos-pilot-images/mountain-lake.jpg",
+  "orig_dims": [
+   1600,
+   900
+  ],
+  "dims": [
+   1280,
+   800
+  ],
+  "bytes": 274234,
+  "provider": "unsplash-download",
+  "source_url": "",
+  "author": "",
+  "license": "Unsplash License",
+  "tier": "no-attribution",
+  "attribution_text": "",
+  "alt": "طبيعة نظيفة"
+ }
+]

@@ -1,0 +1,28 @@
+{
+  "skill_name": "droos-slides",
+  "purpose": "Trigger evals: ~20 queries (AR formal/colloquial + EN). Run each 3x; pick description by validation stability, not training. must_trigger rate target >= 0.9, must_not_trigger rate >= 0.95.",
+  "must_trigger": [
+    "اعمل لي شرائح عن الجهاز الهضمي للصف الأول الثانوي",
+    "حوّل ملف المحاضرة ده لسلايدات بوربوينت بالعربي",
+    "عايز عرض تقديمي HTML عن تاريخ الأندلس",
+    "Make me a slide deck about photosynthesis for 8th graders",
+    "Turn this PDF into PowerPoint slides with speaker notes",
+    "جهز بريزنتيشن عن الطاقة الشمسية من البحث بتاعك",
+    "I need a presentation — editable PPTX please, English",
+    "اعملي عرض شرائح مختصر عن قوانين نيوتن",
+    "Build an HTML deck from these lecture notes, Arabic RTL",
+    "عايز سلايدز لدرس الفقه ده، من الملخص اللي بعته"
+  ],
+  "must_not_trigger": [
+    "لخّص المقال ده في فقرات مكتوبة",
+    "اكتب تقرير Word عن نتائج التجربة",
+    "صمّم صفحة هبوط لموقع الكورسات بتاعتي",
+    "اعمل جدول بيانات Excel مصروفات الشهر",
+    "Write a blog post about solar energy history",
+    "راجعلي عقد البيع ده بند بند في مستند",
+    "حوّل الصورة دي لنص مكتوب (OCR)",
+    "Create a landing page hero section in HTML",
+    "اكتبلي مقدمة مقال عن التغير المناخي",
+    "Make a one-page flyer PDF for the school fair"
+  ]
+}

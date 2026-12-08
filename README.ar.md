@@ -54,7 +54,7 @@ npx skills add Mahmoud-El-Saeed/droos-skills --skill droos-pdf -a opencode -y
   </tr>
 </table>
 
-نماذج كاملة: [classic-split.pdf](previews/classic-split.pdf) · [teal.pdf](previews/teal.pdf) · [band-emerald.pdf](previews/band-emerald.pdf) · [نموذج البدء السريع](examples/quickstart/sample.pdf)
+نماذج كاملة: [classic-split.pdf](previews/classic-split.pdf) · [teal.pdf](previews/teal.pdf) · [band-emerald.pdf](previews/band-emerald.pdf) · [نموذج دروس PDF](examples/droos-pdf/sample.pdf)
 
 ## كيفية العمل
 
@@ -148,7 +148,7 @@ bash .opencode/skills/droos-pdf/scripts/update.sh --pin v1.1.0     # التحد�
 
 ## مثال البدء السريع
 
-أصغر درسٍ مكتملٍ موجودٌ في [`examples/quickstart/`](examples/quickstart/) (`meta.json` و`body.html` و[sample.pdf](examples/quickstart/sample.pdf)):
+أصغر درسٍ مكتملٍ موجودٌ في [`examples/droos-pdf/`](examples/droos-pdf/) (`meta.json` و`body.html` و[sample.pdf](examples/droos-pdf/sample.pdf)):
 
 </div>
 
@@ -160,6 +160,12 @@ python3 <skill>/scripts/verify.py index.html index.pdf --phrases "فضل الع�
 
 <div dir="rtl">
 
+## مهارة مرافقة: droos-slides
+
+يضم هذا الريبو أيضاً مهارة **[`droos-slides`](skills/droos-slides/)** — نفس الانضباط لكن للعروض التقديمية: شرائح دراسية ثنائية اللغة (عربي RTL / إنجليزي) كـ HTML تفاعلي أو PowerPoint أصلي قابل للتعديل، بألوان مشتقة من الموضوع، وبوابتي اعتماد (قفل التصميم + مخطط الشرائح)، وصور حرة بلا مفاتيح API مع سجل تراخيص، وبوابة تحقق آلية قبل التسليم.
+
+ثبّتها جنب droos-pdf أو بدلاً منها: `bash tools/install.sh --name droos-slides --local . --scope project` — التفاصيل في [`skills/droos-slides/README.md`](skills/droos-slides/README.md).
+
 ## بنية المستودع
 
 </div>
@@ -167,13 +173,15 @@ python3 <skill>/scripts/verify.py index.html index.pdf --phrases "فضل الع�
 ```
 droos-skills/
 ├── skills/
-│   └── droos-pdf/            المهارة: SKILL.md وassets وscripts وreferences وexamples
+│   ├── droos-pdf/            المهارة: SKILL.md وassets وscripts وreferences وexamples
+│   └── droos-slides/         شرائح ثنائية اللغة: HTML + PowerPoint أصلي قابل للتعديل
 ├── tools/
 │   ├── install.sh            مثبّت سطر الأوامر (مشروع/عالمي، أي وكيل)
 │   ├── update.sh             محدِّثٌ واعٍ بالإصدارات
 │   └── tui/                  مثبّت TUI تفاعلي (OpenTUI)
 ├── previews/                 نماذج PDF (ومصغّراتها أعلاه)
-├── examples/quickstart/      أصغر درسٍ مكتمل
+├── examples/droos-pdf/      أصغر درسٍ مكتمل (PDF)
+├── examples/droos-slides/   عروض تقديمية: معاينة عربي + إنجليزي
 └── README.md                 التوثيق بالإنجليزية
 ```
 

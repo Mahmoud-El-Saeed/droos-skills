@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# droos-pdf installer — project or global scope, any supported agent.
+# droos-skills installer (droos-pdf | droos-slides) — project or global scope, any supported agent.
 # Usage: curl -fsSL https://raw.githubusercontent.com/Mahmoud-El-Saeed/droos-skills/main/tools/install.sh | bash -s -- [options]
 set -euo pipefail
 
@@ -15,12 +15,14 @@ LOCAL=0
 LOCAL_REPO=""
 EXPECT_SHA=""
 
-log() { printf '[droos-pdf] %s\n' "$*"; }
-die() { printf '[droos-pdf] ERROR: %s\n' "$*" >&2; exit 1; }
+log() { printf '[droos] %s\n' "$*"; }
+die() { printf '[droos] ERROR: %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
-droos-pdf installer
+droos-skills installer (droos-pdf | droos-slides)
+
+  --name NAME      skill to install: droos-pdf (default) | droos-slides
 
 Options:
   --agent NAME     opencode|claude-code|codex|cursor|github-copilot|gemini-cli|agents
@@ -39,6 +41,7 @@ Examples:
   bash install.sh --scope project --agent opencode
   bash install.sh --scope global  --agent claude-code --version v1.0.0
   bash install.sh --local /path/to/droos-skills --force
+  bash install.sh --name droos-slides --scope global --agent claude-code
 EOF
 }
 
@@ -62,6 +65,11 @@ while [ $# -gt 0 ]; do
 done
 
 case "$SCOPE" in project|global) ;; *) die "--scope must be project or global" ;; esac
+case "$NAME" in
+  droos-pdf|droos-slides) ;;
+  *) die "--name must be droos-pdf or droos-slides" ;;
+esac
+
 case "$AGENT" in
   opencode|claude-code|codex|cursor|github-copilot|gemini-cli|agents) ;;
   *) die "unsupported agent: $AGENT (try --help)" ;;
@@ -137,8 +145,13 @@ else
   [ -n "$SRC" ] || die "tarball has no skills/$NAME folder"
 fi
 
-# Structural integrity check.
-for f in SKILL.md scripts/build.py scripts/verify.py scripts/update.sh assets/template.html; do
+# Structural integrity check (per-skill required files).
+if [ "$NAME" = "droos-slides" ]; then
+  REQUIRED="SKILL.md scripts/preflight.py scripts/build_html.py scripts/verify.py scripts/update.sh assets/template.html assets/viewport-base.css assets/native/engine-adapter.mjs"
+else
+  REQUIRED="SKILL.md scripts/build.py scripts/verify.py scripts/update.sh assets/template.html"
+fi
+for f in $REQUIRED; do
   [ -f "$SRC/$f" ] || die "downloaded skill is incomplete (missing $f)"
 done
 

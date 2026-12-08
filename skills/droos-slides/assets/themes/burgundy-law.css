@@ -1,0 +1,6 @@
+/* burgundy-law — law/justice: deep burgundy + gold rules + ivory (variables only) */
+:root{
+  --paper:#FAF6EE; --surface:#FFFFFF; --ink:#2B1B20; --ink2:#6F5E64;
+  --accent:#6E1F2E; --accent-ink:#6E1F2E; --accent-on:#FFFFFF; --line:#E0D2B8;
+  --font-display:"Cairo",sans-serif; --font-body:"Tajawal","Cairo",sans-serif;
+}

@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "title": "Contract Law — Formation Basics",
+ "slides": [
+  {
+   "id": "s1",
+   "layout": "cover-bleed",
+   "badge": "Business Law 101",
+   "title": "Contract Law",
+   "subtitle": "Formation, terms and remedies — an editable native deck",
+   "meta": [
+    "5 slides",
+    "Editable PPTX",
+    "English"
+   ],
+   "notes": {
+    "purpose": "Welcome and roadmap",
+    "minutes": 1,
+    "text": "Welcome the group; promise one real clause worked live at the end."
+   }
+  },
+  {
+   "id": "s2",
+   "layout": "agenda",
+   "kicker": "Roadmap",
+   "title": "Today in four parts",
+   "blocks": [
+    {
+     "type": "item",
+     "title": "What is a contract?",
+     "text": "Elements"
+    },
+    {
+     "type": "item",
+     "title": "Offer vs invitation",
+     "text": "Key distinction"
+    },
+    {
+     "type": "item",
+     "title": "Acceptance and certainty",
+     "text": "Matching the offer"
+    },
+    {
+     "type": "item",
+     "title": "Wrap-up discussion",
+     "text": "Your clauses"
+    }
+   ],
+   "notes": {
+    "purpose": "Set expectations",
+    "minutes": 1,
+    "text": "Signpost the four parts; tell students the comparison slide is the exam favourite."
+   }
+  },
+  {
+   "id": "s3",
+   "layout": "points",
+   "kicker": "Formation",
+   "title": "Four building blocks",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      "<b>Offer</b> — a clear promise to be bound on stated terms.",
+      "<b>Acceptance</b> — unqualified agreement with that offer.",
+      "<b>Consideration</b> — something of value exchanged by both sides.",
+      "<b>Intention</b> — the parties mean legal relations to follow."
+     ]
+    }
+   ],
+   "notes": {
+    "purpose": "One example per block",
+    "minutes": 4,
+    "text": "Give a two-line example after each block; landline phone contract works well."
+   }
+  },
+  {
+   "id": "s4",
+   "layout": "compare",
+   "kicker": "Spot the difference",
+   "title": "Offer or invitation to treat?",
+   "blocks": [
+    {
+     "type": "compare",
+     "a": {
+      "title": "Offer",
+      "items": [
+       "Addressed to a specific person",
+       "Ready to be accepted as-is",
+       "School example: a signed quote with a fixed price"
+      ]
+     },
+     "b": {
+      "title": "Invitation to treat",
+      "items": [
+       "Addressed to the world at large",
+       "Asks others to make an offer",
+       "Shelf price tags and shop windows"
+      ]
+     }
+    }
+   ],
+   "notes": {
+    "purpose": "Quick-fire sorting game",
+    "minutes": 3,
+    "text": "Call out four everyday scenarios; class votes offer or invitation before revealing."
+   }
+  },
+  {
+   "id": "s5",
+   "layout": "thanks",
+   "title": "Questions?",
+   "subtitle": "Bring one real contract clause to next week's seminar.",
+   "notes": {
+    "purpose": "Close and set the task",
+    "minutes": 2,
+    "text": "Collect one question per table; remind them of the clause task for next week."
+   }
+  }
+ ]
+}

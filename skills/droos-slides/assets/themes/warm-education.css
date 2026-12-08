@@ -1,0 +1,6 @@
+/* warm-education — Arabic education: warm paper + deep teal (variables only) */
+:root{
+  --paper:#FBF3E4; --surface:#FFFFFF; --ink:#2E2A23; --ink2:#7A6F5C;
+  --accent:#0F766E; --accent-ink:#115E57; --accent-on:#FFFFFF; --line:#E8DCC3;
+  --font-display:"Cairo",sans-serif; --font-body:"Tajawal","Cairo",sans-serif;
+}

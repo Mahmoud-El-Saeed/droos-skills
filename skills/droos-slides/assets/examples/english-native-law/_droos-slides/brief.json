@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "topic": "Contract law formation",
+ "title": "Contract Law — Formation Basics",
+ "slug": "contract-law-en",
+ "languageMode": "en",
+ "dir": "ltr",
+ "lang": "en",
+ "route": "native",
+ "mode": "gated",
+ "sources": [
+  {
+   "kind": "file",
+   "pathOrUrl": "lecture-transcript.txt",
+   "title": "Business law lecture transcript"
+  }
+ ],
+ "depth": "detailed",
+ "slideCount": 5,
+ "durationMin": 12,
+ "density": "medium",
+ "notes": true,
+ "animationLevel": "calm",
+ "imagesMode": "none",
+ "designFreedom": "locked",
+ "footerBrand": "Contract Law",
+ "palette": {
+  "name": "burgundy-law",
+  "derived": "domain seed burgundy #6E1F2E + gold line"
+ },
+ "fonts": {
+  "display": "Cairo",
+  "body": "Tajawal"
+ },
+ "createdFor": "Pilot: editable English law deck"
+}

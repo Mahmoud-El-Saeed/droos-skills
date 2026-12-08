@@ -1,0 +1,9 @@
+{
+  "name": "droos-slides-native",
+  "private": true,
+  "type": "module",
+  "description": "Native PPTX engine for droos-slides. pptx-ts is pinned EXACTLY (never the next prerelease channel). Run: npm install",
+  "dependencies": {
+    "pptx-ts": "5.0.0"
+  }
+}
