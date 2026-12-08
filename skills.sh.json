@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Lessons",
+      "description": "Arabic lesson builder — structured HTML + print-ready A4 PDF from books and transcripts.",
+      "skills": ["droos-pdf"]
+    },
+    {
+      "title": "Presentations",
+      "description": "Bilingual slide decks (Arabic RTL / English) — interactive HTML or native editable PowerPoint.",
+      "skills": ["droos-slides"]
+    }
+  ]
+}
