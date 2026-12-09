@@ -123,8 +123,14 @@ change) and stores decisions only here, for verifying/regenerating
    `deck_deal.py tokens <slug> --lang … [--dial name=value]` and derive
    the deck palette from it (contrast loop still applies). THEN derive
    **3 palettes** from the topic (`references/design-system.md`) AND
-   **3 styles** (layout/motif directions: e.g. editorial classic /
-   bold split / soft cards), then generate the palette × style matrix:
+   **3 styles as directions from the draw**: run `deck_deal.py draw` per
+   dealt material and turn each draw into a style entry
+   (`cover`/`heading`/`body`/`divider` fingerprint fields), or — better —
+   author `coverHtml`/`contentHtml` yourself for this topic/material
+   (placeholders and live CSS vars/classes are documented in
+   `palette_preview.py`'s docstring). Do NOT default to the legacy fixed
+   trio (editorial / bold-split / soft-cards); it is deprecated. Then
+   generate the palette × style matrix:
    `scripts/palette_preview.py` writes one real HTML file per
    combination (cover + content slide per style, actual lock fonts,
    tokens applied — no "preview/Option A" text on the slides) plus a

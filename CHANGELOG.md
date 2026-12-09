@@ -4,6 +4,21 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 2.4.1 — 2026-12-09
+
+Gallery previews now render the dealt structure instead of three fixed
+skeletons (the 2.4.0 gallery still showed the legacy trio recoloured).
+
+- `palette_preview.py` style entries accept, in preference order:
+  agent-authored `coverHtml`/`contentHtml` (+`css`, template
+  placeholders, scripts stripped), fingerprint fields
+  (`cover`: bleed|split|poster|index|stat-led|quote-led × `heading` ×
+  `body` × `divider`), or a legacy id (deprecated, still renders).
+- Default styles are now three varied fingerprint combos; EN fallback
+  preview fonts are Fraunces/Lato instead of Montserrat/Inter.
+- G3 docs (design-system, intake) require draw-derived or authored
+  styles and copying the chosen combo's heading/body/cover into the lock.
+
 ## 2.4.0 — 2026-12-09
 
 Anti-convergence redesign of droos-slides (Hallmark-inspired): dealt

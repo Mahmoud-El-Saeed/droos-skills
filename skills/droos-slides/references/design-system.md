@@ -32,9 +32,15 @@ enforces this):
 At G3 the agent shows candidates as a **palette × style matrix** in a
 flip-through gallery: `scripts/palette_preview.py` renders one real
 HTML file per combination (3 palettes × 3 styles = 9 previews; cover +
-content slide per style skeleton — editorial / bold-split / soft-cards
-or the agent's named variants — in the palette's actual fonts and
-colours). `gallery.html` gets independent palette and style selectors,
+content slide per style — in the palette's actual fonts and colours).
+**Styles are directions from the draw, not fixed skeletons:** each style
+entry carries fingerprint fields (`cover`, `heading`, `body`, `divider`)
+dealt by `deck_deal.py draw` per material, or the agent's own authored
+`coverHtml`/`contentHtml` for this topic. The legacy fixed trio
+(editorial / bold-split / soft-cards) is deprecated — rendering it by
+default is exactly the convergence this system exists to break. When a
+combo is picked, copy its `heading`→`headingSystem`, `body`→
+`bodyVariant`, `cover`→cover posture (outline cover layout) into the lock. `gallery.html` gets independent palette and style selectors,
 a cover/content toggle, and thumbnails for every mix;
 `scripts/serve_previews.py --detach` serves it at one localhost link,
 sent **before** the selection question(s) as a preview aid. The

@@ -25,9 +25,23 @@ Usage:
       [--out previews/palettes]
 
 Palette entry: {"name", "recommend", "why", "tokens": {...}, "fonts": {...}}
-Style entry:   {"id": "editorial|bold-split|soft-cards", "name", "why",
-                "recommend"} — names/WHY are the agent's proposal, the id
-                picks the built-in layout skeleton.
+Style entry — THREE forms, in preference order:
+  1. Agent-authored (preferred): {"id", "name", "why",
+     "coverHtml": "<section class='slide'>…</section>",
+     "contentHtml": "…", "css": "…"} — the agent designs the preview
+     itself from the dealt material + draw fingerprint + real topic
+     content. Placeholders: {{TITLE}} {{SUBTITLE}} {{BADGE}} {{KICKER}}
+     {{SAMPLE_TITLE}} {{ROWS}} {{VALUE}} {{LABEL}} {{TEXT}} (first sample).
+     CSS vars (--paper, --accent, --font-display…) and viewport-base
+     classes (head-<system>, points-<variant>, slide, badge…) are live.
+  2. Fingerprint fields: {"id", "name", "why", "cover":
+     "bleed|split|poster|index|stat-led|quote-led", "heading":
+     "top-clean|top-rule|centered|statement-large|compact", "body":
+     "dots|numbered|ruled|cards|marginalia|statement", "divider":
+     "rule|hairline|negative-space|bleed-block|double-rule"} — generated
+     from the draw; previews then match what the builders ship.
+  3. Legacy built-in id: "editorial|bold-split|soft-cards" (deprecated
+     fixed skeletons; kept so old palettes.json files still render).
 Derive palette candidates first with check_contrast.py --derive.
 """
 import argparse
@@ -174,24 +188,192 @@ def _soft_cards(args, sample):
 
 STYLE_BUILDERS = {"editorial": _editorial, "bold-split": _bold_split, "soft-cards": _soft_cards}
 
+# ---------------------------------------------------------------------------
+# Fingerprint-driven previews + agent-authored custom skeletons.
+# The preview must show the DEALT structure (cover posture x heading
+# system x body variant), not one of three fixed skeletons recoloured.
+# ---------------------------------------------------------------------------
+
+FP_COVERS = ["bleed", "split", "poster", "index", "stat-led", "quote-led"]
+FP_HEADINGS = ["top-clean", "top-rule", "centered", "statement-large", "compact"]
+FP_BODIES = ["dots", "numbered", "ruled", "cards", "marginalia", "statement"]
+FP_DIVIDERS = ["rule", "hairline", "negative-space", "bleed-block", "double-rule"]
+
+_FP_CSS = """
+.pv-bleed{height:100%;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:90px 110px;position:relative}
+.pv-bleed::after{content:"";position:absolute;inset-inline-end:0;top:0;width:26px;height:100%;background:var(--accent)}
+.pv-bleed h1{font-family:var(--font-display);font-size:118px;line-height:1.15;font-weight:700;color:#fff;max-width:1400px}
+.pv-bleed p{font-size:36px;line-height:1.7;color:var(--paper);opacity:.92;max-width:1250px;margin-top:24px}
+.pv-split{display:grid;grid-template-columns:1.05fr .95fr;height:100%}
+.pv-split-side{background:var(--ink);color:#fff;padding:110px 90px;display:flex;flex-direction:column;justify-content:center}
+.pv-split-side .badge{align-self:flex-start}
+.pv-split-side h1{font-family:var(--font-display);font-size:96px;line-height:1.22;font-weight:700;color:#fff;margin-top:8px}
+.pv-split-side p{font-size:33px;line-height:1.7;color:#fff;margin-top:26px;opacity:.92}
+.pv-split-block{background:var(--accent);color:var(--accent-on);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px;gap:10px}
+.pv-split-big{font-family:var(--font-display);font-size:170px;line-height:1;font-weight:700;width:340px;height:340px;border:8px solid var(--accent-on);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pv-split-block .lbl{font-size:36px;font-weight:700}
+.pv-poster{height:100%;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:90px 130px}
+.pv-poster .bar{width:420px;height:20px;background:var(--accent);margin-bottom:44px}
+.pv-poster h1{font-family:var(--font-display);font-size:176px;line-height:1.08;font-weight:700;color:var(--ink)}
+.pv-poster p{font-size:38px;line-height:1.65;color:var(--ink2);margin-top:34px;max-width:1350px}
+.pv-index{background:var(--paper);color:var(--ink);padding:90px 110px;height:100%}
+.pv-index h1{font-family:var(--font-display);font-size:88px;line-height:1.2;font-weight:700;color:var(--ink)}
+.pv-index p.sub{font-size:33px;color:var(--ink2);margin-top:18px}
+.pv-idx-rows{margin-top:52px}
+.pv-idx-row{display:flex;gap:36px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.pv-idx-n{font-family:var(--font-display);font-size:62px;font-weight:700;color:var(--accent-ink);min-width:130px}
+.pv-idx-row h3{font-size:36px;color:var(--ink)}
+.pv-idx-row p{font-size:26px;line-height:1.7;color:var(--ink2);margin-top:4px}
+.pv-stat{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px;background:var(--paper)}
+.pv-stat .big{font-family:var(--font-display);font-size:300px;line-height:1;color:var(--accent-ink);font-weight:700}
+.pv-stat .blbl{font-size:34px;font-weight:700;color:var(--ink);margin-top:10px}
+.pv-stat h1{font-family:var(--font-display);font-size:72px;line-height:1.3;color:var(--ink);margin-top:26px}
+.pv-stat p{font-size:34px;line-height:1.7;color:var(--ink2);margin-top:16px;max-width:1300px}
+.pv-quote{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 260px;background:var(--ink);color:var(--paper)}
+.pv-quote .qm{font-family:var(--font-display);font-size:190px;line-height:.6;color:var(--accent)}
+.pv-quote h1{font-family:var(--font-display);font-size:88px;line-height:1.4;color:#fff;margin-top:34px}
+.pv-quote p{font-size:30px;line-height:1.7;color:var(--paper);opacity:.88;margin-top:28px}
+.pv-stmt{padding:52px 110px 0}
+.pv-stmt .big{font-family:var(--font-display);font-size:92px;line-height:1.3;font-weight:700;color:var(--ink)}
+.pv-stmt .big b{color:var(--accent-ink)}
+.pv-stmt p{font-size:32px;line-height:1.75;color:var(--ink2);margin-top:18px;max-width:1450px}
+.pv-div-hairline .head{border-bottom:1px solid var(--line);padding-bottom:26px}
+.pv-div-double .head{border-bottom:6px double var(--accent);padding-bottom:26px}
+.pv-div-bleed .head{background:var(--ink);color:var(--paper);padding-bottom:44px}
+.pv-div-bleed .head h2{color:#fff}
+.pv-div-bleed .head .kicker{color:var(--accent)}
+"""
+
+
+def _fp_rows(args, sample, body):
+    if body == "statement":
+        _, l0, t0 = sample[0]
+        rest = "".join(f"<li><b>{esc(lbl)}</b> {esc(txt)}</li>" for _, lbl, txt in sample[1:])
+        return (f'<div class="pv-stmt reveal d2"><div class="big">{esc(l0)}</div>'
+                f'<p class="reveal d3">{esc(t0)}</p></div>'
+                f'<div class="points points-ruled reveal d4"><ul>{rest}</ul></div>')
+    lis = "".join(f'<li class="reveal d{min(2+i,5)}"><b>{esc(label)}</b> {esc(text)}</li>'
+                  for i, (_, label, text) in enumerate(sample))
+    return f'<div class="points points-{body}"><ul>{lis}</ul></div>'
+
+
+def _fp_cover(args, sample, cover):
+    badge = f'<div class="badge reveal d1">{esc(args.badge)}</div>' if args.badge else ""
+    title = sanitize_html(args.title)
+    sub = sanitize_html(args.subtitle)
+    v0, l0, _ = sample[0]
+    if cover == "poster":
+        inner = f'<div class="bar reveal d1"></div><h1 class="reveal d2">{title}</h1><p class="reveal d3">{sub}</p>'
+        return f'<div class="pv-poster">{inner}</div>'
+    if cover == "index":
+        rows = "".join(
+            f'<div class="pv-idx-row reveal d{min(2+i,5)}"><div class="pv-idx-n">{esc(v)}</div>'
+            f"<div><h3>{esc(lbl)}</h3><p>{esc(txt)}</p></div></div>"
+            for i, (v, lbl, txt) in enumerate(sample))
+        return (f'<div class="pv-index">{badge}<h1 class="reveal d2">{title}</h1>'
+                f'<p class="sub reveal d3">{sub}</p><div class="pv-idx-rows">{rows}</div></div>')
+    if cover == "stat-led":
+        return (f'<div class="pv-stat"><div class="big reveal d1">{esc(v0)}</div>'
+                f'<div class="blbl reveal d2">{esc(l0)}</div>'
+                f'<h1 class="reveal d3">{title}</h1><p class="reveal d4">{sub}</p></div>')
+    if cover == "quote-led":
+        return (f'<div class="pv-quote"><div class="qm reveal d1">”</div>'
+                f'<h1 class="reveal d2">{title}</h1><p class="reveal d3">{sub}</p></div>')
+    if cover == "split":
+        return (f'<div class="pv-split"><div class="pv-split-side">{badge}'
+                f'<h1 class="reveal d2">{title}</h1><p class="reveal d3">{sub}</p></div>'
+                f'<div class="pv-split-block reveal d3"><div class="pv-split-big">{esc(v0)}</div>'
+                f'<div class="lbl">{esc(l0)}</div></div></div>')
+    # bleed (default)
+    return (f'<div class="pv-bleed"><div>{badge}</div>'
+            f'<div><h1 class="reveal d2">{title}</h1><p class="reveal d3">{sub}</p></div></div>')
+
+
+def _fingerprint_preview(args, sample, style):
+    cover = style.get("cover", "bleed")
+    heading = style.get("heading", "top-clean")
+    body = style.get("body", "dots")
+    divider = style.get("divider", "rule")
+    cover_html = (f'<section class="slide" data-layout="preview-cover" data-cover="{cover}" data-slide-id="p-cover">'
+                  f'{_fp_cover(args, sample, cover)}</section>')
+    content_html = (
+        f'<section class="slide pv-div-{divider}" data-layout="preview-content" '
+        f'data-head="{heading}" data-body="{body}" data-divider="{divider}" data-slide-id="p-content">'
+        f'<div class="head head-{heading}">'
+        f'<div class="kicker reveal d1">{esc(args.kicker)}</div>'
+        f'<h2 class="reveal d2">{esc(args.sample_title)}</h2>'
+        f'<div class="rule reveal d3"></div></div>'
+        f'{_fp_rows(args, sample, body)}</section>')
+    return cover_html, content_html, _FP_CSS
+
+
+def _strip_scripts(html_text):
+    return re.sub(r"<script\b[^>]*>.*?</script>", "", str(html_text or ""),
+                  flags=re.S | re.I)
+
+
+def _custom_preview(args, sample, style):
+    rows_html = _fp_rows(args, sample, style.get("body", "dots"))
+    v0, l0, t0 = sample[0]
+    subs = {"{{TITLE}}": sanitize_html(args.title),
+            "{{SUBTITLE}}": sanitize_html(args.subtitle),
+            "{{BADGE}}": esc(args.badge), "{{KICKER}}": esc(args.kicker),
+            "{{SAMPLE_TITLE}}": esc(args.sample_title), "{{ROWS}}": rows_html,
+            "{{VALUE}}": esc(v0), "{{LABEL}}": esc(l0), "{{TEXT}}": esc(t0)}
+
+    def fill(tpl, kind):
+        out = _strip_scripts(tpl)
+        for k, v in subs.items():
+            out = out.replace(k, v)
+        if "<section" not in out:
+            out = (f'<section class="slide" data-layout="preview-{kind}" '
+                   f'data-slide-id="p-{kind}">{out}</section>')
+        return out
+
+    css = _strip_scripts(style.get("css", "")).replace("</style>", "")
+    return (fill(style.get("coverHtml", ""), "cover"),
+            fill(style.get("contentHtml", ""), "content"), css)
+
+
+FP_KEYS = ("cover", "heading", "body", "divider")
+
+
+def style_kind(s):
+    if isinstance(s, dict) and (s.get("coverHtml") or s.get("contentHtml")):
+        return "custom"
+    if isinstance(s, dict) and any(k in s for k in FP_KEYS):
+        return "fingerprint"
+    if isinstance(s, dict) and s.get("id") in STYLE_BUILDERS:
+        return "legacy"
+    return None
+
 
 def default_styles(lang):
+    # Fallback fingerprint combos — varied covers/headings/bodies, NOT the
+    # legacy fixed trio. Agents should pass draw-derived styles (or
+    # agent-authored coverHtml/contentHtml) instead of relying on this.
     if lang == "ar":
         return [
-            {"id": "editorial", "name": "تحريري كلاسيكي", "recommend": True,
-             "why": "هيدر واضح وكروت أرقام — آمن وعملي للشرح المنهجي"},
-            {"id": "bold-split", "name": "جريء منقسم", "recommend": False,
-             "why": "لوحة جانبية عريضة وعناوين ضخمة — حضور بصري قوي"},
-            {"id": "soft-cards", "name": "بطاقات ناعمة", "recommend": False,
-             "why": "بطاقة مركزية مستديرة وقوائم هادئة — ودود للمدارس والمحاضرات"},
+            {"id": "fp-poster-ruled", "cover": "poster", "heading": "statement-large",
+             "body": "ruled", "divider": "bleed-block", "name": "ملصق بياني", "recommend": True,
+             "why": "غلاف ملصق بعنوان ضخم وشريط لون سميك، ومحتوى بعناوين كبيرة وصفوف مخطوطة"},
+            {"id": "fp-index-numbered", "cover": "index", "heading": "compact",
+             "body": "numbered", "divider": "hairline", "name": "فهرس مضغوط", "recommend": False,
+             "why": "الغلاف فهرس مرقّم، وهيدر مضغوط في سطر واحد، ونقاط مرقّمة بأرقام كبيرة"},
+            {"id": "fp-bleed-marginalia", "cover": "bleed", "heading": "top-clean",
+             "body": "marginalia", "divider": "negative-space", "name": "معرض هادئ", "recommend": False,
+             "why": "غلاف داكن بعنوان في الأسفل، وهوامش جانبية ملونة للنقاط — رحلة بصرية هادئة"},
         ]
     return [
-        {"id": "editorial", "name": "Editorial classic", "recommend": True,
-         "why": "Clear header + stat cards — safe and practical for teaching"},
-        {"id": "bold-split", "name": "Bold split", "recommend": False,
-         "why": "Wide side panel + oversized titles — strong presence"},
-        {"id": "soft-cards", "name": "Soft cards", "recommend": False,
-         "why": "Centered rounded card + calm lists — friendly for schools"},
+        {"id": "fp-poster-ruled", "cover": "poster", "heading": "statement-large",
+         "body": "ruled", "divider": "bleed-block", "name": "Poster statement", "recommend": True,
+         "why": "Poster cover with huge title + thick accent bar; large heads, ruled rows"},
+        {"id": "fp-index-numbered", "cover": "index", "heading": "compact",
+         "body": "numbered", "divider": "hairline", "name": "Compact index", "recommend": False,
+         "why": "Cover is a numbered index; one-line compact heads; big numbered points"},
+        {"id": "fp-bleed-clean", "cover": "bleed", "heading": "top-clean",
+         "body": "marginalia", "divider": "negative-space", "name": "Quiet bleed", "recommend": False,
+         "why": "Dark bleed cover, title anchored low; marginalia points with edge bars"},
     ]
 
 
@@ -199,7 +381,16 @@ def build_combo_file(pal, style, args, sample, template):
     tokens = {k: (v if str(v).startswith("#") else "#" + str(v))
               for k, v in pal["tokens"].items()}
     fonts = pal.get("fonts") or args.fonts
-    cover, content, extra_css = STYLE_BUILDERS[style["id"]](args, sample)
+    kind = style_kind(style)
+    if kind == "custom":
+        cover, content, extra_css = _custom_preview(args, sample, style)
+    elif kind == "fingerprint":
+        cover, content, extra_css = _fingerprint_preview(args, sample, style)
+    elif kind == "legacy":
+        cover, content, extra_css = STYLE_BUILDERS[style["id"]](args, sample)
+    else:
+        raise ValueError(f"unknown style {style.get('id')!r}: use coverHtml/contentHtml, "
+                         f"fingerprint fields {FP_KEYS}, or legacy ids {sorted(STYLE_BUILDERS)}")
     base_css = (SKILL / "assets" / "viewport-base.css").read_text(encoding="utf-8")
     return (template
             .replace("{{LANG}}", args.lang)
@@ -475,10 +666,22 @@ def main():
         print(f"FAIL {len(palettes)}x{len(styles)} = {len(palettes)*len(styles)} combos > 20 (too many previews)")
         sys.exit(1)
     for s in styles:
-        if not isinstance(s, dict) or s.get("id") not in STYLE_BUILDERS:
-            print(f"FAIL unknown style id {s.get('id') if isinstance(s, dict) else s!r} "
-                  f"(built-ins: {', '.join(sorted(STYLE_BUILDERS))})")
+        if not isinstance(s, dict):
+            print(f"FAIL style entry must be an object, got {s!r}")
             sys.exit(1)
+        kind = style_kind(s)
+        if kind is None and not any(k in s for k in FP_KEYS):
+            print(f"FAIL unknown style {s.get('id')!r}: give coverHtml/contentHtml (agent-authored), "
+                  f"fingerprint fields {FP_KEYS}, or a legacy id ({', '.join(sorted(STYLE_BUILDERS))})")
+            sys.exit(1)
+        if kind == "fingerprint":
+            for key, allowed in (("cover", FP_COVERS), ("heading", FP_HEADINGS),
+                                 ("body", FP_BODIES), ("divider", FP_DIVIDERS)):
+                if key in s and s[key] not in allowed:
+                    print(f"FAIL style {s.get('id')!r}: {key}={s[key]!r} not in {allowed}")
+                    sys.exit(1)
+        if not s.get("id"):
+            s["id"] = slugify("fp-" + "-".join(str(s.get(k, "")) for k in FP_KEYS if s.get(k)) or "custom")
         s.setdefault("name", s["id"])
         s.setdefault("why", "")
 
@@ -490,7 +693,7 @@ def main():
     if args.sample_title is None:
         args.sample_title = "نقاط رئيسية" if args.lang == "ar" else "Key points"
     args.fonts = {"display": "Cairo", "body": "Tajawal"} if args.lang == "ar" \
-        else {"display": "Montserrat", "body": "Inter"}
+        else {"display": "Fraunces", "body": "Lato"}
 
     if args.lang == "ar":
         sample = [("١", "النقطة الأولى", "نص تجريبي قصير يوضح شكل النص داخل الشريحة."),
@@ -528,7 +731,9 @@ def main():
                       "why": p.get("why", ""), "tokens": p.get("tokens"),
                       "fonts": p.get("fonts")} for i, p in enumerate(palettes)],
         "styles": [{"index": i, "id": s["id"], "name": s.get("name"),
-                    "recommend": bool(s.get("recommend")), "why": s.get("why", "")}
+                    "recommend": bool(s.get("recommend")), "why": s.get("why", ""),
+                    "kind": style_kind(s),
+                    **{k: s[k] for k in FP_KEYS if k in s}}
                    for i, s in enumerate(styles)],
         "combos": combos,
         "gallery": "gallery.html",
