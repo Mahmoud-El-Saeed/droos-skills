@@ -1,0 +1,34 @@
+{
+ "tokens": {
+  "paper": "#10182B",
+  "surface": "#1B2742",
+  "ink": "#EDF1F8",
+  "ink2": "#A7B3C9",
+  "accent": "#7FA6FF",
+  "accentInk": "#A9C2FF",
+  "accentOn": "#0E1730",
+  "line": "#2A3856",
+  "paper2": "#16223C",
+  "accent2": "#F2B234"
+ },
+ "fonts": {
+  "en": {
+   "display": "Archivo",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "IBM Plex Sans Arabic",
+   "body": "Almarai"
+  }
+ },
+ "dials": {
+  "glow": {
+   "default": "flat",
+   "lifted": {
+    "surface": "#22325A",
+    "line": "#3A4E7A"
+   }
+  }
+ },
+ "photo": "dark screenshots on paper2 wells; diagrams drawn in bone+accent on paper, never white slides pasted in"
+}

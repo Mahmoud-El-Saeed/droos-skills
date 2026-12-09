@@ -18,7 +18,9 @@ No external palette API exists for this; derivation is local math:
    a preset. `scripts/check_contrast.py` implements check + repair +
    derivation (`--derive`, `--fix`).
 
-Domain seeds (hypotheses to offer, never impose):
+Domain seeds (hypotheses to offer, never impose — and never propose a seed
+whose axes match a material logged in the last 3 decks; `deck_deal.py deal`
+enforces this):
 - Law/justice: burgundy `#6E1F2E` + gold rules `#B08A3C` + ivory.
 - Islamic/heritage: emerald `#0E6B4F` + gold + sand.
 - Environment: forest green. Medicine: teal/navy.
@@ -41,14 +43,26 @@ only pre-records the mix into `choice.json`); skipping the link is
 fine. Coolors / Realtime Colors links are human-review aids only,
 never inputs.
 
-## Themes (HTML variables-only)
+## Materials (themes are materials, not colour swaps)
 
-`assets/themes/*.css` hold CSS variables only; `viewport-base.css` is
-the one shared base. Shipped: `burgundy-law`, `emerald-energy`,
-`navy-tech`, `warm-education`. A deck's invented palette lives in the
-deck folder (`_droos-slides/theme.css`), never silently in the skill's
-assets; promotion into `assets/themes/` needs explicit user approval
-(`designFreedom`: ask/allow/locked governs invention).
+The catalog is `assets/materials/` (12 at launch): each material is an
+`index.json` entry (axes: paper band × display class × accent band,
+genre, posture, keywords, languages, pictured archetype/cover) +
+`<slug>.tokens.json` (extended tokens, font pairs per language, dials,
+photo treatment) + `<slug>.md` (type voice, surfaces, Range, controls,
+motion, voice, do-nots — ≤8KB, validated by `scripts/materials.py check`).
+A material never decides slide order or content; the dealt archetype
+(`references/archetypes.md`) and anatomy do. Changing material changes
+surfaces/type/controls — not just hue. `scripts/deck_deal.py deal` offers
+3 materials fitting the prompt, cleared against the rotation log's last
+3 decks; `draw` deals archetype + 6-axis fingerprint + signature +
+compositions to leave out. Legacy `assets/themes/*.css` (variables-only:
+`burgundy-law`, `emerald-energy`, `navy-tech`, `warm-education`) remain as
+seed presets; `viewport-base.css` is the one shared HTML base. A deck's
+invented palette lives in the deck folder (`_droos-slides/theme.css`),
+never silently in the skill's assets; promotion into the catalog needs
+explicit user approval (`designFreedom`: ask/allow/locked governs
+invention; a user saying "custom" switches to `direction-slides.md`).
 
 ## Fonts
 
@@ -62,9 +76,12 @@ downloads woff2 subsets (arabic+latin) and TTFs into the right folders;
 both builders discover families by slug, so no code change is needed.
 - Arabic display + body pairs: Cairo/Tajawal modern; Amiri body +
   Reem Kufi/Scheherazade headings for classical/heritage.
-- English: Inter/Roboto/Open Sans/Lato for body, Montserrat/Poppins for
-  display, Playfair Display for serif headings (all shipped); for native
-  PPTX embed their TTFs when available, else metric-safe names.
+- English: Inter/Roboto/Open Sans/Lato/Montserrat/Poppins may serve as
+  **body**, never as display (SG-FONT). Display faces shipped: Playfair
+  Display (serif), Fraunces (soft serif), Archivo (grotesk, incl. heavy
+  poster weights). Arabic display additions: IBM Plex Sans Arabic,
+  Almarai. For native PPTX embed their TTFs when available, else
+  metric-safe names.
 - Arabic body minimum size at 1920 stage is larger than English at
   the same nominal pt (Arabic needs ~25% more); contrast target for
   Arabic body text is 7:1. No letter-spacing on Arabic, ever.
@@ -78,10 +95,22 @@ both builders discover families by slug, so no code change is needed.
 - One motif per deck, registered in the design lock. Coloured bars
   under headings are banned unless the motif *is* that rule, decided
   at lock time — not improvised per slide.
+- **Heading systems** (fingerprint heading axis): `top-clean`,
+  `top-rule` (legacy kicker+rule), `centered`, `statement-large`,
+  `compact` — set per deck in the lock (`headingSystem`), overridable
+  per slide (`variant.heading` in the outline). Kicker text carrying no
+  fact is an eyebrow: banned (SG-KICKER). Legacy G3 style ids map:
+  editorial→top-clean, bold-split→statement-large, soft-cards→centered
+  (`style` in the lock is honored by both builders).
+- **Body variants** for `points`: `dots` (legacy), `numbered`, `ruled`,
+  `cards`, `marginalia` (lock `bodyVariant`, per-slide `variant.body`).
 - Locked layout pool (`data-layout` / native component names); new
-  structures only via `designFreedom: allow` and recorded
+  structures only via `designFreedom: allow` (or custom mode) and recorded
   `experimental` in the lock.
-- Variety rule: never 3 consecutive slides with identical structure.
+- Variety rules: never 3 consecutive slides with identical structure;
+  no heading system on >60% of interior slides (SG-HEADREP, linted);
+  fingerprint ≤3/6 axes shared with any of the last 3 logged decks
+  (SG-FINGERPRINT, rotation log).
 - Density budgets (words/slide, filled at G4): low ≈ title + ≤40 words
   + 1 visual; medium ≈ ≤90 words + visual; high ≈ ≤160 words, tables
   welcome. Overflow → split the slide, never shrink type.

@@ -1,0 +1,34 @@
+{
+ "tokens": {
+  "paper": "#EFF3F6",
+  "surface": "#FFFFFF",
+  "ink": "#14212E",
+  "ink2": "#54687A",
+  "accent": "#0B6FA4",
+  "accentInk": "#0A5C86",
+  "accentOn": "#FFFFFF",
+  "line": "#CFDCE6",
+  "paper2": "#E2EBF1",
+  "accent2": "#C75B12"
+ },
+ "fonts": {
+  "en": {
+   "display": "Archivo",
+   "body": "IBM Plex Sans Arabic"
+  },
+  "ar": {
+   "display": "IBM Plex Sans Arabic",
+   "body": "Almarai"
+  }
+ },
+ "dials": {
+  "signal": {
+   "default": "blue",
+   "teal": {
+    "accent": "#0F766E",
+    "accentInk": "#0B5E57"
+   }
+  }
+ },
+ "photo": "neutral product shots on paper2; screenshots framed by hairline, never device frames"
+}

@@ -1,0 +1,35 @@
+{
+ "tokens": {
+  "paper": "#FAFAF7",
+  "surface": "#FFFFFF",
+  "ink": "#111111",
+  "ink2": "#55534E",
+  "accent": "#D92323",
+  "accentInk": "#B80F0F",
+  "accentOn": "#FFFFFF",
+  "line": "#111111",
+  "paper2": "#EFEFEA",
+  "accent2": "#111111"
+ },
+ "fonts": {
+  "en": {
+   "display": "Archivo",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "Cairo",
+   "body": "Tajawal"
+  }
+ },
+ "dials": {
+  "signal": {
+   "default": "red-once",
+   "ink": {
+    "accent": "#111111",
+    "accentInk": "#111111",
+    "accent2": "#D92323"
+   }
+  }
+ },
+ "photo": "rare; black-and-white documentary only, hard-cropped"
+}

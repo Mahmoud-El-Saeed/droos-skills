@@ -4,6 +4,43 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 2.4.0 — 2026-12-09
+
+Anti-convergence redesign of droos-slides (Hallmark-inspired): dealt
+materials, dealt structure, rotation memory, tiered gates. Motivated by
+measured template repetition in real decks (92–100% of interior slides
+sharing one head skeleton; identical fonts/palettes across topics).
+
+- **Materials catalog** (`assets/materials/`, 12 materials): each is
+  tokens + font pairs (AR/EN) + dials + a ≤8KB material sheet (surfaces,
+  Range, controls, do-nots) with axes in a generated index.
+  `scripts/materials.py check` validates contrast/axes/faces.
+  `scripts/deck_deal.py deal|draw|check|tokens` deals 3 materials and an
+  archetype+6-axis fingerprint, seeded and cleared against the rotation
+  log; seeds land in the lock so rebuilds stay deterministic.
+- **Rotation log** (`scripts/deck_rotation.py`): metadata-only memory
+  across decks (XDG path, opt-out via `brief.rotation=false`).
+- **Heading systems & body variants honored by both builders:**
+  `top-clean|top-rule|centered|statement-large|compact` (lock
+  `headingSystem` / legacy `style` map / per-slide `variant.heading`) and
+  points variants `dots|numbered|ruled|cards|marginalia`. The automatic
+  kicker+accent-rule head is now one explicit system, not the default.
+- **`scripts/slidelint.py`**: `audit` fingerprints any PPTX (stdlib XML:
+  head-skeleton share, fonts/colors, tracked-caps/dot-meta tells),
+  `check` runs outline+deliverable gates, `kept` guards redesigns.
+  `verify.py` integrates it: REFLEX findings warn (waivable in the lock),
+  lock-v2 decks FAIL on >75% shared head.
+- **Hero-first builds:** `--only id,id` on both builders for
+  cover+signature previews, reviewed via `references/review-cover.md`.
+- **New references:** `slide-gates.md` (Floor/Reflex/Finish/Ledger),
+  `archetypes.md`, `anatomy.md`, `direction-slides.md` (custom mode),
+  `redesign-slides.md` (audit/redesign verbs). Banned display defaults
+  (Inter/Roboto/Open Sans/Poppins/Lato/Montserrat as display); new OFL
+  faces fetched: Fraunces, Archivo, IBM Plex Sans Arabic, Almarai.
+- Lock v1 decks and shipped examples still build and PASS (old decks now
+  carry REFLEX warnings instead of failing). Native custom-geometry
+  experimental layouts remain HTML-route only (documented).
+
 ## 2.2.0 — 2026-12-09
 
 Palette × style matrix gallery for the G3 design-lock gate (droos-slides).

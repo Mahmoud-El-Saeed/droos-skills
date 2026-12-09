@@ -1,0 +1,35 @@
+{
+ "tokens": {
+  "paper": "#F1EAD9",
+  "surface": "#FBF6EA",
+  "ink": "#33291D",
+  "ink2": "#7A6A54",
+  "accent": "#5F6B2F",
+  "accentInk": "#4C5725",
+  "accentOn": "#FBF6EA",
+  "line": "#DCCFB2",
+  "paper2": "#E7DCC2",
+  "accent2": "#A84A2B"
+ },
+ "fonts": {
+  "en": {
+   "display": "Playfair Display",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "Aref Ruqaa",
+   "body": "Amiri"
+  }
+ },
+ "dials": {
+  "signal": {
+   "default": "olive",
+   "clay": {
+    "accent": "#A84A2B",
+    "accentInk": "#8F3E20",
+    "accent2": "#5F6B2F"
+   }
+  }
+ },
+ "photo": "warm daylight process shots; hands and tools over finished glamour; grain allowed"
+}

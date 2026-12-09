@@ -94,6 +94,11 @@ exactly one primary `dir`).
   "animationLevel": "none | calm | medium | rich",
   "imagesMode": "files | search | generate | none",
   "designFreedom": "ask | allow | locked",
+  "rotation": true,
+  "job": "teach | persuade | report | workshop | reference",
+  "materialInventory": {"real": "what the user/files supply (numbers, photos, quotes)",
+                        "pictures": "user files | library | product built | none",
+                        "absent": "proofs the deck will not have (never invented)"},
   "palette": {"name": "emerald-energy", "tokens": {}},
   "fonts": {"display": "Cairo", "body": "Tajawal"},
   "createdFor": "درس علوم — الصف الأول الثانوي"
@@ -108,8 +113,17 @@ change) and stores decisions only here, for verifying/regenerating
 
 ## G3 — design lock (blocking)
 
-1. Derive **3 palettes** from the topic (`references/design-system.md`)
-   AND **3 styles** (layout/motif directions: e.g. editorial classic /
+1. **Deal materials, then derive palettes.** Run
+   `python3 <skill>/scripts/deck_deal.py deal --prompt "<topic + inventory>"
+   --genre <g> --lang <ar|en> --log <rotation log path>` — it offers 3
+   materials fitting the prompt and clearing the last 3 logged decks
+   (themes + axes). If the user named a material/theme, skip the deal and
+   stamp `by request`; if they said custom, use `direction-slides.md`
+   instead. Get the picked material's tokens/fonts/dials with
+   `deck_deal.py tokens <slug> --lang … [--dial name=value]` and derive
+   the deck palette from it (contrast loop still applies). THEN derive
+   **3 palettes** from the topic (`references/design-system.md`) AND
+   **3 styles** (layout/motif directions: e.g. editorial classic /
    bold split / soft cards), then generate the palette × style matrix:
    `scripts/palette_preview.py` writes one real HTML file per
    combination (cover + content slide per style, actual lock fonts,
@@ -131,10 +145,20 @@ change) and stores decisions only here, for verifying/regenerating
    (`{palette, style, ...}`), pre-select that mix, but the question
    answer is final. Skipping the link entirely is fine. Delegated
    choice ("اختر أنت") is announced like any other default.
-3. Save `design-lock.json` (+ `.md` human copy): canvas 1920×1080 /
-   13.333×7.5in, tokens (chosen palette), style (chosen motif/layout
-   direction), fonts per language, registered layout pool, density,
-   motion policy, notes default.
+3. Save `design-lock.json` (+ `.md` human copy, first block = deck stamp):
+   canvas 1920×1080 / 13.333×7.5in, tokens (chosen palette), style
+   (chosen motif/layout direction — honored by both builders via the
+   style→heading-system map), fonts per language, registered layout
+   pool, density, motion policy, notes default. **Lock v2 adds:**
+   `version: 2`, `material: {slug, dials, axes, deal:{seed,picked,reroll}}`,
+   `archetype`, `fingerprint{heading,body|divider,image,reveal,cover}`,
+   `headingSystem`, `bodyVariant`, `signatureSlideId`, `waivers[]`
+   (`{gate,guard,reason}`), draw `seed`. Run
+   `deck_deal.py draw --kind … --job … --theme <slug> --log …` before the
+   lock; record swaps. Show the **Picks block** (material n/3, archetype,
+   cover, signature, fingerprint, inventory real/absent, waivers) with
+   the G4 outline as the one redirect window. At delivery, log the deck:
+   `deck_rotation.py log --entry '<json>'` (skipped iff rotation off).
 4. Lock audit: every value traces to a user choice or an announced
    default; `check_contrast.py` must pass on the tokens or the palette
    is rejected (no raw user hex — derivation only).
@@ -156,7 +180,10 @@ outline, then re-show. Save `outline.json` (machine authority) +
 `outline.md` (approval face). Checks before showing: every slide has a
 source (no orphans), density budget fits (overflow → split the slide,
 never shrink the font), rhythm varies (no 3 consecutive identical
-structures), minutes sum ≤ 90% of duration for live decks.
+structures; no heading system on >60% of interior slides), the sequence
+follows the job's anatomy (`references/anatomy.md`) with a named signature
+slide, minutes sum ≤ 90% of duration for live decks. Per-slide
+`variant: {heading, body}` overrides are shown in the table when used.
 
 outline.json slide shape (fields actually read by the builders):
 
@@ -166,6 +193,8 @@ outline.json slide shape (fields actually read by the builders):
   "title": "...",
   "slides": [{
     "id": "s1", "layout": "cover-bleed",
+    "variant": {"heading": "top-clean | top-rule | centered | statement-large | compact",
+                "body": "dots | numbered | ruled | cards | marginalia"},
     "kicker": "", "title": "", "subtitle": "", "message": "",
     "badge": "", "meta": [""],
     "image": "01-bleed-solar.jpg", "imageAlt": "", "imageCredit": "",

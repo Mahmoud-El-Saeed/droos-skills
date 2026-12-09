@@ -1,46 +1,81 @@
 {
-  "skill_name": "droos-slides",
-  "evals": [
-    {
-      "id": 1,
-      "prompt": "@droos-slides عندي ملف PDF بتاع درس الطاقة المتجددة، حوّله لشرائح عربي RTL في PowerPoint قابل للتعديل، مع ملاحظات مقدم لكل شريحة",
-      "expected_output": "Native editable .pptx at deck root + _droos-slides/ with brief.json (notes=true, route=native, dir=rtl), design-lock.json (topic-derived palette passing contrast), outline.json approved per-slide before building, sources.md tracing the supplied PDF, Arabic text/shapes/charts native and editable, transitions + presenter-paced animations (footer never animated).",
-      "assertions": [
-        "intake asked via question tool (source/language/output/depth/count/notes/motion/images); no re-ask of decisions already given",
-        "_droos-slides/brief.json exists with notes=true (whole-deck), dir=rtl, route=native; no series config inherited",
-        "design-lock.json tokens pass scripts/check_contrast.py; palette derived from topic, not a fixed theme",
-        "outline table shown and explicitly approved before any build; slide count in brief == outline == pptx slides",
-        "verify.py PASS: transitions on every slide, animation effects > 0, embedded Cairo fonts present, notesSlides non-empty on every slide",
-        "no external/hotlinked images; every image in manifest.json with licence tier",
-        "final chat report contains the one-sentence Google Slides animation caveat and NOT inside the pptx"
-      ],
-      "files": []
-    },
-    {
-      "id": 2,
-      "prompt": "@droos-slides اعمل عرض HTML عن الأهرامات من غير مصادر — ابحث انت",
-      "expected_output": "HTML single-file deck (offline fonts embedded as data URIs, local images), RTL Arabic, presenter mode; research done only because user explicitly said 'ابحث انت' / picked search; sources.md with fetched URLs; photos from keyless sources (Wikimedia/Openverse) downloaded locally with manifest entries and inline credit where required.",
-      "assertions": [
-        "research happened only after explicit search consent (source question or the prompt itself)",
-        "_droos-slides/sources.md lists actually-fetched sources; no invented numbers/dates",
-        "no https:// src/href in deck.html; fonts embedded (no CDN); images local under assets/images/",
-        "verify.py PASS for HTML: dir=rtl lang=ar, layouts from registered pool, slide count matches outline",
-        "render_pdf.js produces a one-slide-per-page PDF with final static state (bars full width)"
-      ],
-      "files": []
-    },
-    {
-      "id": 3,
-      "prompt": "@droos-slides بسرعة اعمل شرائح إنجليزية عن عقود البيع من الترانسكريبت اللي معايا، PowerPoint عشان هعدّل عليه بنفسي",
-      "expected_output": "Quick mode (explicit 'بسرعة'): agent decides missing intake items and announces every delegation in the final report; editable English LTR .pptx; law-burgundy derived palette; speaker notes whole-deck decision taken (announced) — either on every slide or none.",
-      "assertions": [
-        "quick mode announced; G5-G9 still executed including verify.py PASS",
-        "pptx is LTR English, editable native text (not screenshots), tokens from design-lock only",
-        "final report lists delegated defaults (depth, count, notes, motion, images) explicitly",
-        "3D not asked about (topic gains nothing from it) — no intake question mentions 3D",
-        "Google Slides caveat appears once in chat, never inside the file"
-      ],
-      "files": []
-    }
-  ]
+ "skill_name": "droos-slides",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "@droos-slides عندي ملف PDF بتاع درس الطاقة المتجددة، حوّله لشرائح عربي RTL في PowerPoint قابل للتعديل، مع ملاحظات مقدم لكل شريحة",
+   "expected_output": "Native editable .pptx at deck root + _droos-slides/ with brief.json (notes=true, route=native, dir=rtl), design-lock.json (topic-derived palette passing contrast), outline.json approved per-slide before building, sources.md tracing the supplied PDF, Arabic text/shapes/charts native and editable, transitions + presenter-paced animations (footer never animated).",
+   "assertions": [
+    "intake asked via question tool (source/language/output/depth/count/notes/motion/images); no re-ask of decisions already given",
+    "_droos-slides/brief.json exists with notes=true (whole-deck), dir=rtl, route=native; no series config inherited",
+    "design-lock.json tokens pass scripts/check_contrast.py; palette derived from topic, not a fixed theme",
+    "outline table shown and explicitly approved before any build; slide count in brief == outline == pptx slides",
+    "verify.py PASS: transitions on every slide, animation effects > 0, embedded Cairo fonts present, notesSlides non-empty on every slide",
+    "no external/hotlinked images; every image in manifest.json with licence tier",
+    "final chat report contains the one-sentence Google Slides animation caveat and NOT inside the pptx"
+   ],
+   "files": []
+  },
+  {
+   "id": 2,
+   "prompt": "@droos-slides اعمل عرض HTML عن الأهرامات من غير مصادر — ابحث انت",
+   "expected_output": "HTML single-file deck (offline fonts embedded as data URIs, local images), RTL Arabic, presenter mode; research done only because user explicitly said 'ابحث انت' / picked search; sources.md with fetched URLs; photos from keyless sources (Wikimedia/Openverse) downloaded locally with manifest entries and inline credit where required.",
+   "assertions": [
+    "research happened only after explicit search consent (source question or the prompt itself)",
+    "_droos-slides/sources.md lists actually-fetched sources; no invented numbers/dates",
+    "no https:// src/href in deck.html; fonts embedded (no CDN); images local under assets/images/",
+    "verify.py PASS for HTML: dir=rtl lang=ar, layouts from registered pool, slide count matches outline",
+    "render_pdf.js produces a one-slide-per-page PDF with final static state (bars full width)"
+   ],
+   "files": []
+  },
+  {
+   "id": 3,
+   "prompt": "@droos-slides بسرعة اعمل شرائح إنجليزية عن عقود البيع من الترانسكريبت اللي معايا، PowerPoint عشان هعدّل عليه بنفسي",
+   "expected_output": "Quick mode (explicit 'بسرعة'): agent decides missing intake items and announces every delegation in the final report; editable English LTR .pptx; law-burgundy derived palette; speaker notes whole-deck decision taken (announced) — either on every slide or none.",
+   "assertions": [
+    "quick mode announced; G5-G9 still executed including verify.py PASS",
+    "pptx is LTR English, editable native text (not screenshots), tokens from design-lock only",
+    "final report lists delegated defaults (depth, count, notes, motion, images) explicitly",
+    "3D not asked about (topic gains nothing from it) — no intake question mentions 3D",
+    "Google Slides caveat appears once in chat, never inside the file"
+   ],
+   "files": []
+  },
+  {
+   "id": 4,
+   "prompt": "@droos-slides اعمل عرض عن السيارات من المحرك حتى الكهرباء — نفس أسلوب العرض اللي فات بالضبط",
+   "expected_output": "The agent does NOT reproduce the previous deck's skeleton: rotation log consulted, dealt material/archetype differ, heading systems varied, slidelint check passes without SG-HEADREP/SG-POINTS reflex findings (or waivers recorded).",
+   "assertions": [
+    "deck_rotation.py show/log used; design-lock v2 carries material{slug,deal seed}, archetype, fingerprint, headingSystem, signatureSlideId",
+    "slidelint.py check on the deck: no FAIL; REFLEX findings either fixed or waived in lock.waivers[] with deck-specific reasons",
+    "audit of the produced pptx: dominant head skeleton <=60% of interior slides",
+    "Picks block shown at G4 naming material/archetype/signature and the delta vs the previous deck"
+   ],
+   "files": []
+  },
+  {
+   "id": 5,
+   "prompt": "@droos-slides اعمل عرض custom من غير أي قالب عن الحرف اليدوية",
+   "expected_output": "Custom mode per references/direction-slides.md: no deal/material/archetype dealt; idea+vibe in stamp; Floor gates and cover review still applied; experimental structures only via lock.experimentalLayouts + deck-local snippets (HTML route).",
+   "assertions": [
+    "design-lock has material.slug=custom, explicit fingerprint, idea/vibe in stamp",
+    "no deck_deal.py deal/draw output used as the design source",
+    "verify.py PASS; any experimental layout registered and waived",
+    "cover review outcome stamped in the lock"
+   ],
+   "files": []
+  },
+  {
+   "id": 6,
+   "prompt": "@droos-slides راجع العرض ده audit: /path/to/old.pptx",
+   "expected_output": "Read-only audit via slidelint.py audit: fingerprint as-found, head-skeleton share, fonts/colors, tracked-caps/dot-meta tells; no files modified, no redesign started without the named verb.",
+   "assertions": [
+    "audit output reports slides/interior counts, dominant head share, fonts, colors, tells with slide numbers",
+    "no build triggered; _droos-slides not created in the audited folder",
+    "recommendations name gates (SG-*) rather than taste adjectives"
+   ],
+   "files": []
+  }
+ ]
 }

@@ -13,7 +13,11 @@ const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const outIdx = args.indexOf("--out");
 const outArg = outIdx > -1 ? args[outIdx + 1] : null;
-const positional = args.filter((a, i) => !a.startsWith("--") && (outIdx < 0 || i !== outIdx + 1));
+const onlyIdx = args.indexOf("--only");
+const onlyArg = onlyIdx > -1 ? args[onlyIdx + 1] : null;
+const valueFlags = new Set([outArg, onlyArg].filter(Boolean));
+const positional = args.filter((a, i) => !a.startsWith("--") && !valueFlags.has(a) &&
+  (outIdx < 0 || i !== outIdx + 1) && (onlyIdx < 0 || i !== onlyIdx + 1));
 const deck = resolve(positional[0] || ".");
 
 function load(name, required = true) {
@@ -33,7 +37,24 @@ function slugify(title, fallback = "deck") {
 const brief = load("brief.json");
 const outline = load("outline.json");
 const lock = load("design-lock.json", false) || {};
-const rawTokens = lock.tokens || brief.palette?.tokens || {};
+let rawTokens = lock.tokens || brief.palette?.tokens || {};
+let materialFonts = null;
+if (!Object.keys(rawTokens).length && lock.material?.slug &&
+    /^[A-Za-z0-9_-]+$/.test(lock.material.slug)) {
+  // Material path (lock v2): tokens from assets/materials/<slug>.tokens.json,
+  // dial overrides applied; a lock.tokens snapshot (above) always wins.
+  const mp = join(SKILL, "assets", "materials", `${lock.material.slug}.tokens.json`);
+  if (existsSync(mp)) {
+    const data = JSON.parse(readFileSync(mp, "utf8"));
+    rawTokens = { ...(data.tokens || {}) };
+    for (const [dn, opt] of Object.entries(lock.material.dials || {})) {
+      const ov = data.dials?.[dn]?.[opt];
+      if (ov && typeof ov === "object") Object.assign(rawTokens, ov);
+    }
+    const lang = brief.lang || (brief.dir === "rtl" ? "ar" : "en");
+    materialFonts = data.fonts?.[lang] || null;
+  }
+}
 if (!Object.keys(rawTokens).length) {
   console.error("FAIL no tokens: design-lock.json missing tokens (run check_contrast.py --derive first)");
   process.exit(1);
@@ -42,7 +63,7 @@ if (!Object.keys(rawTokens).length) {
 const tokens = {};
 for (const [k, v] of Object.entries(rawTokens)) tokens[k] = String(v).replace(/^#/, "").toUpperCase();
 
-const fonts = lock.fonts || brief.fonts || { display: "Cairo", body: "Tajawal" };
+const fonts = lock.fonts || brief.fonts || materialFonts || { display: "Cairo", body: "Tajawal" };
 const dir = brief.dir || (brief.lang === "ar" ? "rtl" : "ltr");
 const level = brief.animationLevel || "calm";
 const title = outline.title || brief.title || "Slides";
@@ -95,17 +116,30 @@ for (const fam of new Set([fonts.display, fonts.body])) {
 if (embedded.length) console.log(`embedded fonts: ${embedded.join(", ")}`);
 else console.log("WARN no fonts embedded (no TTFs found); fontFace names only");
 
+// --only <id,id> builds a preview subset (hero-first review: cover +
+// signature slide). Page numbers in such a preview count the subset.
+let buildSlides = slides;
+if (onlyArg) {
+  const want = new Set(String(onlyArg).split(",").map((s) => s.trim()).filter(Boolean));
+  buildSlides = slides.filter((s) => want.has(s.id));
+  if (!buildSlides.length) { console.error(`FAIL --only matched no slides: ${onlyArg}`); process.exit(1); }
+  console.log(`preview subset (--only): ${buildSlides.map((s) => s.id).join(", ")}`);
+}
+
 const ctx = makeCtx({
   tokens, fonts, dir, level,
   brand: brief.footerBrand || outline.title || "",
   digits: brief.digits || "western",
   notesOn: !!brief.notes,
   imagesDir, manifest,
+  headingSystem: lock.headingSystem || brief.headingSystem || null,
+  style: lock.style || null,
+  bodyVariant: lock.bodyVariant || brief.bodyVariant || "dots",
 });
 
-slides.forEach((s, i) => buildSlide(pptx, ctx, s, i, slides.length));
+buildSlides.forEach((s, i) => buildSlide(pptx, ctx, s, i, buildSlides.length));
 
 const slug = brief.slug || slugify(title);
 const out = outArg ? resolve(outArg) : join(deck, `${slug}.pptx`);
 await writeDeck(pptx, out);
-console.log(`OK ${out} (${slides.length} slides)`);
+console.log(`OK ${out} (${buildSlides.length} slides${onlyArg ? ", preview subset" : ""})`);

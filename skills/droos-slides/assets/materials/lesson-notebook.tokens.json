@@ -1,0 +1,34 @@
+{
+ "tokens": {
+  "paper": "#FBF3E2",
+  "surface": "#FFFFFF",
+  "ink": "#2E2A23",
+  "ink2": "#776A55",
+  "accent": "#0F766E",
+  "accentInk": "#0B5E57",
+  "accentOn": "#FFFFFF",
+  "line": "#E7D9BE",
+  "paper2": "#F3E8CF",
+  "accent2": "#D97706"
+ },
+ "fonts": {
+  "en": {
+   "display": "Fraunces",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "Cairo",
+   "body": "Tajawal"
+  }
+ },
+ "dials": {
+  "signal": {
+   "default": "teal",
+   "ink": {
+    "accent": "#115E57",
+    "accentInk": "#115E57"
+   }
+  }
+ },
+ "photo": "warm classroom/object photos; crops keep the subject whole; amber never used as text on paper"
+}

@@ -10,10 +10,26 @@ import { animate, ChartType, setTransition, SHAPE, W, H } from "./engine-adapter
 const M = 0.7;               // page margin (in)
 const CW = W - 2 * M;        // content width
 
-export function makeCtx({ tokens, fonts, dir, level, brand, digits, notesOn, imagesDir, manifest }) {
+// Legacy G3 style ids -> heading systems (the preview styles finally
+// reach the builders; keep in sync with build_html.py STYLE_HEADING).
+export const STYLE_HEADING = { editorial: "top-clean", "bold-split": "statement-large", "soft-cards": "centered" };
+export const HEADING_SYSTEMS = ["top-clean", "top-rule", "centered", "statement-large", "compact"];
+export const BODY_VARIANTS = ["dots", "numbered", "ruled", "cards", "marginalia"];
+
+export function effectiveHeading(ctx, slideData) {
+  const v = slideData && slideData.variant && slideData.variant.heading;
+  if (v && HEADING_SYSTEMS.includes(v)) return v;
+  if (ctx.headingSystem && HEADING_SYSTEMS.includes(ctx.headingSystem)) return ctx.headingSystem;
+  if (ctx.style && STYLE_HEADING[ctx.style]) return STYLE_HEADING[ctx.style];
+  return "top-rule";
+}
+
+export function makeCtx({ tokens, fonts, dir, level, brand, digits, notesOn, imagesDir, manifest, headingSystem, style, bodyVariant }) {
   const rtl = dir === "rtl";
   return {
     T: tokens, rtl, level: level || "calm", brand: brand || "",
+    headingSystem: headingSystem || null, style: style || null,
+    bodyVariant: BODY_VARIANTS.includes(bodyVariant) ? bodyVariant : "dots",
     display: (fonts && fonts.display) || "Cairo",
     body: (fonts && fonts.body) || "Tajawal",
     digits: digits || "western", notesOn: !!notesOn,
@@ -46,23 +62,44 @@ function rect(slide, shape, o) {
 
 function head(slide, ctx, slideData, i, n) {
   const { T } = ctx;
-  if (slideData.kicker) {
-    txt(slide, ctx, slideData.kicker, {
-      x: ctx.X(M, CW), y: 0.45, w: CW, h: 0.5, fontSize: 17, bold: true,
-      color: T.accentInk, fontFace: ctx.display, objectName: "hdr-kicker",
-    });
-    animate(slide, "hdr-kicker", "fadeIn", "withPrevious", 450, ctx.level);
+  const sys = effectiveHeading(ctx, slideData);
+  const kicker = slideData.kicker || "";
+  const title = slideData.title || "";
+  const names = [];
+  function doKicker(o) {
+    if (!kicker) return;
+    txt(slide, ctx, kicker, { ...o, objectName: "hdr-kicker" });
+    names.push("hdr-kicker");
   }
-  txt(slide, ctx, slideData.title || "", {
-    x: ctx.X(M, CW), y: 0.92, w: CW, h: 0.95, fontSize: 40, bold: true,
-    color: T.ink, fontFace: ctx.display, objectName: "hdr-title",
-  });
-  rect(slide, SHAPE.rect, {
-    x: ctx.X(M + 0.02, 1.5), y: 1.85, w: 1.5, h: 0.09,
-    fill: { color: T.accent }, objectName: "hdr-rule",
-  });
-  animate(slide, "hdr-title", "fadeIn", "withPrevious", 450, ctx.level);
-  animate(slide, "hdr-rule", "fadeIn", "withPrevious", 450, ctx.level);
+  function doTitle(o) {
+    txt(slide, ctx, title, { ...o, objectName: "hdr-title" });
+    names.push("hdr-title");
+  }
+  function doRule(x, y) {
+    rect(slide, SHAPE.rect, {
+      x, y, w: 1.5, h: 0.09, fill: { color: T.accent }, objectName: "hdr-rule",
+    });
+    names.push("hdr-rule");
+  }
+  if (sys === "centered") {
+    doKicker({ x: ctx.X(M, CW), y: 0.45, w: CW, h: 0.5, fontSize: 17, bold: true, color: T.accentInk, fontFace: ctx.display, align: "center" });
+    doTitle({ x: ctx.X(M, CW), y: 0.92, w: CW, h: 0.95, fontSize: 40, bold: true, color: T.ink, fontFace: ctx.display, align: "center" });
+    doRule(W / 2 - 0.75, 1.85);
+  } else if (sys === "statement-large") {
+    doKicker({ x: ctx.X(M, CW), y: 0.42, w: CW, h: 0.5, fontSize: 17, bold: true, color: T.accentInk, fontFace: ctx.display });
+    doTitle({ x: ctx.X(M, CW), y: 0.8, w: CW, h: 1.3, fontSize: 54, bold: true, color: T.ink, fontFace: ctx.display });
+  } else if (sys === "compact") {
+    doKicker({ x: ctx.X(M, 3.0), y: 0.82, w: 3.0, h: 0.4, fontSize: 14, bold: true, color: T.accentInk, fontFace: ctx.display });
+    doTitle({ x: ctx.X(M + 3.2, CW - 3.2), y: 0.68, w: CW - 3.2, h: 0.75, fontSize: 30, bold: true, color: T.ink, fontFace: ctx.display });
+  } else if (sys === "top-clean") {
+    doKicker({ x: ctx.X(M, CW), y: 0.45, w: CW, h: 0.5, fontSize: 16, bold: true, color: T.accentInk, fontFace: ctx.display });
+    doTitle({ x: ctx.X(M, CW), y: 0.92, w: CW, h: 0.95, fontSize: 40, bold: true, color: T.ink, fontFace: ctx.display });
+  } else { // top-rule: the legacy system, only when the lock/deck chose it
+    doKicker({ x: ctx.X(M, CW), y: 0.45, w: CW, h: 0.5, fontSize: 17, bold: true, color: T.accentInk, fontFace: ctx.display });
+    doTitle({ x: ctx.X(M, CW), y: 0.92, w: CW, h: 0.95, fontSize: 40, bold: true, color: T.ink, fontFace: ctx.display });
+    doRule(ctx.X(M + 0.02, 1.5), 1.85);
+  }
+  for (const nm of names) animate(slide, nm, "fadeIn", "withPrevious", 450, ctx.level);
   footer(slide, ctx, i, n);
 }
 
@@ -263,18 +300,52 @@ function points(slide, ctx, d, i, n) {
     slide.addImage({ path: img, x: ctx.X(M, 4.2), y: 2.3, w: 4.2, h: 4.2, objectName: "pt-img" });
     animate(slide, "pt-img", "fadeIn", "onClick", 600, ctx.level);
   }
+  const bodyVar = (d.variant && BODY_VARIANTS.includes(d.variant.body)) ? d.variant.body : ctx.bodyVariant;
   let y = 2.45;
   items.forEach((it, k) => {
     const nm = `pt${k}`;
-    rect(slide, SHAPE.ellipse, {
-      x: ctx.X(M + 0.05, 0.22), y: y + 0.16, w: 0.22, h: 0.22,
-      fill: { color: T.accent }, objectName: `${nm}-dot`,
-    });
+    const names = [];
+    let tx = ctx.X(M + 0.45, colW - 0.45), tw = colW - 0.45;
+    if (bodyVar === "cards") {
+      rect(slide, SHAPE.roundRect, {
+        x: ctx.X(M + 0.05, colW), y: y - 0.07, w: colW, h: 0.92,
+        fill: { color: T.surface }, line: { color: T.line, width: 1 }, objectName: `${nm}-card`,
+      });
+      names.push(`${nm}-card`);
+      tx = ctx.X(M + 0.3, colW - 0.4); tw = colW - 0.4;
+    } else if (bodyVar === "numbered") {
+      txt(slide, ctx, ctx.num(String(k + 1)), {
+        x: ctx.X(M + 0.02, 0.5), y: y + 0.02, w: 0.5, h: 0.5,
+        fontSize: 24, bold: true, color: T.accentInk, fontFace: ctx.display, objectName: `${nm}-n`,
+      });
+      names.push(`${nm}-n`);
+    } else if (bodyVar === "marginalia") {
+      rect(slide, SHAPE.rect, {
+        x: ctx.X(M + 0.02, 0.07), y: y + 0.06, w: 0.07, h: 0.72,
+        fill: { color: T.accent }, objectName: `${nm}-bar`,
+      });
+      names.push(`${nm}-bar`);
+      tx = ctx.X(M + 0.35, colW - 0.35); tw = colW - 0.35;
+    } else if (bodyVar === "ruled") {
+      rect(slide, SHAPE.rect, {
+        x: ctx.X(M + 0.02, colW), y: y + 0.94, w: colW, h: 0.02,
+        fill: { color: T.line }, objectName: `${nm}-hr`,
+      });
+      names.push(`${nm}-hr`);
+      tx = ctx.X(M + 0.02, colW); tw = colW;
+    } else { // dots (legacy)
+      rect(slide, SHAPE.ellipse, {
+        x: ctx.X(M + 0.05, 0.22), y: y + 0.16, w: 0.22, h: 0.22,
+        fill: { color: T.accent }, objectName: `${nm}-dot`,
+      });
+      names.push(`${nm}-dot`);
+    }
     txtRich(slide, ctx, String(it), {
-      x: ctx.X(M + 0.45, colW - 0.45), y, w: colW - 0.45, h: 0.95,
+      x: tx, y, w: tw, h: 0.95,
       fontSize: 21, color: T.ink, lineSpacingMultiple: 1.3, objectName: `${nm}-t`,
     });
-    group(slide, ctx, [`${nm}-dot`, `${nm}-t`], "fadeIn", "onClick", 600);
+    names.push(`${nm}-t`);
+    group(slide, ctx, names, "fadeIn", "onClick", 600);
     y += 1.08;
   });
 }

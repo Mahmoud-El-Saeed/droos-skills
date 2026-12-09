@@ -74,6 +74,21 @@ commands assume your working directory is the deck folder.
   attribution). Sources live in `sources.md`. Neither pollutes notes.
 - **Arabic:** RTL is a layout system, not a direction attribute — read
   `references/arabic-rtl.md` for every Arabic build.
+- **No template head:** the kicker+accent-rule header is ONE heading
+  system (`top-rule`), chosen in the lock — never the automatic shape of
+  every content slide. Kicker text that carries no fact is an eyebrow and
+  is banned (see `references/slide-gates.md`); tracked-caps labels and
+  middle-dot meta strings likewise. `verify.py` + `slidelint.py` judge
+  repetition (shared head skeleton, points share, fingerprint vs the
+  rotation log), not just lock compliance.
+- **Decisions must reach the builders:** `style`, `headingSystem`,
+  `bodyVariant`, material+dials, per-slide `variant{}` in the lock/outline
+  are read by both builders. A choice recorded in the lock but ignored by
+  a builder is a bug, not a preference.
+- **Rotation memory:** every delivered deck is logged (metadata only) via
+  `scripts/deck_rotation.py` unless `brief.rotation=false`. Deals exclude
+  recent materials/axes; draws keep fingerprints ≤3-of-6 shared with the
+  last three logged decks.
 
 ## Dispatch — read only your row
 
@@ -87,6 +102,10 @@ commands assume your working directory is the deck folder.
 | Route = native PowerPoint (engine, components, choreography) | `references/route-native.md` | route-html |
 | Arabic build (either route) | `references/arabic-rtl.md` + your route file | — |
 | Build / render / verify / regenerate / fix failures | `references/build-verify.md` | intake |
+| Deal a material / draw structure (anti-convergence) | `references/design-system.md` + `references/archetypes.md` | route files |
+| Audit or redesign an existing deck (named verbs only) | `references/redesign-slides.md` | intake unless rebuilding |
+| Custom deck (user said custom/من غير قالب) | `references/direction-slides.md` + `references/slide-gates.md` | design-system |
+| Gate tiers / waivers / deck stamp | `references/slide-gates.md` | route files |
 | Something failed | `references/build-verify.md` — grep its heading, read that section | the whole file |
 
 References are one level deep from here. Snippets in `assets/snippets/`
@@ -126,13 +145,20 @@ sibling work folder the skill creates: `_droos-slides/` with
 - `scripts/preflight.py [--need core|html|native|all]` — tool check.
 - `scripts/fetch_font.py "Family Name"` — download a missing Google
   Font (woff2 + TTF) into `assets/fonts/`; builders discover it by slug.
-- `scripts/build_html.py`, `scripts/build_native.mjs`,
+- `scripts/build_html.py`, `scripts/build_native.mjs` (both accept
+  `--only id,id` for cover+signature preview builds),
   `scripts/render_pdf.js`, `scripts/screenshot_pptx.js`,
   `scripts/prepare_images.py`, `scripts/check_contrast.py`,
   `scripts/animate_inject.py`, `scripts/verify.py`,
   `scripts/palette_preview.py` + `scripts/serve_previews.py` (G3 gallery) — exact invocations
   in `references/build-verify.md`. Run scripts; do not read them into
   context unless one fails and its error says why.
+- `scripts/slidelint.py audit|check|kept` — anti-slop gates + PPTX
+  fingerprint audit (stdlib only).
+- `scripts/deck_deal.py deal|draw|check|tokens|index` — deal 3 materials /
+  draw archetype+fingerprint, rotation-aware and seeded.
+- `scripts/deck_rotation.py path|log|show|salt` — cross-deck memory
+  (metadata only); `scripts/materials.py check` validates the catalog.
 
 ## Done
 

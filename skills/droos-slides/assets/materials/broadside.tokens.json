@@ -1,0 +1,36 @@
+{
+ "tokens": {
+  "paper": "#F3EDDC",
+  "surface": "#FFFBEF",
+  "ink": "#17150F",
+  "ink2": "#5C5648",
+  "accent": "#B3271E",
+  "accentInk": "#A31F18",
+  "accentOn": "#FFFBEF",
+  "line": "#17150F",
+  "paper2": "#E9E0C8",
+  "accent2": "#17150F"
+ },
+ "fonts": {
+  "en": {
+   "display": "Archivo",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "Cairo",
+   "body": "Tajawal"
+  }
+ },
+ "dials": {
+  "signal": {
+   "default": "red",
+   "ink": {
+    "accent": "#17150F",
+    "accentInk": "#17150F",
+    "accentOn": "#F3EDDC",
+    "accent2": "#B3271E"
+   }
+  }
+ },
+ "photo": "high-contrast black-and-white or hard colour; cropped tight, bleeding to an edge"
+}

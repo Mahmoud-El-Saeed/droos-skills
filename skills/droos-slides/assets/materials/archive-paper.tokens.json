@@ -1,0 +1,35 @@
+{
+ "tokens": {
+  "paper": "#F5EFE3",
+  "surface": "#FFFDF6",
+  "ink": "#26221A",
+  "ink2": "#6B6252",
+  "accent": "#7A3B2E",
+  "accentInk": "#7A3B2E",
+  "accentOn": "#FFFDF6",
+  "line": "#D9CDB4",
+  "paper2": "#EFE7D5",
+  "accent2": "#33526B"
+ },
+ "fonts": {
+  "en": {
+   "display": "Playfair Display",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "Reem Kufi",
+   "body": "Amiri"
+  }
+ },
+ "dials": {
+  "binding": {
+   "default": "classic",
+   "modern": {
+    "accent": "#33526B",
+    "accentInk": "#33526B",
+    "accent2": "#7A3B2E"
+   }
+  }
+ },
+ "photo": "warm, low contrast; matte paper grain ok; duotone toward ink+paper2 for old photographs"
+}

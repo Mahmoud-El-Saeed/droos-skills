@@ -37,5 +37,6 @@
  "motif": "burgundy panels, gold hairlines",
  "density": "medium",
  "motionPolicy": "calm fades; footer static",
- "embedFonts": true
+ "embedFonts": true,
+ "headingSystem": "top-rule"
 }

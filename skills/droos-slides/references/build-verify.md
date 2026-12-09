@@ -19,7 +19,18 @@ node    <skill>/scripts/build_native.mjs .           # native route
 node    <skill>/scripts/render_pdf.js <deck>.html <deck>.pdf        # optional
 node    <skill>/scripts/screenshot_pptx.js <deck>.html <deck>.pptx  # optional
 python3 <skill>/scripts/verify.py . [--html f] [--pptx f]
+python3 <skill>/scripts/slidelint.py audit <file.pptx>          # fingerprint of any pptx (read-only)
+python3 <skill>/scripts/slidelint.py check . [--pptx f]         # anti-convergence gates alone
+python3 <skill>/scripts/deck_deal.py deal --prompt "…" --genre … --lang … --log <log>
+python3 <skill>/scripts/deck_deal.py draw --kind … --job … --theme <slug> --log <log>
+python3 <skill>/scripts/deck_rotation.py log --entry '<json>'   # at delivery, unless rotation off
 ```
+
+**Hero-first preview (cover review):** before building the full deck,
+build cover + signature only — `build_html.py . --only s1,sN` /
+`build_native.mjs . --only s1,sN` — render, and run
+`references/review-cover.md` in fresh context. Fix before the rest of
+the deck exists; stamp the outcome in the lock.
 
 One-time native setup: `cd <skill>/assets/native && npm install`
 (pins `pptx-ts@5.0.0`). Fallback animation path:
@@ -46,6 +57,12 @@ One-time native setup: `cd <skill>/assets/native && npm install`
   and animation targets exist (no orphan effects after deletions);
   HTML — `.reveal` coverage matches the brief's level. PDF checked
   only as final static state.
+- **Anti-convergence (slidelint, via verify):** shared heading-system /
+  measured head-skeleton share, `points` share, kicker share, tracked-
+  caps kickers, middle-dot cover meta, word budget, unsourced %-figures,
+  banned display faces — see `references/slide-gates.md`. REFLEX findings
+  print as WARN: fix them or record a waiver (`lock.waivers[]`) and name
+  them in the delivery report. Lock v2 decks FAIL on >75% shared head.
 
 Exit 0 + `PASS` required before the final report. `WARN` lines are
 announced in the report, never hidden.

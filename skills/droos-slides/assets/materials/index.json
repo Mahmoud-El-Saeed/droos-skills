@@ -1,0 +1,518 @@
+[
+ {
+  "slug": "archive-paper",
+  "name": "Archive Paper",
+  "name_ar": "ورق أرشيف",
+  "genre": "editorial",
+  "posture": "restrained",
+  "paper": {
+   "band": "light",
+   "L": 93,
+   "hue": 45
+  },
+  "display": {
+   "class": "serif-display",
+   "face": "Playfair Display"
+  },
+  "accent": {
+   "band": "chromatic-red",
+   "hue": 12
+  },
+  "keywords": [
+   "archive",
+   "manuscript",
+   "heritage",
+   "history",
+   "document",
+   "letter",
+   "classical",
+   "old papers",
+   "record",
+   "primary source"
+  ],
+  "material": "warm ivory stock, oxblood signal, slate second signal, strong hairlines, serif display over a naskh body",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "editorial-lecture",
+   "cover": "bleed"
+  },
+  "file": "archive-paper.md",
+  "tokens": "archive-paper.tokens.json",
+  "photo": "warm, low contrast; matte paper grain ok; duotone toward ink+paper2 for old photographs"
+ },
+ {
+  "slug": "museum",
+  "name": "Museum",
+  "name_ar": "متحف",
+  "genre": "editorial",
+  "posture": "restrained",
+  "paper": {
+   "band": "light",
+   "L": 96,
+   "hue": 40
+  },
+  "display": {
+   "class": "roman-serif",
+   "face": "Fraunces"
+  },
+  "accent": {
+   "band": "chromatic-gold",
+   "hue": 42
+  },
+  "keywords": [
+   "museum",
+   "exhibition",
+   "object",
+   "artefact",
+   "gallery",
+   "photo",
+   "photograph",
+   "place",
+   "visit",
+   "collection"
+  ],
+  "material": "gallery white, warm black ink, one ochre signal, deep green-grey second signal, images matted like prints",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "museum-exhibit",
+   "cover": "bleed"
+  },
+  "file": "museum.md",
+  "tokens": "museum.tokens.json",
+  "photo": "natural, full saturation; white mat border 24px equivalent; never cropped faces"
+ },
+ {
+  "slug": "laboratory",
+  "name": "Laboratory",
+  "name_ar": "مختبر",
+  "genre": "technical",
+  "posture": "restrained",
+  "paper": {
+   "band": "light",
+   "L": 94,
+   "hue": 205
+  },
+  "display": {
+   "class": "grotesk-sans",
+   "face": "Archivo"
+  },
+  "accent": {
+   "band": "chromatic-blue",
+   "hue": 205
+  },
+  "keywords": [
+   "lab",
+   "experiment",
+   "measurement",
+   "data",
+   "instrument",
+   "protocol",
+   "engineering",
+   "system",
+   "specification"
+  ],
+  "material": "cool instrument paper, blue-black ink, one measurement-blue signal, orange reserved for warnings, tabular figures",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "workbench",
+   "cover": "split"
+  },
+  "file": "laboratory.md",
+  "tokens": "laboratory.tokens.json",
+  "photo": "neutral product shots on paper2; screenshots framed by hairline, never device frames"
+ },
+ {
+  "slug": "dark-platform",
+  "name": "Dark Platform",
+  "name_ar": "منصة داكنة",
+  "genre": "technical",
+  "posture": "committed",
+  "paper": {
+   "band": "dark",
+   "L": 14,
+   "hue": 222
+  },
+  "display": {
+   "class": "grotesk-sans",
+   "face": "Archivo"
+  },
+  "accent": {
+   "band": "chromatic-blue",
+   "hue": 220
+  },
+  "keywords": [
+   "platform",
+   "software",
+   "api",
+   "cloud",
+   "developer",
+   "infra",
+   "architecture",
+   "system diagram",
+   "code"
+  ],
+  "material": "deep navy ground, bone ink, periwinkle signal with dark text on it, amber reserved for open items",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "workbench",
+   "cover": "split"
+  },
+  "file": "dark-platform.md",
+  "tokens": "dark-platform.tokens.json",
+  "photo": "dark screenshots on paper2 wells; diagrams drawn in bone+accent on paper, never white slides pasted in"
+ },
+ {
+  "slug": "broadside",
+  "name": "Broadside",
+  "name_ar": "ملصق صحفي",
+  "genre": "narrative",
+  "posture": "full",
+  "paper": {
+   "band": "light",
+   "L": 91,
+   "hue": 48
+  },
+  "display": {
+   "class": "grotesk-heavy",
+   "face": "Archivo"
+  },
+  "accent": {
+   "band": "chromatic-red",
+   "hue": 5
+  },
+  "keywords": [
+   "poster",
+   "headline",
+   "campaign",
+   "protest",
+   "announcement",
+   "bold",
+   "large type",
+   "manifesto"
+  ],
+  "material": "newsprint cream, near-black heavy grotesk, one red signal, hard rules, square corners",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "manifesto",
+   "cover": "poster"
+  },
+  "file": "broadside.md",
+  "tokens": "broadside.tokens.json",
+  "photo": "high-contrast black-and-white or hard colour; cropped tight, bleeding to an edge"
+ },
+ {
+  "slug": "lesson-notebook",
+  "name": "Lesson Notebook",
+  "name_ar": "دفتر درس",
+  "genre": "educational",
+  "posture": "restrained",
+  "paper": {
+   "band": "light",
+   "L": 94,
+   "hue": 42
+  },
+  "display": {
+   "class": "geometric-sans",
+   "face": "Fraunces"
+  },
+  "accent": {
+   "band": "chromatic-teal",
+   "hue": 172
+  },
+  "keywords": [
+   "lesson",
+   "school",
+   "class",
+   "study",
+   "explanation",
+   "concept",
+   "example",
+   "practice",
+   "student"
+  ],
+  "material": "warm exercise-book paper, deep teal hand signal, amber only as a fill, marginalia welcome",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "lesson-notebook",
+   "cover": "split"
+  },
+  "file": "lesson-notebook.md",
+  "tokens": "lesson-notebook.tokens.json",
+  "photo": "warm classroom/object photos; crops keep the subject whole; amber never used as text on paper"
+ },
+ {
+  "slug": "atlas",
+  "name": "Atlas",
+  "name_ar": "أطلس",
+  "genre": "data",
+  "posture": "restrained",
+  "paper": {
+   "band": "mid",
+   "L": 88,
+   "hue": 165
+  },
+  "display": {
+   "class": "roman-serif",
+   "face": "Fraunces"
+  },
+  "accent": {
+   "band": "chromatic-rust",
+   "hue": 22
+  },
+  "keywords": [
+   "atlas",
+   "map",
+   "geography",
+   "region",
+   "survey",
+   "catalogue",
+   "index",
+   "specimen",
+   "classification"
+  ],
+  "material": "pale map stock, slate-green ink, rust signal for the route/entry, slate-blue second signal",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "atlas",
+   "cover": "index"
+  },
+  "file": "atlas.md",
+  "tokens": "atlas.tokens.json",
+  "photo": "maps and plates first; photographs treated as plates with caption rules beneath"
+ },
+ {
+  "slug": "heritage-atelier",
+  "name": "Heritage Atelier",
+  "name_ar": "مشغل تراثي",
+  "genre": "editorial",
+  "posture": "restrained",
+  "paper": {
+   "band": "light",
+   "L": 92,
+   "hue": 42
+  },
+  "display": {
+   "class": "serif-display",
+   "face": "Playfair Display"
+  },
+  "accent": {
+   "band": "chromatic-olive",
+   "hue": 78
+  },
+  "keywords": [
+   "craft",
+   "heritage",
+   "atelier",
+   "workshop",
+   "traditional",
+   "material",
+   "making",
+   "artisan",
+   "classic"
+  ],
+  "material": "limewash and sand stock, umber ink, olive signal, clay second signal, calligraphic Arabic display",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "museum-exhibit",
+   "cover": "split"
+  },
+  "file": "heritage-atelier.md",
+  "tokens": "heritage-atelier.tokens.json",
+  "photo": "warm daylight process shots; hands and tools over finished glamour; grain allowed"
+ },
+ {
+  "slug": "cinematic-night",
+  "name": "Cinematic Night",
+  "name_ar": "ليل سينمائي",
+  "genre": "narrative",
+  "posture": "committed",
+  "paper": {
+   "band": "dark",
+   "L": 11,
+   "hue": 30
+  },
+  "display": {
+   "class": "roman-serif",
+   "face": "Fraunces"
+  },
+  "accent": {
+   "band": "chromatic-amber",
+   "hue": 40
+  },
+  "keywords": [
+   "story",
+   "cinema",
+   "night",
+   "journey",
+   "narrative",
+   "film",
+   "scene",
+   "mood",
+   "photographic"
+  ],
+  "material": "warm charcoal ground, bone-and-amber light, one amber signal, photographs edge to edge",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "museum-exhibit",
+   "cover": "bleed"
+  },
+  "file": "cinematic-night.md",
+  "tokens": "cinematic-night.tokens.json",
+  "photo": "large and few; letterbox crop allowed; grade warm; text only on the quiet part of the frame"
+ },
+ {
+  "slug": "manifesto",
+  "name": "Manifesto",
+  "name_ar": "بيان",
+  "genre": "narrative",
+  "posture": "full",
+  "paper": {
+   "band": "light",
+   "L": 97,
+   "hue": 60
+  },
+  "display": {
+   "class": "grotesk-heavy",
+   "face": "Archivo"
+  },
+  "accent": {
+   "band": "chromatic-red",
+   "hue": 0
+  },
+  "keywords": [
+   "manifesto",
+   "belief",
+   "position",
+   "argument",
+   "statement",
+   "cause",
+   "editorial",
+   "opinion"
+  ],
+  "material": "stark paper, black grotesk at poster weight, one red word-signal used sparingly, hard rules",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "manifesto",
+   "cover": "poster"
+  },
+  "file": "manifesto.md",
+  "tokens": "manifesto.tokens.json",
+  "photo": "rare; black-and-white documentary only, hard-cropped"
+ },
+ {
+  "slug": "field-notes",
+  "name": "Field Notes",
+  "name_ar": "ملاحظات ميدانية",
+  "genre": "educational",
+  "posture": "restrained",
+  "paper": {
+   "band": "light",
+   "L": 94,
+   "hue": 95
+  },
+  "display": {
+   "class": "geometric-sans",
+   "face": "Fraunces"
+  },
+  "accent": {
+   "band": "chromatic-green",
+   "hue": 110
+  },
+  "keywords": [
+   "field",
+   "nature",
+   "environment",
+   "observe",
+   "biology",
+   "energy",
+   "climate",
+   "outdoor",
+   "sample"
+  ],
+  "material": "pale moss paper, deep leaf ink, one field-green signal, ochre for specimens only",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "lesson-notebook",
+   "cover": "bleed"
+  },
+  "file": "field-notes.md",
+  "tokens": "field-notes.tokens.json",
+  "photo": "natural light field photos; subjects whole; no saturated stock gloss"
+ },
+ {
+  "slug": "gallery-minimal",
+  "name": "Gallery Minimal",
+  "name_ar": "معرض بسيط",
+  "genre": "modern-minimal",
+  "posture": "restrained",
+  "paper": {
+   "band": "light",
+   "L": 96,
+   "hue": 150
+  },
+  "display": {
+   "class": "grotesk-sans",
+   "face": "Archivo"
+  },
+  "accent": {
+   "band": "chromatic-slate",
+   "hue": 205
+  },
+  "keywords": [
+   "minimal",
+   "clean",
+   "portfolio",
+   "showcase",
+   "product",
+   "simple",
+   "quiet",
+   "overview",
+   "summary"
+  ],
+  "material": "tinted gallery white, soft black ink, one slate signal, generous air, hairlines",
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "pictured": {
+   "archetype": "atlas",
+   "cover": "index"
+  },
+  "file": "gallery-minimal.md",
+  "tokens": "gallery-minimal.tokens.json",
+  "photo": "even light, lots of margin; product/object centred with air; no lifestyle clutter"
+ }
+]

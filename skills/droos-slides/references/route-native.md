@@ -33,6 +33,17 @@ and picks components; it never hand-places coordinates per deck beyond
 what the outline's layout implies (theme first, layout before slides,
 tokens only for colour, notes exactly once per slide when enabled).
 
+**Heading systems + body variants (builder-read):** lock
+`headingSystem` (`top-clean|top-rule|centered|statement-large|compact`),
+legacy `style` (editorial→top-clean, bold-split→statement-large,
+soft-cards→centered), lock `bodyVariant` and per-slide
+`variant{heading,body}`. `top-rule` (kicker + accent pill rule) is the
+legacy system only — chosen explicitly, never automatic. `points`
+variants: `dots` (legacy), `numbered`, `ruled`, `cards`, `marginalia`.
+Material locks (v2): when `design-lock.tokens` is absent, tokens/fonts
+come from `assets/materials/<slug>.tokens.json` with lock dials applied.
+Cover+signature preview builds: `build_native.mjs <deck> --only s1,s4`.
+
 Geometry: 13.333×7.5in. RTL decks mirror x via `fromRight(offset,w)`
 and set `rtlMode=true` per text run; font names must match embedded
 typefaces exactly. Arabic tables use `addTable(..., {rtl:true})` —

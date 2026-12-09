@@ -81,6 +81,7 @@ def main():
     slides = outline.get("slides") or []
     total = len(slides)
     pool = {p.stem for p in (SKILL / "assets" / "snippets").glob("*.html")}
+    pool |= {str(x) for x in (lock.get("experimentalLayouts") or [])}
 
     # ---------- HTML checks ----------
     html_text = ""
@@ -262,6 +263,28 @@ def main():
                 if e.get("file") in used_files and e.get("tier") == "attribution-required" \
                         and not e.get("attribution_text"):
                     fail(f"attribution-required image lacks attribution_text: {e['file']}")
+
+    # ---------- anti-convergence gates (slidelint) ----------
+    # Novelty is judged here, not just lock compliance: shared-head
+    # skeleton share, points share, kicker share, tracked caps,
+    # middle-dot meta, word budget, unsourced figures, banned display
+    # faces. REFLEX findings become WARNs (delivery report must name
+    # them or record a waiver in design-lock.json waivers[]).
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import slidelint as _sl
+        sf, sr, sn = _sl.check_deck(
+            deck,
+            str(pptx_path) if pptx_path and Path(pptx_path).is_file() else None,
+            str(html_path) if html_path and Path(html_path).is_file() else None)
+        for m in sn:
+            notes.append("slidelint " + m)
+        for m in sr:
+            warn("slidelint REFLEX " + m)
+        for m in sf:
+            fail("slidelint " + m)
+    except Exception as e:
+        warn(f"slidelint check unavailable: {e}")
 
     for n in notes:
         print("NOTE:", n)

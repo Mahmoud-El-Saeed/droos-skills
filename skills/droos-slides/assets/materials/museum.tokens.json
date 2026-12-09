@@ -1,0 +1,33 @@
+{
+ "tokens": {
+  "paper": "#F7F5F0",
+  "surface": "#FFFFFF",
+  "ink": "#1C1A17",
+  "ink2": "#6E675D",
+  "accent": "#8A6D1F",
+  "accentInk": "#75590F",
+  "accentOn": "#FFFFFF",
+  "line": "#E1DCD2",
+  "paper2": "#EFECE4",
+  "accent2": "#2F4A44"
+ },
+ "fonts": {
+  "en": {
+   "display": "Fraunces",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "Almarai",
+   "body": "IBM Plex Sans Arabic"
+  }
+ },
+ "dials": {
+  "matting": {
+   "default": "print",
+   "flush": {
+    "line": "#CFC8B8"
+   }
+  }
+ },
+ "photo": "natural, full saturation; white mat border 24px equivalent; never cropped faces"
+}

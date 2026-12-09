@@ -15,7 +15,7 @@ English · [العربية](#العربية)
 
 ## How it works
 
-Two approval gates, always: a **design lock** (palette derived from the topic — law burgundy, environment emerald, etc. — rendered as real previews, contrast-checked with WCAG math) and a **per-slide outline** you approve before anything is built. Intake runs through the structured question tool (source, language, output, depth, slide count, speaker notes whole-deck on/off, motion, images). Images come from keyless free sources by default (Wikimedia Commons, Openverse, NASA, Art Institute of Chicago) — downloaded locally, licences recorded in a manifest. 3D models are proposed only when the topic genuinely benefits (car → 3D car, tree → 3D tree), judged at outline time.
+Two approval gates, always: a **design lock** (a material dealt from the 12-material catalog, cleared against a cross-deck rotation log so consecutive decks don't converge; palette derived from the topic and contrast-checked with WCAG math) and a **per-slide outline** you approve before anything is built. Anti-slop lint (`slidelint.py`) measures head-skeleton repetition, kicker share, and fingerprint novelty before delivery. Intake runs through the structured question tool (source, language, output, depth, slide count, speaker notes whole-deck on/off, motion, images). Images come from keyless free sources by default (Wikimedia Commons, Openverse, NASA, Art Institute of Chicago) — downloaded locally, licences recorded in a manifest. 3D models are proposed only when the topic genuinely benefits (car → 3D car, tree → 3D tree), judged at outline time.
 
 Every build ends with `scripts/verify.py` (content, brief compliance, colours/fonts/layouts ⊆ lock, image manifest, animation counts) — no delivery before PASS.
 
@@ -34,7 +34,7 @@ cd assets/native && npm install
 
 - `SKILL.md` — router + non-negotiables (dispatch table to references)
 - `references/` — intake/schemas, research, design system, images/3D, HTML route, native route, Arabic RTL, build/verify
-- `assets/` — template + base CSS, locked layout snippets, variables-only theme presets, local fonts (woff2 + TTF), native engine adapter + components, three pilot decks in `assets/examples/`
+- `assets/` — template + base CSS, locked layout snippets, materials catalog (`assets/materials/`: tokens + material sheets), legacy variables-only theme presets, local fonts (woff2 + TTF), native engine adapter + components, three pilot decks in `assets/examples/`
 - `scripts/` — `preflight.py`, `build_html.py`, `render_pdf.js`, `screenshot_pptx.js`, `prepare_images.py`, `check_contrast.py`, `build_native.mjs`, `animate_inject.py`, `verify.py`, `update.sh`
 - `evals/` — behaviour evals + trigger queries (AR/EN)
 

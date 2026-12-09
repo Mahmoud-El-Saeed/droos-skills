@@ -1,0 +1,35 @@
+{
+ "tokens": {
+  "paper": "#DFE9E7",
+  "surface": "#F7FAF8",
+  "ink": "#22322E",
+  "ink2": "#5E7268",
+  "accent": "#9C4A1F",
+  "accentInk": "#8A3E17",
+  "accentOn": "#FFF7ED",
+  "line": "#B9CBC4",
+  "paper2": "#CBDCD6",
+  "accent2": "#274E63"
+ },
+ "fonts": {
+  "en": {
+   "display": "Fraunces",
+   "body": "Lato"
+  },
+  "ar": {
+   "display": "Reem Kufi",
+   "body": "Tajawal"
+  }
+ },
+ "dials": {
+  "route": {
+   "default": "rust",
+   "slate": {
+    "accent": "#274E63",
+    "accentInk": "#1F4356",
+    "accent2": "#9C4A1F"
+   }
+  }
+ },
+ "photo": "maps and plates first; photographs treated as plates with caption rules beneath"
+}

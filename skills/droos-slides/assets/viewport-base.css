@@ -70,6 +70,28 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);font-fami
 .points-split .side{border-radius:28px;overflow:hidden;position:relative;min-height:520px}
 .points-split .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
+/* heading systems (deck fingerprint heading axis; builder sets data-head) */
+.head .kicker:empty{display:none}
+.head-top-clean .rule{display:none}
+.head-centered{text-align:center}
+.head-centered .rule{margin-inline:auto}
+.head-statement-large{padding-top:56px}
+.head-statement-large h2{font-size:112px;line-height:1.18}
+.head-statement-large .rule{display:none}
+.head-compact{padding-top:52px}
+.head-compact .kicker{display:inline-block;margin-inline-end:20px;font-size:23px}
+.head-compact h2{display:inline;font-size:54px}
+.head-compact .rule{display:none}
+
+/* points body variants (builder sets data-body + points-<variant>) */
+.points-numbered{counter-reset:pt}
+.points-numbered li{counter-increment:pt}
+.points-numbered li::before{content:counter(pt);background:none;color:var(--accent-ink);font-family:var(--font-display);font-weight:700;font-size:32px;width:auto;height:auto;margin-top:10px}
+.points-ruled li::before{display:none}
+.points-cards li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 32px;margin-bottom:22px}
+.points-marginalia li::before{display:none}
+.points-marginalia li{border-inline-start:6px solid var(--accent);padding-inline-start:30px}
+
 /* agenda */
 .agenda{padding:64px 110px 0}
 .agenda .row{display:flex;align-items:baseline;gap:28px;padding:24px 8px;border-bottom:1px solid var(--line)}

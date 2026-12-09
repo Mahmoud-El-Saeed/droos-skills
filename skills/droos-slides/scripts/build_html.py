@@ -24,6 +24,11 @@ SKILL = Path(__file__).resolve().parent.parent
 LAYOUTS = ["cover-bleed", "cover-split", "agenda", "section", "points",
            "stats-3", "image-cards", "chart", "timeline", "compare",
            "quote", "flow", "summary-close", "thanks"]
+# Legacy G3 style ids -> heading systems (keep in sync with build-template.mjs).
+STYLE_HEADING = {"editorial": "top-clean", "bold-split": "statement-large",
+                 "soft-cards": "centered"}
+HEADING_SYSTEMS = {"top-clean", "top-rule", "centered", "statement-large", "compact"}
+BODY_VARIANTS = {"dots", "numbered", "ruled", "cards", "marginalia"}
 
 
 def load_json(p):
@@ -196,6 +201,11 @@ class Builder:
             self.manifest = {e["file"]: e for e in entries}
         self.slides = outline.get("slides") or []
         self.total = len(self.slides)
+        _hs = lock.get("headingSystem") or brief.get("headingSystem")
+        self.heading_system = _hs if _hs in HEADING_SYSTEMS else \
+            STYLE_HEADING.get(lock.get("style"), "top-rule")
+        _bv = lock.get("bodyVariant") or brief.get("bodyVariant") or "dots"
+        self.body_variant = _bv if _bv in BODY_VARIANTS else "dots"
 
     # ---------- helpers ----------
     def esc(self, s):
@@ -276,7 +286,7 @@ class Builder:
             lis.append(f'<li class="reveal d{min(2+i,5)}">{self.raw(it)}</li>')
         return "<ul>" + "".join(lis) + "</ul>"
 
-    def body_points(self, slide):
+    def body_points(self, slide, variant="dots"):
         blocks = slide.get("blocks") or []
         parts, items = [], []
         for b in blocks:
@@ -288,10 +298,10 @@ class Builder:
             parts.append(self.bullets_html(items))
         body = "".join(parts)
         if slide.get("image"):
-            return (f'<div class="points-split"><div class="points" style="padding:0">{body}</div>'
+            return (f'<div class="points-split"><div class="points points-{variant}" style="padding:0">{body}</div>'
                     f'<div class="side reveal d3"><img src="{self.img_url(slide["image"])}" '
                     f'alt="{self.esc(slide.get("imageAlt", ""))}"></div></div>')
-        return f'<div class="points">{body}</div>'
+        return f'<div class="points points-{variant}">{body}</div>'
 
     def body_agenda(self, slide):
         rows = []
@@ -413,13 +423,30 @@ class Builder:
     # ---------- slide assembly ----------
     def render_slide(self, slide, i):
         layout = slide.get("layout", "")
+        variant = slide.get("variant") or {}
+        head_sys = variant.get("heading") if variant.get("heading") in HEADING_SYSTEMS \
+            else self.heading_system
+        body_var = variant.get("body") if variant.get("body") in BODY_VARIANTS \
+            else self.body_variant
         if layout not in LAYOUTS:
-            raise SystemExit(f"FAIL unknown layout {layout!r} on slide {slide.get('id')} "
-                             f"(locked layouts: {', '.join(LAYOUTS)})")
-        snip = SKILL / "assets" / "snippets" / f"{layout}.html"
-        if not snip.is_file():
-            raise SystemExit(f"FAIL snippet missing: {snip}")
-        tpl = snip.read_text(encoding="utf-8")
+            # Custom mode (Phase 4): deck-local experimental snippets are
+            # allowed only when registered in the lock's experimentalLayouts.
+            experimental = self.lock.get("experimentalLayouts") or []
+            local = None
+            if (layout in experimental and re.fullmatch(r"[a-z0-9][a-z0-9-]*", layout or "")):
+                cand = self.work / "body" / f"{layout}.html"
+                if cand.is_file():
+                    local = cand
+            if local is None:
+                raise SystemExit(f"FAIL unknown layout {layout!r} on slide {slide.get('id')} "
+                                 f"(locked layouts: {', '.join(LAYOUTS)}; experimental layouts "
+                                 f"need lock.experimentalLayouts + _droos-slides/body/{layout}.html)")
+            tpl = local.read_text(encoding="utf-8")
+        else:
+            snip = SKILL / "assets" / "snippets" / f"{layout}.html"
+            if not snip.is_file():
+                raise SystemExit(f"FAIL snippet missing: {snip}")
+            tpl = snip.read_text(encoding="utf-8")
 
         def has_credit():
             return bool(self.credit_html(slide)) if slide.get("image") else False
@@ -446,7 +473,7 @@ class Builder:
             vals["FOOTER"] = vals["FOOTER"].replace('class="pagenum"', 'class="pagenum" style="bottom:74px"')
 
         if layout == "points":
-            vals["BODY"] = self.body_points(slide)
+            vals["BODY"] = self.body_points(slide, body_var)
         elif layout == "agenda":
             vals["BODY"] = self.body_agenda(slide)
         elif layout == "stats-3":
@@ -492,6 +519,10 @@ class Builder:
         out = tpl
         for k, v in vals.items():
             out = out.replace("{{" + k + "}}", v)
+        # heading-system / body-variant hooks for viewport-base.css
+        out = out.replace(f'data-layout="{layout}"',
+                          f'data-layout="{layout}" data-head="{head_sys}" data-body="{body_var}"', 1)
+        out = out.replace('<div class="head">', f'<div class="head head-{head_sys}">', 1)
         return out
 
     def build(self, out_path):
@@ -524,6 +555,24 @@ def tokens_from_lock_or_theme(deck, brief, lock):
     if lock and lock.get("tokens"):
         fonts = lock.get("fonts") or brief.get("fonts") or {}
         return lock["tokens"], fonts
+    # Material path (lock v2): tokens come from assets/materials/<slug>.tokens.json
+    # with the lock's dial choices applied; lock.tokens (when present, above)
+    # is the snapshot of the same decision and always wins.
+    mat = (lock or {}).get("material") or {}
+    slug = str(mat.get("slug") or "")
+    if slug and re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+        tok_file = SKILL / "assets" / "materials" / f"{slug}.tokens.json"
+        if tok_file.is_file():
+            data = load_json(tok_file)
+            tokens = dict(data.get("tokens") or {})
+            for dn, opt in (mat.get("dials") or {}).items():
+                override = ((data.get("dials") or {}).get(dn) or {}).get(opt)
+                if isinstance(override, dict):
+                    tokens.update(override)
+            lang = brief.get("lang") or ("ar" if brief.get("dir") == "rtl" else "en")
+            fonts = lock.get("fonts") or brief.get("fonts") or \
+                (data.get("fonts") or {}).get(lang) or {}
+            return tokens, fonts
     # fallback: preset theme file named by brief.palette.name (seed only)
     name = str((brief.get("palette") or {}).get("name", "emerald-energy"))
     if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
@@ -545,6 +594,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("deck", nargs="?", default=".", help="deck folder")
     ap.add_argument("--out", help="output html path (default <deck>/<slug>.html)")
+    ap.add_argument("--only", help="comma-separated slide ids: build a preview subset "
+                                    "(hero-first review: cover + signature slide)")
     args = ap.parse_args()
     deck = Path(args.deck).resolve()
     work = deck / "_droos-slides"
@@ -554,6 +605,14 @@ def main():
             sys.exit(1)
     brief = load_json(work / "brief.json")
     outline = load_json(work / "outline.json")
+    if args.only:
+        want = {s.strip() for s in args.only.split(",") if s.strip()}
+        subset = [s for s in outline.get("slides") or [] if s.get("id") in want]
+        if not subset:
+            print(f"FAIL --only matched no slides: {args.only}")
+            sys.exit(1)
+        print(f"preview subset (--only): {', '.join(s.get('id', '?') for s in subset)}")
+        outline = {**outline, "slides": subset}
     lock = load_json(work / "design-lock.json") if (work / "design-lock.json").is_file() else {}
     tokens, fonts = tokens_from_lock_or_theme(deck, brief, lock)
     slug = brief.get("slug") or slugify(brief.get("title") or outline.get("title"))

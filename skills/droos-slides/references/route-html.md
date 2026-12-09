@@ -53,6 +53,19 @@ Outline block shapes per layout:
 
 Variety rule: no 3 consecutive identical `data-layout` values.
 
+**Variants (read by the builder):** lock `headingSystem` /
+`bodyVariant`, legacy `style` (editorial→top-clean, bold-split→
+statement-large, soft-cards→centered), and per-slide
+`variant{heading, body}` in the outline. The builder stamps
+`data-head`/`data-body` on each section and `head-<system>` on the head
+block; `viewport-base.css` carries the five heading systems and five
+points body variants (`dots|numbered|ruled|cards|marginalia`). Empty
+kickers render nothing. Preview builds for the cover review:
+`build_html.py <deck> --only s1,s4` (cover + signature slide; page
+numbers count the subset). Custom-mode experimental layouts: register in
+`design-lock.experimentalLayouts` and ship the snippet at
+`_droos-slides/body/<name>.html` (see `direction-slides.md`).
+
 ## Motion
 
 CSS only by default: `.reveal` entrance stagger (`.d1`…`.d5` delays),
