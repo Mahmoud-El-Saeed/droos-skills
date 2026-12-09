@@ -27,17 +27,19 @@ Domain seeds (hypotheses to offer, never impose):
 - Arabic education: warm paper + deep teal. Amber is a **fill** with
   dark text on it — never amber text on white.
 
-At G3 the agent shows 3 candidates (one recommended, with the
-topic-linked reason) in a **flip-through gallery**: one real HTML file
-per palette (cover + content slide in the palette's actual fonts and
-colours, built by `scripts/palette_preview.py`) and a shared
-`gallery.html` that references all three like a photo gallery.
+At G3 the agent shows candidates as a **palette × style matrix** in a
+flip-through gallery: `scripts/palette_preview.py` renders one real
+HTML file per combination (3 palettes × 3 styles = 9 previews; cover +
+content slide per style skeleton — editorial / bold-split / soft-cards
+or the agent's named variants — in the palette's actual fonts and
+colours). `gallery.html` gets independent palette and style selectors,
+a cover/content toggle, and thumbnails for every mix;
 `scripts/serve_previews.py --detach` serves it at one localhost link,
-sent to the user **before** the selection question as a preview aid.
-The question itself remains the decision (the gallery's optional choose
-button only pre-records a preference into `choice.json`); skipping the
-link entirely is fine. Coolors / Realtime Colors links are human-review
-aids only, never inputs.
+sent **before** the selection question(s) as a preview aid. The
+question remains the decision (the gallery's optional choose button
+only pre-records the mix into `choice.json`); skipping the link is
+fine. Coolors / Realtime Colors links are human-review aids only,
+never inputs.
 
 ## Themes (HTML variables-only)
 

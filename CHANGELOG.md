@@ -4,6 +4,27 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 2.2.0 — 2026-12-09
+
+Palette × style matrix gallery for the G3 design-lock gate (droos-slides).
+
+- The preview is now two independent choices: **3 palettes × 3 styles**
+  (9 combinations), instead of three colour swaps on one fixed shape.
+  Styles are real layout skeletons (editorial / bold-split / soft-cards)
+  with distinct cover **and** content slides; palettes.json may carry
+  `{palettes, styles}` (bare palette lists still work, default styles).
+- `gallery.html` gets independent palette/style selectors, a
+  cover/content toggle, thumbnails for every mix, hash state
+  (`#p=&s=`), and a choose button that records the full mix
+  (`{palette, style, paletteIndex, styleIndex, file}`) — the server
+  (`serve_previews.py`) now preserves all submitted fields in
+  `choice.json`. The chat question still decides (link first, question
+  final); the chosen style is saved as the motif/layout direction in
+  `design-lock.json`.
+- Workflow docs (intake G3, design-system) updated to the matrix flow.
+  Verified end-to-end with screenshots: selectors, style/palette mixing,
+  cover/content toggle, and recorded choice.
+
 ## 2.1.2 — 2026-12-09
 
 Security hardening from the skills.sh Socket/Snyk audits (no malware found;

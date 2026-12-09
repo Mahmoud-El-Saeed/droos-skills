@@ -108,30 +108,33 @@ change) and stores decisions only here, for verifying/regenerating
 
 ## G3 — design lock (blocking)
 
-1. Derive **3 palettes** from the topic (`references/design-system.md`),
-   then generate flip-through previews: `scripts/palette_preview.py`
-   writes one real HTML file per palette (cover + content slide, actual
-   lock fonts embedded, tokens applied — no "preview/Option A" text on
-   the slides themselves) plus a `gallery.html` that references all
-   three like a photo gallery (arrows/dots/thumbnails/swatches).
+1. Derive **3 palettes** from the topic (`references/design-system.md`)
+   AND **3 styles** (layout/motif directions: e.g. editorial classic /
+   bold split / soft cards), then generate the palette × style matrix:
+   `scripts/palette_preview.py` writes one real HTML file per
+   combination (cover + content slide per style, actual lock fonts,
+   tokens applied — no "preview/Option A" text on the slides) plus a
+   `gallery.html` with INDEPENDENT palette and style selectors, a
+   cover/content toggle, and thumbnails for every mix. Colour swaps on
+   one fixed shape are not a preview — the user must see styles differ.
    Serve it and send the user the link FIRST, as a preview aid — one
    line:
    `python3 scripts/serve_previews.py _droos-slides/previews/palettes --detach`
    → prints `http://127.0.0.1:PORT/gallery.html`. For Arabic, previews
    show the actual Arabic fonts.
-2. **Then ask the selection question** — the question is the decision
-   mechanism, always: name + short colour description + why recommended
-   (recommended first with `(Recommended)` suffix). The user answers
-   right there in the question (having previewed via the link if they
-   wished). Picking inside the gallery site is an optional shortcut
-   only — never required, never blocking: if `choice.json` exists,
-   pre-select that option in the question, but the question answer is
-   final. If the user ignores/skips the link entirely, the question
-   alone is sufficient. Delegated choice ("اختر أنت") is announced like
-   any other default.
+2. **Then ask the selection question(s)** — the question is the decision
+   mechanism, always: one for the palette, one for the style (or a single
+   combined question); recommended first with `(Recommended)` suffix.
+   The user answers right there (having mixed-and-matched via the link
+   if they wished). Picking inside the gallery is an optional shortcut
+   only — never required, never blocking: if `choice.json` exists
+   (`{palette, style, ...}`), pre-select that mix, but the question
+   answer is final. Skipping the link entirely is fine. Delegated
+   choice ("اختر أنت") is announced like any other default.
 3. Save `design-lock.json` (+ `.md` human copy): canvas 1920×1080 /
-   13.333×7.5in, tokens, fonts per language, registered layout pool,
-   one motif, density, motion policy, notes default.
+   13.333×7.5in, tokens (chosen palette), style (chosen motif/layout
+   direction), fonts per language, registered layout pool, density,
+   motion policy, notes default.
 4. Lock audit: every value traces to a user choice or an announced
    default; `check_contrast.py` must pass on the tokens or the palette
    is rejected (no raw user hex — derivation only).

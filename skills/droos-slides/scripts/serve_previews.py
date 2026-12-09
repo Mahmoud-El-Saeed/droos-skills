@@ -2,8 +2,9 @@
 """Tiny localhost server for palette-preview galleries (G3).
 
 Serves a previews directory on 127.0.0.1 and records the user's palette
-choice: the gallery's "choose" button POSTs /choose {index, name}, which
-this server saves as choice.json next to the gallery (the agent then
+× style choice: the gallery's "choose" button POSTs /choose
+{palette, style, paletteIndex, styleIndex, name, file}, which this
+server saves verbatim as choice.json next to the gallery (the agent then
 reads it at the design-lock gate). Binds localhost only; no external
 exposure. Prints exactly one URL line for the agent to relay to the user.
 
@@ -46,11 +47,17 @@ def make_handler(directory):
                 n = int(self.headers.get("Content-Length", 0))
                 body = self.rfile.read(min(n, 4096)) if n > 0 else b"{}"
                 data = json.loads(body or b"{}")
+                if not isinstance(data, dict):
+                    raise ValueError("choice payload must be a JSON object")
             except Exception:
                 self.send_error(400, "Bad JSON")
                 return
-            choice = {"index": data.get("index"), "name": data.get("name"),
-                      "chosenAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            # Preserve the full submitted choice (palette + style fields);
+            # a flat "index" is only filled for legacy payloads.
+            choice = dict(data)
+            if choice.get("index") is None and choice.get("paletteIndex") is not None:
+                choice["index"] = choice["paletteIndex"]
+            choice["chosenAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             (Path(directory) / "choice.json").write_text(
                 json.dumps(choice, ensure_ascii=False, indent=1), encoding="utf-8")
             payload = json.dumps({"ok": True, "choice": choice}).encode()
