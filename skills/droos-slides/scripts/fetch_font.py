@@ -18,9 +18,12 @@ Network required. Existing files are overwritten. Prints one OK line
 per file; exits non-zero on any fetch failure.
 """
 import argparse
+import io
 import re
 import sys
+import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -31,6 +34,19 @@ LEGACY_UA = "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)"
 
 def slug(family):
     return re.sub(r"[^a-z0-9]+", "-", family.lower()).strip("-")
+
+
+def compact_family(family):
+    """Filename-safe family component: alphanumerics only, never raw input."""
+    return re.sub(r"[^A-Za-z0-9]", "", str(family or ""))
+
+
+def checked_target(directory, name):
+    """Resolve a write target and prove it stays inside `directory`."""
+    target = (Path(directory) / name).resolve()
+    if target.parent != Path(directory).resolve():
+        raise ValueError(f"refusing to write outside target dir: {name!r}")
+    return target
 
 
 def fetch(url, ua):
@@ -64,11 +80,38 @@ def main():
     ap.add_argument("--out-dir", default=str(SKILL / "assets" / "fonts"))
     args = ap.parse_args()
 
-    fam_slug = slug(args.family)
-    fam_param = args.family.replace(" ", "+")
-    weights = ",".join(w.strip() for w in args.weights.split(",") if w.strip())
-    want_subsets = {s.strip() for s in args.subsets.split(",") if s.strip()}
-    out_dir = Path(args.out_dir)
+    family = str(args.family or "").strip()
+    compact = compact_family(family)
+    if (not family or len(family) > 80 or not compact
+            or re.search(r"[/\\]|\.\.|[\x00-\x1f\x7f]", family)):
+        print(f"FAIL invalid family name: {args.family!r}")
+        sys.exit(1)
+    weight_list = []
+    for w in args.weights.split(","):
+        w = w.strip()
+        if not w:
+            continue
+        if not re.fullmatch(r"\d{1,4}", w) or not (1 <= int(w) <= 1000):
+            print(f"FAIL invalid weight: {w!r} (want 1-1000, e.g. 400,700)")
+            sys.exit(1)
+        if w not in weight_list:
+            weight_list.append(w)
+    if not weight_list:
+        print("FAIL no weights given")
+        sys.exit(1)
+    fam_slug = slug(family)
+    if not fam_slug:
+        print(f"FAIL invalid family name: {family!r}")
+        sys.exit(1)
+    fam_param = urllib.parse.quote_plus(family)
+    weights = ",".join(weight_list)
+    want_subsets = {s.strip().lower() for s in args.subsets.split(",")
+                    if re.fullmatch(r"[a-z][a-z-]*", s.strip().lower())}
+    fonts_root = (SKILL / "assets" / "fonts").resolve()
+    out_dir = Path(args.out_dir).resolve()
+    if out_dir != fonts_root and fonts_root not in out_dir.parents:
+        print(f"FAIL --out-dir must stay inside {fonts_root}: {out_dir}")
+        sys.exit(1)
     ttf_dir = out_dir / "ttf"
     out_dir.mkdir(parents=True, exist_ok=True)
     ttf_dir.mkdir(parents=True, exist_ok=True)
@@ -90,10 +133,14 @@ def main():
     if not kept:  # family lacks those subsets (e.g. latin-only) — take latin
         kept = [f for f in faces if f[0] == "latin"] or faces
     for subset, weight, furl in kept:
+        if not re.fullmatch(r"[a-z][a-z-]*", subset or "") or not re.fullmatch(r"\d+", weight or ""):
+            print(f"FAIL unsafe subset/weight from server: {subset!r}/{weight!r}")
+            failures += 1
+            continue
         name = f"{fam_slug}-{subset}-{weight}-normal.woff2"
         try:
             data = fetch(furl, MODERN_UA)
-            (out_dir / name).write_bytes(data)
+            checked_target(out_dir, name).write_bytes(data)
             print(f"OK {name} ({len(data)//1024}KB)")
             saved += 1
         except Exception as e:
@@ -106,7 +153,6 @@ def main():
     SFNT = (b"\x00\x01\x00\x00", b"OTTO", b"true", b"ttcf")
     if not args.no_ttf:
         done_weights = set()
-        weight_list = [w.strip() for w in args.weights.split(",") if w.strip()]
         try:
             css_ttf = fetch(url, LEGACY_UA).decode("utf-8")
             for subset, weight, furl in parse_css(css_ttf):
@@ -118,8 +164,10 @@ def main():
                     continue
                 if data[:4] not in SFNT:
                     continue
-                name = f"{args.family.replace(' ', '')}-{weight}.ttf"
-                (ttf_dir / name).write_bytes(data)
+                if not re.fullmatch(r"\d+", weight or ""):
+                    continue
+                name = f"{compact}-{weight}.ttf"
+                checked_target(ttf_dir, name).write_bytes(data)
                 print(f"OK ttf/{name} ({len(data)//1024}KB)")
                 done_weights.add(weight)
                 saved += 1
@@ -132,28 +180,28 @@ def main():
             gurl = (f"https://gwfh.mranftl.com/api/fonts/{fam_slug}"
                     f"?download=zip&subsets=latin,arabic&variants={variant}&formats=ttf")
             try:
-                import io
-                import zipfile
+                # Entries are only read into memory and re-saved under our
+                # own checked names below — never extracted by entry path.
                 z = zipfile.ZipFile(io.BytesIO(fetch(gurl, MODERN_UA)))
                 names = [n for n in z.namelist() if n.endswith(".ttf")]
                 pick = (next((n for n in names if "-arabic-" in n), None)
                         or next((n for n in names if "-latin-" in n), None)
                         or (names[0] if names else None))
                 if not pick:
-                    print(f"NOTE ttf {args.family} {weight}: gwfh zip has no ttf")
+                    print(f"NOTE ttf {family} {weight}: gwfh zip has no ttf")
                     continue
                 raw = z.read(pick)
                 if raw[:4] not in SFNT:
-                    print(f"NOTE ttf {args.family} {weight}: gwfh served non-TTF, skipped")
+                    print(f"NOTE ttf {family} {weight}: gwfh served non-TTF, skipped")
                     continue
-                name = f"{args.family.replace(' ', '')}-{weight}.ttf"
-                (ttf_dir / name).write_bytes(raw)
+                name = f"{compact}-{weight}.ttf"
+                checked_target(ttf_dir, name).write_bytes(raw)
                 print(f"OK ttf/{name} ({len(raw)//1024}KB)")
                 saved += 1
             except Exception as e:
-                print(f"NOTE ttf {args.family} {weight}: gwfh unavailable ({str(e)[:70]})")
+                print(f"NOTE ttf {family} {weight}: gwfh unavailable ({str(e)[:70]})")
 
-    print(f"fetch_font: {args.family} -> {saved} file(s)" +
+    print(f"fetch_font: {family} -> {saved} file(s)" +
           (f", {failures} failure(s)" if failures else ""))
     sys.exit(1 if failures else 0)
 

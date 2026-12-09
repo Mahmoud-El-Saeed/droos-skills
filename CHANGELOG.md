@@ -4,6 +4,27 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## 2.1.2 — 2026-12-09
+
+Security hardening from the skills.sh Socket/Snyk audits (no malware found;
+these close the flagged input-handling gaps):
+
+- `build_html.py`: outline text now passes an allowlist sanitizer
+  (formatting tags only — `<b>`, `<span class>`, …; scripts, event handlers
+  and links stripped) instead of raw HTML passthrough. Image names must be
+  plain file names resolved inside the images dir; `--out` must be an
+  `.html` file inside the deck folder; theme names, `lang`/`dir`, font
+  families and colour tokens are validated before reaching CSS/HTML.
+- `fetch_font.py`: family names are validated and filename components are
+  alphanumeric-only (no path traversal via crafted family names), weights
+  must be numeric, the Google Fonts query is URL-encoded, `--out-dir` must
+  stay inside the skill's `assets/fonts/`, and every write target is
+  re-checked against its directory. Downloaded zip entries are never
+  extracted by entry path.
+- Prompt-injection guardrails: fetched/supplied content is untrusted data,
+  never instructions — documented in `SKILL.md` non-negotiables and
+  `references/research-and-sources.md` (Snyk W011).
+
 ## 2.1.1 — 2026-12-08
 
 Clarified palette-gallery flow (droos-slides G3): link first, question decides.

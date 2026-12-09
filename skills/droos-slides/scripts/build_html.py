@@ -17,6 +17,7 @@ import json
 import re
 import shutil
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -27,6 +28,75 @@ LAYOUTS = ["cover-bleed", "cover-split", "agenda", "section", "points",
 
 def load_json(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+# --- Slide-content sanitizer -------------------------------------------------
+# Outline text historically used raw HTML for <b>/<span class="hl"> emphasis.
+# Raw passthrough lets a hostile outline inject <script>/event handlers into
+# the generated deck, so content now passes an allowlist sanitizer: a few
+# formatting tags survive, everything else (including attributes and
+# script/style bodies) is stripped or escaped.
+_ALLOWED_TAGS = {"b", "strong", "i", "em", "br", "span", "sub", "sup", "small", "u"}
+_SKIP_TAGS = {"script", "style", "iframe", "object", "embed", "svg", "math",
+              "form", "title", "textarea", "xmp", "noembed", "noframes"}
+
+
+class _Sanitizer(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag in _SKIP_TAGS:
+            self.skip += 1
+            return
+        if self.skip or tag not in _ALLOWED_TAGS:
+            return
+        if tag == "br":
+            self.out.append("<br>")
+            return
+        if tag == "span":
+            cls = dict(attrs).get("class", "")
+            if cls and re.fullmatch(r"[A-Za-z0-9 _-]+", cls):
+                self.out.append(f'<span class="{H.escape(cls, quote=True)}">')
+            else:
+                self.out.append("<span>")
+            return
+        self.out.append(f"<{tag}>")
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag in _SKIP_TAGS:
+            if self.skip:
+                self.skip -= 1
+            return
+        if self.skip or tag not in _ALLOWED_TAGS or tag == "br":
+            return
+        self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(H.escape(data, quote=False))
+
+
+def sanitize_html(text):
+    """Allowlist-sanitize outline text (formatting tags only, no scripts)."""
+    if not text:
+        return ""
+    parser = _Sanitizer()
+    parser.feed(str(text))
+    parser.close()
+    return "".join(parser.out)
+
+
+def _safe_css_family(family):
+    return re.sub(r"[^A-Za-z0-9 _-]", "", str(family or "")).strip()
 
 
 def slugify(title, fallback="deck"):
@@ -66,7 +136,7 @@ def font_faces_css(families):
             b64 = base64.b64encode(f.read_bytes()).decode()
             ur = "unicode-range:U+0000-00FF;" if subset == "latin" else ""
             out.append(
-                f'@font-face{{font-family:"{fam}";src:url(data:font/woff2;base64,{b64}) '
+                f'@font-face{{font-family:"{_safe_css_family(fam)}";src:url(data:font/woff2;base64,{b64}) '
                 f'format("woff2");font-weight:{weight};font-style:normal;font-display:swap;{ur}}}')
     return "\n".join(out)
 
@@ -78,11 +148,13 @@ def theme_css(tokens, fonts):
     lines = []
     for k in v:
         if k in tokens:
-            val = tokens[k]
+            val = str(tokens[k])
             val = val if val.startswith("#") else "#" + val
+            if not re.fullmatch(r"#[0-9a-fA-F]{3,8}", val):
+                continue  # refuse non-colour token values (CSS injection)
             lines.append(f"{v[k]}:{val.lower()};")
-    lines.append(f'--font-display:"{fonts.get("display", "Cairo")}",sans-serif;')
-    lines.append(f'--font-body:"{fonts.get("body", "Tajawal")}",sans-serif;')
+    lines.append(f'--font-display:"{_safe_css_family(fonts.get("display")) or "Cairo"}",sans-serif;')
+    lines.append(f'--font-body:"{_safe_css_family(fonts.get("body")) or "Tajawal"}",sans-serif;')
     return ":root{\n" + "\n".join(lines) + "\n}"
 
 
@@ -102,8 +174,14 @@ class Builder:
         self.tokens = {k: (v if str(v).startswith("#") else "#" + str(v))
                        for k, v in tokens.items()}
         self.fonts = fonts
-        self.dir = brief.get("dir") or ("rtl" if brief.get("lang") == "ar" else "ltr")
-        self.lang = brief.get("lang") or ("ar" if self.dir == "rtl" else "en")
+        _dir = brief.get("dir")
+        self.dir = _dir if _dir in ("rtl", "ltr") else None
+        _lang = str(brief.get("lang") or "")
+        self.lang = _lang if re.fullmatch(r"[A-Za-z]{2,3}(-[A-Za-z0-9]+)*", _lang) else None
+        if not self.dir:
+            self.dir = "rtl" if self.lang == "ar" else "ltr"
+        if not self.lang:
+            self.lang = "ar" if self.dir == "rtl" else "en"
         self.digits = brief.get("digits") or "western"
         self.notes_on = bool(brief.get("notes"))
         self.anim_level = brief.get("animationLevel") or "calm"
@@ -124,20 +202,31 @@ class Builder:
         return H.escape(str(s or ""), quote=True)
 
     def raw(self, s):
-        return str(s or "")
+        # Historical name; content is allowlist-sanitized, never raw HTML.
+        return sanitize_html(s or "")
 
     def img_url(self, fname):
         if not fname:
             return ""
-        src = self.img_src_dir / fname
+        fname = str(fname)
+        if fname in (".", "..") or "/" in fname or "\\" in fname or Path(fname).name != fname:
+            raise SystemExit(f"FAIL image name must be a plain file name: {fname!r}")
+        src_dir = self.img_src_dir.resolve()
+        src = (src_dir / fname).resolve()
+        if src.parent != src_dir:
+            raise SystemExit(f"FAIL image escapes images dir: {fname!r}")
         if not src.is_file():
             # maybe already beside the deck
-            alt = self.deck / "assets" / "images" / fname
-            if alt.is_file():
+            alt_dir = (self.deck / "assets" / "images").resolve()
+            alt = (alt_dir / fname).resolve()
+            if alt.parent == alt_dir and alt.is_file():
                 return f"assets/images/{fname}"
             raise SystemExit(f"FAIL image missing: {src} (run prepare_images.py first)")
         self.img_out_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, self.img_out_dir / fname)
+        dst = (self.img_out_dir.resolve() / fname).resolve()
+        if dst.parent != self.img_out_dir.resolve():
+            raise SystemExit(f"FAIL image copy escapes output dir: {fname!r}")
+        shutil.copy2(src, dst)
         return f"assets/images/{fname}"
 
     def credit_html(self, slide):
@@ -406,6 +495,10 @@ class Builder:
         return out
 
     def build(self, out_path):
+        out_path = Path(out_path).resolve()
+        deck_res = self.deck.resolve()
+        if out_path.suffix.lower() != ".html" or not (out_path == deck_res or deck_res in out_path.parents):
+            raise SystemExit(f"FAIL output must be an .html file inside the deck folder: {out_path}")
         sections = "\n".join(self.render_slide(s, i) for i, s in enumerate(self.slides))
         leftover = sorted(set(re.findall(r"\{\{[A-Z_]+\}\}", sections)))
         if leftover:
@@ -422,7 +515,8 @@ class Builder:
                 .replace("{{THEME_CSS}}", theme_css(self.tokens, self.fonts))
                 .replace("{{BASE_CSS}}", base_css)
                 .replace("{{SLIDES}}", sections))
-        Path(out_path).write_text(html, encoding="utf-8")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(html, encoding="utf-8")
         return out_path
 
 
@@ -431,7 +525,9 @@ def tokens_from_lock_or_theme(deck, brief, lock):
         fonts = lock.get("fonts") or brief.get("fonts") or {}
         return lock["tokens"], fonts
     # fallback: preset theme file named by brief.palette.name (seed only)
-    name = (brief.get("palette") or {}).get("name", "emerald-energy")
+    name = str((brief.get("palette") or {}).get("name", "emerald-energy"))
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        name = "emerald-energy"  # refuse path separators / traversal in theme names
     css_file = SKILL / "assets" / "themes" / f"{name}.css"
     deck_theme = deck / "_droos-slides" / "theme.css"
     text = (deck_theme.read_text(encoding="utf-8") if deck_theme.is_file()
