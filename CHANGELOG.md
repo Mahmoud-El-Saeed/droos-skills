@@ -4,7 +4,7 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
-## Unreleased
+## 2.5.0 — 2026-12-17
 
 - `droos-pdf` book mode (`output_mode: "book"|"collection"`): whole-book
   faithful restyle in original order/register with minimal, tagged,
