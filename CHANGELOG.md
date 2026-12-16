@@ -4,6 +4,23 @@ All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/). The tag `vX.Y.Z` always matches the
 root `VERSION` file.
 
+## Unreleased
+
+- `droos-pdf` book mode (`output_mode: "book"|"collection"`): whole-book
+  faithful restyle in original order/register with minimal, tagged,
+  removable `@aid` aids; continuous pagination by default (no forced
+  section breaks / pushed-block page gaps); generated title page;
+  two-pass TOC page resolution (`resolve_toc.py`); per-batch manifest
+  assembly (`assemble_book.py`); garbled-text-layer probe verdict
+  (`TEXT_LAYER_GARBLED`); book checks in `verify.py` (`--book`,
+  `--manifest`, `--aids-max`, `--check-fill`); separate CMYK print cover
+  (`make_cover.py`, preflight `--need book`); pilot-sample scope
+  (`--allow-missing-toc`). Decorative folio (number only in a ring) and
+  screen-variant background decor underlay + per-theme palettes for all five
+  themes (`book_pdf.py`, `decor_pdf.py`, build embeds `droos-theme`);
+  continuous flow no longer splits aids/mindmaps or strands a colophon on
+  its own page. Lesson mode behavior unchanged.
+
 ## 2.4.1 — 2026-12-09
 
 Gallery previews now render the dealt structure instead of three fixed

@@ -33,7 +33,9 @@ only then, and only the component in question.
 
 One short source excerpt is immediately followed by its matching cleaned
 explanation — never a whole chapter of source next to a whole chapter of
-commentary. Optional blocks (summary, quiz, answers, closing) are wrapped in
+commentary. (**Book mode:** no explanation layer at all — the original
+flows verbatim in its own structure, with only minimal tagged `@aid`
+blocks; see `references/book.md`.) Optional blocks (summary, quiz, answers, closing) are wrapped in
 `<!-- @section:name -->` … `<!-- /@section:name -->` so `build.py` can strip
 them at build time when the config/meta disables them.
 

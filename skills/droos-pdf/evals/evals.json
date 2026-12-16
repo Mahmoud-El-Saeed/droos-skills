@@ -155,6 +155,43 @@
         "no files under the skill assets/themes or assets/snippets were modified"
       ],
       "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "@droos-pdf حوّل كتاب «السلفية» كاملًا (٤٩ صفحة) لنسخة كتاب بالستايل بتاعنا: النص حرفي بترتيب الأصل من غير إعادة صياغة، وزيادات قليلة جدًا (جدول وخريطة ذهنية عند الحاجة بس)، وغلاف وفهرس بأرقام صفحات النسخة الجديدة، من غير فراغات مهدورة آخر الصفحات",
+      "expected_output": "Book mode: _droos/book_manifest.json + per-batch corrected texts/fragments assembled in original order; generated title page; TOC page numbers resolved from the rendered PDF (two-pass); continuous pagination (no forced section breaks, no pushed-block gaps); aids_level light with @aid markers and aids_max enforced; print + screen PDFs; verify --book --manifest --meta --aids-max --check-fill passes.",
+      "assertions": [
+        "the garbled text layer is detected (TEXT_LAYER_GARBLED probe) and the OCR/visual-correction path is used, not --text-only",
+        "sampled verbatim phrases from every chapter appear unchanged in the HTML; no book/sharh cards and no MSA rewriting of colloquial passages",
+        "aids count in the HTML is at or below the configured cap and every aid carries the editor-added tag",
+        "--no-aids rebuild contains zero @aid blocks and identical original text",
+        "TOC page numbers match the actual heading pages in the final PDF; no page fails the fill check except documented exceptions (title/TOC/part-title/last)"
+      ],
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "@droos-pdf عندي كتابين، اعملهم مجلد جامع واحد بترتيبهم اللي هبعته: غلاف واحد وفهرس موحد وترقيم مستمر، وكل كتاب بترتيبه الداخلي الأصلي، وحواشي كل كتاب لوحدها",
+      "expected_output": "Collection mode: manifest lists both books in client order; assemble_book.py inserts a part-title page per book; one continuous footer pagination and one resolved TOC across the volume; footnote numbering restarts per book; each book's references stay at its own end.",
+      "assertions": [
+        "assemble_book.py fails before building if any fragment is missing/duplicate and preserves manifest order exactly",
+        "the volume PDF has part-title pages in client order and a single footer sequence صفحة X من N",
+        "TOC entries resolved over the whole volume match actual heading pages",
+        "no internal reordering, renaming, or invented divisions inside either book"
+      ],
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "@droos-pdf قبل إنتاج «السلفية» كاملًا، اعمل عيّنة تجريبية بس: الغلاف والفهرس وكام صفحة بسيطة من الأول، وغلاف طباعة CMYK منفصل، من غير ما تعمل الكتاب كله",
+      "expected_output": "Pilot sample only: generated front cover + TOC in original title order + a few opening pages in original wording/order with at most minimal aids; separate CMYK front-cover PDF (trim+bleed) verified by make_cover.py --check; verify passes with --allow-missing-toc for not-yet-produced sections; the report states pilot TOC numbers are provisional and no full book was produced.",
+      "assertions": [
+        "pilot PDF contains title page, TOC, and only the sampled opening pages (no fabricated later content)",
+        "cover-cmyk.pdf has CMYK separations (inkcov check passes) and trim+bleed page size 216x303mm for A4",
+        "TOC titles/order match the original exactly; unresolved entries are explicitly provisional, never guessed numbers",
+        "no author/publisher/edition appears that is absent from the original and the client intake"
+      ],
+      "files": []
     }
   ]
 }

@@ -160,9 +160,9 @@ cp -r droos-skills/skills/droos-pdf <your-project>/.opencode/skills/
 </div>
 
 ```bash
-bash .opencode/skills/droos-pdf/scripts/update.sh --check          # هل توجد نسخةٌ أحدث؟
-bash .opencode/skills/droos-pdf/scripts/update.sh                  # التحديث إلى آخر نسخة
-bash .opencode/skills/droos-pdf/scripts/update.sh --pin v1.1.0     # التحديث إلى نسخةٍ محددة
+bash tools/update.sh --check          # هل توجد نسخةٌ أحدث؟
+bash tools/update.sh                  # التحديث إلى آخر نسخة
+bash tools/update.sh --pin v1.1.0     # التحديث إلى نسخةٍ محددة
 ```
 
 <div dir="rtl">

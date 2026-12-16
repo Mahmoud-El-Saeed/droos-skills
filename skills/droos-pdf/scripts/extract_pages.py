@@ -3,12 +3,16 @@
 
 Usage:
   extract_pages.py BOOK.pdf START END OUTDIR [--dpi 300] [--crops] [--no-ocr]
-  extract_pages.py BOOK.pdf START END OUTDIR --probe      # TEXT_LAYER or SCANNED
+  extract_pages.py BOOK.pdf START END OUTDIR --probe      # TEXT_LAYER_CLEAN / TEXT_LAYER_GARBLED / SCANNED
   extract_pages.py BOOK.pdf START END OUTDIR --text-only  # draft_text.txt, no images/OCR
+  [--force-ocr | --force-text]  # override the probe verdict
 
---probe extracts the range with pdftotext only: it prints TEXT_LAYER when any
-single page yields at least 200 characters of text, else SCANNED. --text-only needs
-pdftotext alone and writes one section per page to draft_text.txt.
+--probe extracts the range with pdftotext only and classifies it by length
+AND quality (arabic_quality.py): a broken Arabic font encoding yields plenty
+of characters but wrong codepoints, so >=200 chars/page alone is not enough.
+TEXT_LAYER_GARBLED must take the scanned path (render + OCR + visual fix).
+--text-only needs pdftotext alone and writes one section per page to
+draft_text.txt.
 
 Outputs in OUTDIR:
   page-START.png ... page-END.png   rendered pages
@@ -58,6 +62,10 @@ def main():
                       help="print TEXT_LAYER or SCANNED for the range and exit (pdftotext only)")
     mode.add_argument("--text-only", action="store_true",
                       help="write per-page text to draft_text.txt; no images/OCR (pdftotext only)")
+    ap.add_argument("--force-ocr", action="store_true",
+                    help="treat the range as SCANNED even if a text layer exists")
+    ap.add_argument("--force-text", action="store_true",
+                    help="treat the range as TEXT_LAYER_CLEAN even if it looks garbled")
     args = ap.parse_args()
 
     if args.start > args.end:
@@ -69,13 +77,22 @@ def main():
         if shutil.which("pdftotext") is None:
             sys.exit("missing required tool: pdftotext")
         if args.probe:
+            if args.force_ocr:
+                print("SCANNED")
+                return
             text = capture(["pdftotext", "-f", args.start, "-l", args.end,
                             args.pdf, "-"])
-            # Any single page with real text (≈200+ chars) means a text
-            # layer; scanned pages yield ~nothing. \f separates pages.
-            pages = text.split("\f")
-            print("TEXT_LAYER" if any(len(p.strip()) >= 200 for p in pages)
-                  else "SCANNED")
+            # Length + quality: a broken Arabic encoding still yields chars.
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from arabic_quality import classify_text, garble_report
+            verdict = classify_text(text)
+            if args.force_text and verdict == "TEXT_LAYER_GARBLED":
+                verdict = "TEXT_LAYER_CLEAN"
+            print(verdict)
+            rep = garble_report(text)
+            print(f"chars={rep['total_chars']} arabic={rep['arabic_chars']} "
+                  f"suspicious={rep['suspicious_chars']} "
+                  f"ratio={rep['suspicious_ratio']:.4f}", file=sys.stderr)
             return
         args.outdir.mkdir(parents=True, exist_ok=True)
         out = args.outdir / "draft_text.txt"

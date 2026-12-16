@@ -347,10 +347,91 @@
 .archbox h4{font-family:"Aref Ruqaa","Reem Kufi",sans-serif;color:var(--olive-dark);font-size:16px;margin:0 0 6px}
 .archbox p{margin:0}
 
-/* --- زخرفة صفحات نسخة الشاشة (meta: "screen_decor": true) --- */
-body.screen-decor{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B08D47' stroke-opacity='0.4' stroke-width='1'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='48' y='48' width='32' height='32'/%3E%3Crect x='48' y='48' width='32' height='32' transform='rotate(45 64 64)'/%3E%3Crect x='48' y='-16' width='32' height='32'/%3E%3Crect x='48' y='-16' width='32' height='32' transform='rotate(45 64 0)'/%3E%3Crect x='-16' y='48' width='32' height='32'/%3E%3Crect x='-16' y='48' width='32' height='32' transform='rotate(45 0 64)'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px;background-blend-mode:multiply}
-body.screen-decor::before{content:"";position:fixed;inset:4.5mm;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);pointer-events:none;z-index:999}
-body.screen-decor::after{content:"";position:fixed;inset:6mm;border:1px solid color-mix(in srgb,var(--olive) 25%,transparent);pointer-events:none;z-index:999}
+/* --- زخرفة صفحات نسخة الشاشة (meta: "screen_decor": true) ---
+   في PDF لا تُرسم هنا: تُركَّب كطبقة خلفية حقيقية تحت النص
+   (decor_pdf.py --apply) فتظهر في الهوامش ولا تلمس الكلام.
+   أما في المتصفح فتُعرض نقشة خفيفة مع إطار مزدوج. */
+@media screen{
+  body.screen-decor{background-color:var(--paper)}
+  body.screen-decor::before{content:"";position:fixed;inset:11mm;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);pointer-events:none;z-index:999}
+  body.screen-decor::after{content:"";position:fixed;inset:13.6mm;border:1px solid color-mix(in srgb,var(--olive) 30%,transparent);pointer-events:none;z-index:999}
+}
+@media print{
+  body.screen-decor{background:transparent!important}
+  body.screen-decor::before,body.screen-decor::after{display:none!important}
+}
+
+/* ============================================================
+   وضع الكتاب (book/collection): صفحة عنوان، عنوان جزء، تمييز
+   المؤلف، شعر، خريطة ذهنية، وسم وسيلة الإيضاح، مستويات الفهرس.
+   تُفعَّل فقط عندما يكون body class فيه book (meta output_mode).
+   ============================================================ */
+body.book .masthead{display:none !important}
+body.book p,body.book li{orphans:2;widows:2}
+
+/* --- صفحة عنوان الكتاب (تولّدها build.py) --- */
+.title-page{min-height:220mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;padding:22mm 14mm;background:var(--paper)}
+.title-page .tp-kicker{font-family:"Reem Kufi","Tajawal",sans-serif;font-size:13px;color:var(--gold);margin-bottom:10mm}
+.title-page h1{font-family:"Aref Ruqaa","Reem Kufi","Tajawal",serif;font-size:30px;line-height:1.7;color:var(--olive-dark);margin:0 0 6mm}
+.title-page .tp-sub{font-size:17px;color:var(--clay-dark);margin:0 0 12mm;line-height:1.9}
+.title-page .tp-author{font-family:"Reem Kufi","Tajawal",sans-serif;font-size:16px;color:var(--olive-dark);margin:0 0 3mm}
+.title-page .tp-pub{font-family:"Cairo","Tajawal",sans-serif;font-size:13px;color:var(--brown-soft,var(--gold));margin:0}
+@media print{.title-page{min-height:252mm;padding:16mm 12mm}.title-page h1{font-size:24pt}}
+
+/* --- صفحة عنوان جزء في المجلد الجامع --- */
+.part-title{min-height:180mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-before:page;page-break-before:always;break-after:page;page-break-after:always}
+.part-title .pt-num{font-family:"Reem Kufi","Tajawal",sans-serif;font-size:13px;color:var(--gold);margin-bottom:6mm}
+.part-title h2{font-family:"Aref Ruqaa","Reem Kufi","Tajawal",serif;font-size:26px;line-height:1.7;color:var(--olive-dark);margin:0 0 4mm}
+.part-title .pt-author{font-size:15px;color:var(--clay-dark);margin:0}
+@media print{.part-title h2{font-size:21pt}}
+
+/* --- تمييز المؤلف الأصفر (نفس تظليل الأصل) --- */
+.mark{background:rgba(176,141,71,.28);border-radius:2px;padding:0 2px}
+
+/* --- شعر: شطران متقابلان --- */
+.verse{display:flex;justify-content:space-between;gap:12mm;margin:10px 4mm;line-height:2.1;font-family:"Amiri","Scheherazade New",serif;font-size:17px}
+.verse .sadr,.verse .ajuz{flex:1}
+.verse .ajuz{text-align:left}
+
+/* --- وسم وسيلة الإيضاح المضافة --- */
+.aid-tag{display:inline-block;font-family:"Cairo","Tajawal",sans-serif;font-size:11px;color:var(--brown-soft,var(--gold));border:1px dashed var(--gold);border-radius:999px;padding:0 10px;margin-bottom:6px;line-height:1.9}
+
+/* --- خريطة ذهنية (مركز ← فروع ← ورقات) --- */
+.mindmap{margin:14px 0;padding:13px 15px;background:var(--paper2,var(--paper));border:1px solid var(--line);border-radius:8px}
+.mindmap .mm-center{display:block;text-align:center;font-family:"Reem Kufi","Tajawal",sans-serif;font-weight:700;font-size:16px;color:#fff;background:var(--olive);border-radius:7px;padding:6px 12px;margin-bottom:10px}
+.mindmap .mm-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mindmap .mm-branch{background:var(--paper);border:1px solid var(--line-soft);border-top:3px solid var(--clay);border-radius:6px;padding:8px 10px}
+.mindmap .mm-branch>strong{font-family:"Reem Kufi","Tajawal",sans-serif;color:var(--olive-dark);font-size:14.5px}
+.mindmap .mm-branch ul{list-style:none;margin:5px 0 0;padding:inline-start:10px}
+.mindmap .mm-branch li{position:relative;font-size:13.5px;line-height:1.85;padding-inline-start:12px}
+.mindmap .mm-branch li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+@media print{
+  /* compact single row: an aid must stay a small side note, never a
+     full page of its own, and must never split across two pages */
+  .mindmap{margin:5pt 0;padding:5pt 7pt;break-inside:avoid;page-break-inside:avoid}
+  .mindmap .mm-branches{grid-template-columns:repeat(3,minmax(0,1fr));gap:5pt}
+  .mindmap .mm-center{font-size:10.5pt;padding:3pt 8pt;margin-bottom:5pt}
+  .mindmap .mm-branch{padding:4pt 7pt;border-top-width:2pt}
+  .mindmap .mm-branch>strong{font-size:8.8pt;line-height:1.6}
+  .mindmap .mm-branch ul{margin:2pt 0 0}
+  .mindmap .mm-branch li{font-size:8.6pt;line-height:1.65}
+  .verse{font-size:12pt}
+  .footnotes{break-inside:avoid;page-break-inside:avoid;margin-top:6pt}
+  body.book .footnotes{margin:6pt 0 0}
+}
+
+/* --- خاتمة الكتاب: حاشية صغيرة في آخر المتن، لا صفحة لوحدها --- */
+body.book .section:last-of-type{margin-bottom:4pt}
+body.book .colophon{margin:3mm 0 0;padding-top:2mm;border-top:1px solid var(--line-soft);font-size:8.5pt;line-height:1.65;text-align:center;color:var(--gold);break-inside:avoid;page-break-inside:avoid}
+.toc .toc-note{margin:5mm 0 0;padding-top:3mm;border-top:1px solid var(--line-soft);font-size:8pt;line-height:1.65;text-align:center;color:var(--gold)}
+
+/* --- فهرس الكتاب: مستوى ثانٍ --- */
+body.book .toc ol li{padding:7px 10px}
+/* level-2 TOC rows keep the same alignment and colors as other rows;
+   no washed-out gold and no outlined ring (the original book has no
+   invented visual hierarchy here) */
+body.book .toc li.lvl2,body:not(.book) .toc li.lvl2{margin-inline-start:0}
+.toc li.lvl2 .toc-title{font-weight:inherit;color:inherit}
 
 @media print{
   .sec-head h2{font-size:14pt}
@@ -362,3 +443,33 @@ body.screen-decor::after{content:"";position:fixed;inset:6mm;border:1px solid co
   .steps .step .sn{font-size:10pt}
   .archbox h4{font-size:12pt}
 }
+
+/* --- فهرس الكتاب: صفوف مضبوطة تستوعب غالبية الفهرس + ملاحظة العيّنة --- */
+@media print{
+  body.book .toc{padding:12px 16px 14px}
+  body.book .toc h2{font-size:15pt;margin-bottom:8pt;padding-bottom:6pt}
+  body.book .toc ol{gap:3px 16px}
+  body.book .toc ol li{padding:3px 8px}
+  body.book .toc a{font-size:10.5pt;padding:2px 0;line-height:1.6}
+  body.book .toc .toc-num{width:22px;height:22px;font-size:10pt}
+  body.book .toc .toc-page{font-size:10pt}
+  body.book .toc .toc-note{font-size:8pt;margin-top:4mm;padding-top:2.5mm;line-height:1.6}
+}
+
+/* --- ملاحظات صغيرة (خاتمة/ملاحظة الفهرس): Amiri لأن Reem Kufi يتكسر
+   في PDF عند المقاسات الصغيرة مع التشكيل --- */
+.colophon,.toc .toc-note{font-family:"Amiri","Traditional Arabic",serif;font-size:9.5pt;line-height:1.7}
+
+/* --- وضع الكتاب: Reem Kufi المخفّف في هذا المستودع يتكسر داخل PDF عند
+   المقاسات الصغيرة مع التشكيل (كلمات متلاصقة/مقطعة). Aref Ruqaa بديله
+   المعتمد في وضع الكتاب لكل العناوين والوسوم والترقيم --- */
+body.book h1,body.book h2,body.book h3,body.book h4,
+body.book .toc h2,body.book .toc .toc-num,body.book .toc .toc-page,
+body.book .mm-center,body.book .mm-branch>strong,
+body.book .fnum,body.book .fnr,body.book .aid-tag,
+body.book .title-page .tp-kicker,body.book .title-page .tp-author,
+body.book .title-page .tp-pub,body.book .title-page h1,
+body.book .part-title h2,body.book .part-title .pt-num,
+body.book .colophon,body.book .section-num,body.book .kicker,
+body.book .masthead h1{font-family:"Aref Ruqaa","Amiri","Traditional Arabic",serif!important}
+body.book .toc .toc-note,body.book .colophon{font-family:"Amiri","Traditional Arabic",serif!important}

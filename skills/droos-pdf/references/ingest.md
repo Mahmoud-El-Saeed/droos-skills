@@ -29,8 +29,13 @@ the series?). Do not interrogate a user whose request already answers it
 python3 <skill>/scripts/extract_pages.py BOOK.pdf START END . --probe
 ```
 
-- `TEXT_LAYER` → `python3 <skill>/scripts/extract_pages.py BOOK.pdf START END . --text-only`
+- `TEXT_LAYER_CLEAN` → `python3 <skill>/scripts/extract_pages.py BOOK.pdf START END . --text-only`
   writes `draft_text.txt` page by page. No images, no OCR.
+- `TEXT_LAYER_GARBLED` → the Arabic encoding is broken (wrong codepoints,
+  reversed shaping): treat exactly like `SCANNED` below (render + OCR +
+  visual correction). Length alone never proves a usable text layer.
+  `--force-text` / `--force-ocr` override the probe verdict when you have
+  inspected the pages yourself.
 - `SCANNED` → default path:
   `python3 <skill>/scripts/extract_pages.py BOOK.pdf START END . --dpi 300 --crops`
   renders pages + crops + `draft_ocr.txt`. OCR is a draft only: read the
@@ -46,6 +51,12 @@ python3 <skill>/scripts/extract_pages.py BOOK.pdf START END . --probe
 - No range given? Probe the whole document; find chapters from bookmarks/TOC
   text when available and propose one range in the ask batch, or start at
   the beginning of the supplied material.
+- Whole book / collection (`references/book.md`): probe the whole document,
+  take chapter structure from the original TOC only, and run production in
+  batches recorded in `_droos/book_manifest.json` (one corrected text +
+  one body fragment per batch; batches are workflow chunking, never output
+  divisions — the output structure stays 1:1 with the original). A client
+  pilot sample is cover + TOC + a few opening pages only, never the book.
 
 ## Page images
 

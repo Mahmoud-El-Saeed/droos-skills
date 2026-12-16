@@ -146,9 +146,9 @@ Supported agents and their directories:
 Each installed copy carries `VERSION` and `install.json` (repository, tag, commit). Update in place:
 
 ```bash
-bash .opencode/skills/droos-pdf/scripts/update.sh --check          # is a newer release available?
-bash .opencode/skills/droos-pdf/scripts/update.sh                  # update to the latest release
-bash .opencode/skills/droos-pdf/scripts/update.sh --pin v1.1.0     # update to a specific release
+bash tools/update.sh --check          # is a newer release available?
+bash tools/update.sh                  # update to the latest release
+bash tools/update.sh --pin v1.1.0     # update to a specific release
 ```
 
 The updater downloads the release tarball, verifies its structure, keeps a timestamped backup, and replaces the copy atomically.

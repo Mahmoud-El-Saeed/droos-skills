@@ -6,6 +6,11 @@ or both.
 
 ## Language
 
+> **Book mode exception** (`references/book.md` wins): the original text is
+> reproduced verbatim in its own register — فصحى stays فصحى and عامية stays
+> عامية; only extraction/print errors are fixed. The MSA rule below applies
+> to lessons and to our own added aids, never to rewritten source text.
+
 - Explanation is **Modern Standard Arabic**, even when the transcript is
   colloquial Egyptian. No `عايز`, `دي`, `بيعمل`, etc. in the written lesson.
 - Address the reader as a student: `اعلم`, `تنبّه`, `وقد بيّن الشيخ...`.

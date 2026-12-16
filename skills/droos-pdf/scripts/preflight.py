@@ -6,13 +6,14 @@ this file — enters the model's context. Exits non-zero only when a tool
 required by the selected --need level is missing.
 
 Usage:
-  preflight.py [--need core|ocr|render|extract|all]
+  preflight.py [--need core|ocr|render|extract|book|all]
 
 Levels are explicit tool sets, not a cumulative ladder:
   core    python3, Pillow.Image, node, pdftotext, pdfinfo
   render  core + pdffonts
   extract core + pdftoppm + tesseract (default scanned path, incl. ara data)
   ocr     same set as extract
+  book    render + gs + pikepdf + reportlab (CMYK cover, decor/folio layers)
   all     every tool above
 """
 import argparse
@@ -30,6 +31,9 @@ TOOLS = [
     ("pdffonts", False),
     ("pdftoppm", False),
     ("tesseract", False),
+    ("gs", False),
+    ("pikepdf", True),
+    ("reportlab", True),
 ]
 CORE = {"python3", "PIL.Image", "node", "pdftotext", "pdfinfo"}
 NEEDS = {
@@ -37,6 +41,7 @@ NEEDS = {
     "render": CORE | {"pdffonts"},
     "extract": CORE | {"pdftoppm", "tesseract"},
     "ocr": CORE | {"pdftoppm", "tesseract"},
+    "book": CORE | {"pdffonts", "gs", "pikepdf", "reportlab"},
     "all": {name for name, _ in TOOLS},
 }
 
@@ -44,7 +49,7 @@ NEEDS = {
 def present(name, is_module):
     if is_module:
         try:
-            from PIL import Image  # noqa: F401
+            __import__(name)
             return True
         except Exception:
             return False

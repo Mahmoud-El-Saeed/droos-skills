@@ -7,6 +7,10 @@
  *
  * Usage:
  *   node render_pdf.js INPUT.html OUTPUT.pdf [--top 18mm] [--bottom 16mm]
+ *     [--left 17mm] [--right 17mm] [--width 210mm] [--height 297mm]
+ *     [--no-header-footer]
+ * Defaults are the A4 lesson page; --width/--height exist for print covers
+ * (trim + bleed) in book mode.
  *
  * Playwright is resolved from: local node_modules -> global root -> ~/.npm/_npx/*
  */
@@ -60,18 +64,21 @@ function arg(name, fallback) {
     'width:100%;text-align:center;padding:0 10mm;direction:rtl">' +
     '<span>صفحة <span class="pageNumber"></span> من <span class="totalPages"></span></span></div>';
 
+  const customSize = arg('--width', null) || arg('--height', null);
   await page.pdf({
     path: path.resolve(output),
-    format: 'A4',
+    ...(customSize
+      ? { width: arg('--width', '210mm'), height: arg('--height', '297mm') }
+      : { format: 'A4' }),
     printBackground: true,
-    displayHeaderFooter: true,
+    displayHeaderFooter: !process.argv.includes('--no-header-footer'),
     headerTemplate: '<span style="font-size:1px">&nbsp;</span>',
     footerTemplate,
     margin: {
       top: arg('--top', '18mm'),
       bottom: arg('--bottom', '16mm'),
-      left: '17mm',
-      right: '17mm',
+      left: arg('--left', '17mm'),
+      right: arg('--right', '17mm'),
     },
   });
   await browser.close();

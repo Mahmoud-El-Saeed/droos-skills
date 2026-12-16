@@ -70,6 +70,23 @@ Promote any of these into the skill's themes/snippets only on explicit
 approval. The effective value is snapshotted into each lesson's
 `meta.json` as `"design_freedom"`.
 
+## Book / collection mode
+
+Selected per lesson in `meta.json` (`"output_mode": "book"|"collection"`,
+or `"length_profile": "book"`); full rules in `references/book.md`.
+Config may carry the durable defaults: `"aids_level": "light"|"standard"|"off"`
+(`off` strips `@aid` blocks at build). Book meta adds optional real-world
+fields — only ever values from the original/client, never invented:
+`"author"`, `"publisher"`, `"edition"`, `"subtitle"`, `"title_kicker"`.
+Defaults that flip in book mode (overridable via `pagination`):
+`topic_start_page: false`, `keep_units_together: false`, and sections
+`summary/quiz/answers: false`. TOC items accept `"level": 2`; their
+`"page"` values are filled by the second pass (`scripts/resolve_toc.py`),
+not by hand. Deliverables: print PDF at the lesson root + `-screen` PDF
+(`screen_decor: true` meta copy) + separate CMYK cover via
+`scripts/make_cover.py` (preflight `--need book`). Verify with `--book`
+plus `--manifest/--meta/--aids-max/--check-fill` as applicable.
+
 ## Folder layout
 
 ```
@@ -130,10 +147,16 @@ the finished HTML (with `assets/fonts/`) to the root.
 - `cover: "zellige"` — decorated double-frame cover with a light zellige
   pattern (implemented in `COVER_CSS`, build.py); pairs with `screen_decor`.
 - `screen_decor: true` — screen-reading edition: light zellige page
-  background + double inset page frame on every page. **Off by default** so
-  print copies stay ink-light; set it per lesson in `meta.json` (or config).
-- toc item `"minor": true` — subordinate TOC entry (outlined number, muted
-  title) for sub-entries under a main topic.
+  background + double inset page frame on every page, in the active theme's
+  colors (the theme's `--paper/--gold/--olive` are injected by `build.py`).
+  **Off by default** so print copies stay ink-light; set it per lesson in
+  `meta.json` (or config).
+- toc item `"level": 2` — sub-entry: same alignment/colors as other rows
+  (no invented visual hierarchy; book mode only).
+- Book-mode PDFs adopt the decorative system for every theme: render with
+  `scripts/book_pdf.py` (folio: Arabic-Indic number alone in a ring, title
+  page unnumbered; `--variant screen` adds the real background decor
+  underlay via `decor_pdf.py` using the theme palette).
 
 ## Build, render, verify
 
@@ -141,6 +164,7 @@ the finished HTML (with `assets/fonts/`) to the root.
 python3 <skill>/scripts/build.py _droos/meta.json _droos/body.html _droos/<title>.html
 # theme: --theme <name> overrides meta.json "theme"; default classic.
 node <skill>/scripts/render_pdf.js _droos/<title>.html "<lesson-root>/<title>.pdf"
+# book mode: python3 <skill>/scripts/book_pdf.py _droos/<title>.html "<lesson-root>/<title>.pdf" --variant print|screen
 python3 <skill>/scripts/verify.py _droos/<title>.html "<lesson-root>/<title>.pdf" \
   [_droos/source.txt] --phrases "شروط التكفير" "خلاصة الدرس" --min-pages <preset>
 ```
